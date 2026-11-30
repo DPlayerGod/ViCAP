@@ -3,7 +3,7 @@
     from kltn_model import load
     m = load("final_model.pt")
     P = m.predict([text_vec, vision_vec])     # (n, 20) xác suất; mỗi vec shape (n, dim) theo m.inputs
-    labels = m.decide(P)                       # list nhãn mỗi video (ngưỡng đã tune)
+    labels = m.decide(P)                       # list nhãn mỗi video (ngưỡng đã tune; Others không đi kèm nhãn khác)
     prof = m.profile(P)                        # hồ sơ creator: TB xác suất các video (bỏ Others), cần >= 5 video
 """
 import numpy as np, torch, torch.nn as nn
@@ -81,6 +81,19 @@ class Predictor:
         P = np.atleast_2d(P)
         D = P >= self.threshold
         D[np.arange(len(P)), P.argmax(1)] = True        # luôn có ít nhất 1 nhãn
+        rule = self.ck.get("others_rule", "max")       # checkpoint cũ chưa có khoá -> mặc định "max"
+        if rule in ("drop", "max") and "Others" in self.labels:  # guideline: Others không đi kèm nhãn khác
+            j = self.labels.index("Others")
+            m = D[:, j] & (D.sum(1) > 1)
+            if rule == "drop":
+                D[m, j] = False
+            else:                                        # giữ bên có xác suất cao hơn
+                Po = np.where(D, P, -1.0)
+                Po[:, j] = -1.0
+                keep_o = m & (P[:, j] >= Po.max(1))
+                D[keep_o] = False
+                D[keep_o, j] = True
+                D[m & ~keep_o, j] = False
         return [[self.labels[j] for j in np.where(r)[0]] for r in D]
 
     def profile(self, P, exclude=None):

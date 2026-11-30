@@ -4,7 +4,8 @@ Model log theo kiểu "models from code" (``mlflow_p1.py``) + ``code_paths=[kltn
 ``checkpoint``; load lại chỉ cần mlflow, torch, numpy. Run ghi param của checkpoint (kiến trúc, chuẩn hoá,
 ngưỡng, ``n_train``), danh sách nhãn và SHA-256 của file.
 
-Idempotent: checkpoint cùng SHA-256 đã có phiên bản thì không đăng ký thêm, chỉ gán alias. Chạy trong gpu-worker
+Idempotent: phiên bản có cùng SHA-256 checkpoint và cùng SHA-256 code (``kltn_model.py`` + ``mlflow_p1.py``, được
+chép vào model) thì không đăng ký thêm, chỉ gán alias; sửa một trong hai là ra phiên bản mới. Chạy trong gpu-worker
 (có torch + mlflow, gọi được ``http://mlflow:5000``)::
 
     python -m vicap.model.register_p1 --checkpoint /p1/final_model.pt
@@ -26,6 +27,8 @@ from vicap.utils.log import setup_logging
 HERE = Path(__file__).resolve().parent
 EXPERIMENT = "kltn-p1"
 SHA_TAG = "checkpoint_sha256"
+CODE_TAG = "code_sha256"
+CODE_FILES = ("kltn_model.py", "mlflow_p1.py")  # chép vào model lúc log, đổi thì phải đăng ký lại
 
 
 def sha256(path: Path) -> str:
@@ -33,6 +36,15 @@ def sha256(path: Path) -> str:
     with path.open("rb") as f:
         for block in iter(lambda: f.read(1 << 20), b""):
             h.update(block)
+    return h.hexdigest()
+
+
+def code_sha256(files: Sequence[Path] = tuple(HERE / f for f in CODE_FILES)) -> str:
+    """SHA-256 của nội dung các file code (bỏ qua khác biệt CRLF / LF giữa checkout Windows và Linux)."""
+    h = hashlib.sha256()
+    for f in files:
+        h.update(f.name.encode())
+        h.update(f.read_bytes().replace(b"\r\n", b"\n"))
     return h.hexdigest()
 
 
@@ -56,12 +68,12 @@ def register(checkpoint: Path, config: MlflowConfig | None = None, *, alias: str
     alias = alias or config.model_alias
     mlflow.set_tracking_uri(config.tracking_uri)
     client = MlflowClient()
-    digest = sha256(checkpoint)
+    digest, code_digest = sha256(checkpoint), code_sha256()
 
     for mv in client.search_model_versions(f"name='{config.model_name}'"):
-        if mv.tags.get(SHA_TAG) == digest:
+        if mv.tags.get(SHA_TAG) == digest and mv.tags.get(CODE_TAG) == code_digest:
             client.set_registered_model_alias(config.model_name, alias, mv.version)
-            logger.info("{} v{} đã có checkpoint này (run {}), gán @{}", config.model_name, mv.version,
+            logger.info("{} v{} đã có checkpoint + code này (run {}), gán @{}", config.model_name, mv.version,
                         mv.run_id, alias)
             return mv.version, mv.run_id
 
@@ -71,7 +83,8 @@ def register(checkpoint: Path, config: MlflowConfig | None = None, *, alias: str
         mlflow.log_params({k: json.dumps(v) if isinstance(v, list) else v for k, v in checkpoint_params(ck).items()})
         mlflow.log_dict({"labels": ck["labels"], "inputs": ck.get("inputs"),
                          "profile_exclude": ck.get("profile_exclude")}, "p1_meta.json")
-        mlflow.set_tags({SHA_TAG: digest, "source": "kaggle cngngquc/mainnotebook (v12) final_model.pt"})
+        mlflow.set_tags({SHA_TAG: digest, CODE_TAG: code_digest,
+                         "source": "kaggle cngngquc/mainnotebook (v12) final_model.pt"})
         info = mlflow.pyfunc.log_model(
             artifact_path="model",
             python_model=str(HERE / "mlflow_p1.py"),
@@ -82,6 +95,7 @@ def register(checkpoint: Path, config: MlflowConfig | None = None, *, alias: str
         )
     version = str(info.registered_model_version)
     client.set_model_version_tag(config.model_name, version, SHA_TAG, digest)
+    client.set_model_version_tag(config.model_name, version, CODE_TAG, code_digest)
     client.set_registered_model_alias(config.model_name, alias, version)
     logger.info("đăng ký {} v{} (run {}), gán @{}", config.model_name, version, run.info.run_id, alias)
     return version, run.info.run_id

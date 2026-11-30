@@ -88,3 +88,16 @@ def test_run_predict(sql_catalog) -> None:
 
     assert run_predict(catalog=sql_catalog, p1=fake_p1(), now=lambda: T0).skipped == 2  # cùng phiên bản
     assert run_predict(catalog=sql_catalog, p1=fake_p1("2"), now=lambda: T0).written == 2  # đổi alias → chạy lại
+
+
+def test_code_sha256_changes_with_code_and_ignores_line_endings(tmp_path) -> None:
+    from vicap.model.register_p1 import code_sha256
+
+    a, b = tmp_path / "kltn_model.py", tmp_path / "mlflow_p1.py"
+    a.write_bytes(b"x = 1\n")
+    b.write_bytes(b"y = 2\n")
+    base = code_sha256([a, b])
+    a.write_bytes(b"x = 1\r\n")
+    assert code_sha256([a, b]) == base
+    a.write_bytes(b"x = 2\n")
+    assert code_sha256([a, b]) != base
