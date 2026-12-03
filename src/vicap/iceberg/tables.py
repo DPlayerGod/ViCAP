@@ -138,6 +138,24 @@ SILVER_VIDEOS_SCHEMA = _schema(
     ("updated_at", TimestamptzType(), True),
 )
 
+# Một dòng / creator: thông tin hồ sơ TikTok (author + authorStats trong itemStruct) của bản crawl mới nhất.
+# Avatar không lưu ở đây: crawler ghi ảnh vào raw/creators/{username}/avatar.{ext} (vicap.storage.paths.raw_avatar).
+SILVER_CREATORS_SCHEMA = _schema(
+    ("username", StringType(), True),  # viết thường, khoá
+    ("unique_id", StringType(), True),  # username đúng như TikTok hiển thị
+    ("nickname", StringType(), False),
+    ("bio", StringType(), False),  # author.signature
+    ("verified", BooleanType(), False),
+    ("private_account", BooleanType(), False),
+    ("follower_count", LongType(), False),
+    ("following_count", LongType(), False),
+    ("heart_count", LongType(), False),  # tổng lượt thích của mọi video
+    ("video_count", LongType(), False),  # tổng số video trên TikTok (không phải số video đã crawl)
+    ("crawl_ts", TimestamptzType(), True),
+    ("batch_id", StringType(), True),
+    ("updated_at", TimestamptzType(), True),
+)
+
 # Kết quả cắt 8 ảnh + tách audio (vicap.features.media) của mỗi video; file nằm ở lakehouse/derived/.
 SILVER_MEDIA_SCHEMA = _schema(
     ("video_id", StringType(), True),
@@ -228,6 +246,7 @@ BRONZE_VIDEOS_RAW = TableDef(
 )
 BRONZE_CREATORS_RAW = TableDef("bronze.creators_raw", BRONZE_CREATORS_RAW_SCHEMA)
 SILVER_VIDEOS = TableDef("silver.videos", SILVER_VIDEOS_SCHEMA, key=("video_id",))
+SILVER_CREATORS = TableDef("silver.creators", SILVER_CREATORS_SCHEMA, key=("username",))
 SILVER_MEDIA = TableDef("silver.media", SILVER_MEDIA_SCHEMA, key=("video_id",))
 SILVER_TRANSCRIPTS = TableDef("silver.transcripts", SILVER_TRANSCRIPTS_SCHEMA, key=("video_id",))
 GOLD_FEATURES = TableDef("gold.features", GOLD_FEATURES_SCHEMA, key=("video_id",))
@@ -249,6 +268,7 @@ ALL_TABLES: tuple[TableDef, ...] = (
     BRONZE_VIDEOS_RAW,
     BRONZE_CREATORS_RAW,
     SILVER_VIDEOS,
+    SILVER_CREATORS,
     SILVER_MEDIA,
     SILVER_TRANSCRIPTS,
     GOLD_FEATURES,

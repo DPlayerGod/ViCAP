@@ -55,7 +55,7 @@ Trả lời câu hỏi: **yt-dlp có thay được Apify không?**
 
 ### Giai đoạn 1 — Bản chạy được đầu–cuối (MVP)
 - docker-compose với: MinIO, Kafka, Spark, Airflow (+ Postgres), MLflow, ClickHouse, Superset; image `gpu-worker` riêng.
-- Nạp dataset v5 (2.107 video, embedding có sẵn) vào Bronze / Silver / Gold để có dữ liệu ngay, không phải chạy lại GPU.
+- Không nạp dataset v5 vào lakehouse: v5 là dữ liệu train của P1 (dự đoán trên nó là in-sample), lakehouse chỉ chứa dữ liệu crawl thật từ Đợt B trở đi; v5 vẫn nằm ở Kaggle để đối chiếu / thí nghiệm.
 - Đăng ký P1 vào MLflow (`register_p1.py`, alias `@champion`).
 - DAG `daily_pipeline` chạy đủ các bước trên **dữ liệu Đợt B** (creator mới, 10 video gần nhất, không chọn lọc).
 - Hồ sơ creator ở MVP: trung bình xác suất 19 nhãn, giống `kltn_model.profile` (mục 4.3).
@@ -66,7 +66,7 @@ Trả lời câu hỏi: **yt-dlp có thay được Apify không?**
 - Crawl lại theo tần suất đăng (đăng nhiều: mỗi tuần; đăng ít: mỗi tháng).
 - Cơ chế chọn cách gộp hồ sơ theo số video (dưới 10 video: trung bình xác suất; từ 10 video: đếm nhãn quyết định).
 - Cờ "đổi hướng nội dung" khi cosine giữa hồ sơ mới và cũ thấp hơn ngưỡng.
-- Ứng dụng web: `apps/backend/` FastAPI đọc ClickHouse (`GET /creators?label=&min_videos=`, `GET /creators/{username}`, `GET /creators/{username}/history`, `GET /compare?u=a&u=b`) và `apps/frontend/` gồm 3 màn: tìm creator theo nhãn, hồ sơ creator (biểu đồ tỉ lệ nhãn + video gần nhất), so sánh 2–3 creator. Superset vẫn giữ cho phân tích nội bộ.
+- Ứng dụng web: `apps/backend/` FastAPI đọc ClickHouse (`GET /creators?label=&min_videos=`, `GET /creators/{username}`, `GET /creators/{username}/history`, `GET /compare?u=a&u=b`) và `apps/frontend/` gồm 3 màn: tìm creator theo nhãn, hồ sơ creator (biểu đồ tỉ lệ nhãn + video gần nhất), so sánh 2–3 creator. Superset vẫn giữ cho phân tích nội bộ. Frontend lấy từ web app `ct-platform` của Thanh (gộp vào `apps/frontend/`); API đặt ở `src/vicap/api/app.py` để test cùng package, `apps/backend/` chỉ còn Dockerfile.
 
 ## 4. Mô hình dữ liệu
 

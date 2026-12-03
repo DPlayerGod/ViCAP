@@ -17,6 +17,7 @@ cookies*.txt
 
 # Dữ liệu & mô hình (không đưa lên git)
 data/
+!apps/frontend/src/data/
 models/
 test_out/
 *.mp4

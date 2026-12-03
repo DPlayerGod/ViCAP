@@ -109,3 +109,15 @@ def test_image_ext_from_magic_bytes() -> None:
     assert nm.image_ext(b"\x89PNG\r\n\x1a\nrest") == "png"
     with pytest.raises(ValueError):
         nm.image_ext(b"GIF89a")
+
+
+def test_raw_avatar() -> None:
+    assert nm.raw_avatar("Hung.RV", "jpeg") == "creators/hung.rv/avatar.jpg"
+    assert nm.raw_avatar("a_b", "webp") == "creators/a_b/avatar.webp"
+    assert nm.avatar_ext(b"RIFF\x00\x00\x00\x00WEBPVP8 ") == "webp"
+    assert nm.avatar_ext(b"\xff\xd8\xff\xe0") == "jpg"
+    for bad in ("../x", "a/b", ""):
+        with pytest.raises(ValueError):
+            nm.raw_avatar_prefix(bad)
+    with pytest.raises(ValueError):
+        nm.raw_avatar("a", "gif")

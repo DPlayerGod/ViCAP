@@ -7,6 +7,7 @@
 #   pipeline Airflow 3 (api-server, scheduler, dag-processor) + docker-socket-proxy; cần core + stream
 #   ml       MLflow + image gpu-worker (DockerOperator gọi); cần core
 #   serving  Superset; cần core
+#   app      web app: backend (FastAPI, vicap.api.app) + frontend (nginx); cần core
 # Ví dụ: make up PROFILE="core stream pipeline ml"
 
 # Cổng chỉ mở trên loopback 127.0.0.1 (truy cập bằng localhost, không mở ra mạng LAN).
@@ -57,6 +58,9 @@ x-airflow-common: &airflow-common
     # DockerOperator (dags/common/gpu.py) gọi Docker qua proxy, không mount socket vào Airflow
     DOCKER_HOST_URL: tcp://docker-proxy:2375
     GPU_WORKER_IMAGE: vicap/gpu-worker:dev
+    # dev: task gpu-worker mount ./src của host thay cho code đã build trong image (dags/common/gpu.py)
+    GPU_WORKER_DEV_SRC: "true"
+    CREATORS_FILE: /opt/airflow/configs/creators.txt
   volumes:
     - ./dags:/opt/airflow/dags
     - ./src:/opt/airflow/src
@@ -178,7 +182,7 @@ services:
       KAFKA_NODE_ID: 1
       KAFKA_PROCESS_ROLES: broker,controller
       KAFKA_LISTENERS: INTERNAL://0.0.0.0:9092,HOST://0.0.0.0:29092,CONTROLLER://0.0.0.0:9093
-      KAFKA_ADVERTISED_LISTENERS: INTERNAL://kafka:9092,HOST://localhost:${KAFKA_HOST_PORT:-29092}
+      KAFKA_ADVERTISED_LISTENERS: INTERNAL://kafka:9092,HOST://127.0.0.1:${KAFKA_HOST_PORT:-29092}
       KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,INTERNAL:PLAINTEXT,HOST:PLAINTEXT
       KAFKA_INTER_BROKER_LISTENER_NAME: INTERNAL
       KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
@@ -358,6 +362,39 @@ services:
       clickhouse: {condition: service_healthy}
     environment: *superset-env
     ports: ["127.0.0.1:${SUPERSET_PORT:-8088}:8088"]
+    networks: [lakehouse]
+
+  # ──────────────────────────────── app ───────────────────────────────
+  backend:
+    build:
+      context: .
+      dockerfile: apps/backend/Dockerfile
+    image: vicap/backend:dev
+    profiles: ["app"]
+    restart: unless-stopped
+    mem_limit: 512m
+    depends_on:
+      clickhouse: {condition: service_healthy}
+    environment:
+      <<: *pipeline-s3-env  # chỉ đọc bucket raw (ảnh bìa)
+      MINIO_ENDPOINT: http://minio:9000
+      CLICKHOUSE_HOST: clickhouse
+      CLICKHOUSE_PORT: "8123"
+      CLICKHOUSE_USER: ${CLICKHOUSE_USER:?}
+      CLICKHOUSE_PASSWORD: ${CLICKHOUSE_PASSWORD:?}
+      CLICKHOUSE_DB: vicap
+    ports: ["127.0.0.1:${BACKEND_PORT:-8000}:8000"]
+    networks: [lakehouse]
+
+  frontend:
+    build: ./apps/frontend
+    image: vicap/frontend:dev
+    profiles: ["app"]
+    restart: unless-stopped
+    mem_limit: 128m
+    depends_on:
+      backend: {condition: service_healthy}
+    ports: ["127.0.0.1:${FRONTEND_PORT:-3000}:80"]
     networks: [lakehouse]
 
 volumes:

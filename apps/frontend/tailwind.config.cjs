@@ -1,0 +1,1 @@
+module.exports = {darkMode:'class',content:['./index.html','./src/**/*.{ts,tsx}'],theme:{extend:{colors:{canvas:'var(--canvas)',surface:'var(--surface)',ink:'var(--ink)',muted:'var(--muted)',line:'var(--line)'},fontFamily:{sans:['Be Vietnam Pro','Inter','Arial','sans-serif'],display:['Noto Serif Display','Georgia','serif'],metric:['Inter','Arial','sans-serif']}}},plugins:[]};

@@ -335,3 +335,23 @@ def test_read_creators(tmp_path):
     f = tmp_path / "creators.txt"
     f.write_text("# comment\n@a\nb  # note\n\na\n", encoding="utf-8")
     assert read_creators(f) == ["a", "b"]
+
+
+def test_crawl_creators_saves_avatar_once_per_creator():
+    client = make_client()
+    for vid in ("11", "22"):
+        client.items[vid]["author"] = {"uniqueId": "Creator.A", "avatarLarger": "https://cdn/av-l",
+                                       "avatarMedium": "https://cdn/av-m"}
+    client.files["https://cdn/av-m"] = JPEG  # bản Large lỗi → thử Medium
+    stats, sent, store = run(client)
+    assert store.objects["creators/creator.a/avatar.jpg"] == JPEG
+    assert client.downloads.count("https://cdn/av-m") == 1  # chỉ ở bài đầu
+    assert stats.ok == 2
+
+
+def test_avatar_error_does_not_fail_post():
+    client = make_client()
+    client.items["11"]["author"] = {"uniqueId": "creator.a", "avatarLarger": "https://cdn/expired"}
+    store = FakeStore()
+    msg, _ = crawl_post(client, store, "creator.a", "11", batch_id="b", crawl_ts=TS, with_avatar=True)
+    assert msg.ok and not any(k.startswith("creators/") for k in store.objects)

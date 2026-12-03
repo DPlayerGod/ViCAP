@@ -1,0 +1,10 @@
+# Build context "." (airflow, gpu-worker, mlflow, superset, backend) chỉ cần pyproject.toml, README.md, src/, infra/
+.git
+.venv
+data
+models
+phase0/out
+mlruns
+**/__pycache__
+apps/frontend/node_modules
+apps/frontend/dist

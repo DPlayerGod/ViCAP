@@ -4,7 +4,8 @@ Hàm ở đây chỉ dựng key (không có ``s3://`` và bucket); bucket lấy 
 
 - Bucket ``raw`` (``MinioConfig.raw_bucket``) — lớp 0, nằm ngoài Iceberg, **chỉ crawler ghi**:
   ``raw_video(video_id, name)`` → ``videos/{video_id}/{name}`` với ``name`` là ``video.mp4``,
-  ``info.json``, ``cover.{jpg|png}`` hoặc ``img_{NNN}.{jpg|png}`` (slideshow).
+  ``info.json``, ``cover.{jpg|png}`` hoặc ``img_{NNN}.{jpg|png}`` (slideshow); ``raw_avatar(username, ext)`` →
+  ``creators/{username}/avatar.{jpg|png|webp}`` (link avatar của TikTok hết hạn sau vài ngày nên phải lưu ảnh).
 - Bucket ``lakehouse`` (``MinioConfig.bucket``): ``frame`` / ``audio`` do gpu-worker sinh ra từ ``raw``,
   ``quarantine`` cho lô / dòng bị cách ly, ``warehouse/`` của Iceberg.
 
@@ -35,6 +36,8 @@ _IMG_SUFFIX = re.compile(r"__img_\d+$")
 _EXT = re.compile(r"\.[A-Za-z][A-Za-z0-9]{1,4}$")
 _RAW_NAME = re.compile(r"^(video\.mp4|info\.json|cover\.(jpg|png)|img_\d{3}\.(jpg|png))$")
 _SEGMENT = re.compile(r"^[A-Za-z0-9_.-]+$")
+_USERNAME = re.compile(r"^[A-Za-z0-9_.]{1,64}$")
+AVATAR_EXTS = ("jpg", "png", "webp")
 
 
 def _check_video_id(video_id: str) -> str:
@@ -87,6 +90,27 @@ def raw_video(video_id: str, name: str) -> str:
     if not _RAW_NAME.match(name):
         raise ValueError(f"tên file raw không hợp lệ: {name!r}")
     return raw_prefix(video_id) + name
+
+
+def avatar_ext(data: bytes) -> str:
+    """Như ``image_ext`` nhưng nhận thêm WebP (CDN avatar của TikTok có lúc trả WebP)."""
+    if data[:4] == b"RIFF" and data[8:12] == b"WEBP":
+        return "webp"
+    return image_ext(data)
+
+
+def raw_avatar_prefix(username: str) -> str:
+    if not _USERNAME.match(username or ""):
+        raise ValueError(f"username không hợp lệ: {username!r}")
+    return f"creators/{username.lower()}/"
+
+
+def raw_avatar(username: str, ext: str) -> str:
+    """``creators/{username}/avatar.{jpg|png|webp}``; username viết thường để API tra không phân biệt hoa thường."""
+    ext = "jpg" if ext.lower().lstrip(".") == "jpeg" else ext.lower().lstrip(".")
+    if ext not in AVATAR_EXTS:
+        raise ValueError(f"đuôi avatar không hỗ trợ: {ext!r}")
+    return raw_avatar_prefix(username) + f"avatar.{ext}"
 
 
 # ─────────────────────────── Bucket lakehouse ───────────────────────────────

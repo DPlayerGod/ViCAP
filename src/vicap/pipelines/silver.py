@@ -1,10 +1,12 @@
-"""Bước ``silver_clean`` (PLAN mục 5): ``bronze.videos_raw`` → ``silver.videos`` + ``ops.quarantine``.
+"""Bước ``silver_clean`` (PLAN mục 5): ``bronze.videos_raw`` → ``silver.videos`` + ``silver.creators``.
 
 1. Spark đọc Bronze (các ``batch_id`` được chọn, mặc định cả bảng), giữ bản crawl mới nhất mỗi video, dựng
    ``caption`` / ``hashtags`` như dataset v5 (``vicap.silver``).
 2. Kiểm định ``silver_videos_suite`` bằng PyArrow: lỗi cấp lô → dừng; dòng lỗi → ``ops.quarantine`` stage
    ``silver_videos`` (gộp theo ``(stage, batch_id)``, video lần này qua được thì bỏ khỏi quarantine).
 3. Dòng hợp lệ → ``MERGE INTO silver.videos`` theo ``video_id``.
+4. Hồ sơ TikTok của creator (``author`` / ``authorStats`` trong ``raw_json``) → ``MERGE INTO silver.creators`` theo
+   ``username`` (``vicap.silver.creators``).
 
 Spark cần Java + jar Iceberg nên chạy trong container Airflow (cần ``make up-spark`` hoặc profile ``core pipeline``)::
 
@@ -25,7 +27,7 @@ import pyarrow as pa
 from loguru import logger
 
 from vicap.config import IcebergConfig
-from vicap.iceberg.tables import BRONZE_VIDEOS_RAW, OPS_QUARANTINE, SILVER_VIDEOS
+from vicap.iceberg.tables import BRONZE_VIDEOS_RAW, OPS_QUARANTINE, SILVER_CREATORS, SILVER_VIDEOS
 from vicap.iceberg.writer import ensure_table
 from vicap.quality import silver_videos_suite, validate
 from vicap.quality.quarantine import BAD_SCHEMA, merge_quarantine_rows
@@ -43,13 +45,15 @@ class SilverStats:
     updated: int = 0
     unchanged: int = 0
     quarantined: int = 0
+    creators: int = 0  # creator thêm / cập nhật trong silver.creators
     batches: list[str] = field(default_factory=list)
 
     def summary(self) -> str:
         return (
             f"silver_clean: {self.bronze_rows} dòng Bronze (lô {', '.join(self.batches) or '-'}) "
             f"→ {self.videos} video; "
-            f"thêm {self.inserted}, cập nhật {self.updated}, giữ nguyên {self.unchanged}, cách ly {self.quarantined}"
+            f"thêm {self.inserted}, cập nhật {self.updated}, giữ nguyên {self.unchanged}, cách ly {self.quarantined}; "
+            f"creator {self.creators}"
         )
 
 
@@ -81,9 +85,11 @@ def run_silver_clean(
     bronze_table: str = BRONZE_VIDEOS_RAW.identifier,
     silver_table: str = SILVER_VIDEOS.identifier,
     quarantine_table: str = OPS_QUARANTINE.identifier,
+    creators_table: str = SILVER_CREATORS.identifier,
 ) -> SilverStats:
     from pyspark.sql import functions as F
 
+    from vicap.silver.creators import build_creators, merge_creators
     from vicap.silver.videos import build_silver, merge_into_silver
     from vicap.spark import get_spark
 
@@ -94,6 +100,7 @@ def run_silver_clean(
 
         catalog = load_lakehouse_catalog()
     ensure_table(catalog, silver_table, SILVER_VIDEOS.schema, SILVER_VIDEOS.partition_spec)
+    ensure_table(catalog, creators_table, SILVER_CREATORS.schema)
 
     own_spark = spark is None
     spark = spark or get_spark("silver_clean")
@@ -124,6 +131,8 @@ def run_silver_clean(
         stats.quarantined = len(bad_ids)
         _quarantine(catalog, checked, res.bad, identifier=quarantine_table, processing_date=pdate)
         src.unpersist()
+        cc = merge_creators(spark, build_creators(bronze, updated_at), f"{prefix}.{creators_table}")
+        stats.creators = cc.inserted + cc.updated
         logger.info(stats.summary())
         return stats
     finally:

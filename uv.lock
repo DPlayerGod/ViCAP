@@ -6985,6 +6985,7 @@ airflow = [
 ]
 api = [
     { name = "fastapi" },
+    { name = "httpx" },
     { name = "uvicorn", extra = ["standard"] },
 ]
 crawler = [
@@ -6994,6 +6995,7 @@ crawler = [
 dev = [
     { name = "pyiceberg", extra = ["sql-sqlite"] },
     { name = "pytest" },
+    { name = "requests" },
     { name = "ruff" },
 ]
 gpu = [
@@ -7031,6 +7033,7 @@ requires-dist = [
     { name = "apache-airflow-providers-docker", marker = "extra == 'airflow'", specifier = ">=3.9" },
     { name = "clickhouse-connect", specifier = ">=0.7" },
     { name = "fastapi", marker = "extra == 'api'", specifier = ">=0.110" },
+    { name = "httpx", marker = "extra == 'api'", specifier = ">=0.27" },
     { name = "imageio-ffmpeg", marker = "extra == 'media'", specifier = ">=0.5" },
     { name = "kafka-python", marker = "extra == 'airflow'", specifier = ">=2.1" },
     { name = "kafka-python", marker = "extra == 'crawler'", specifier = ">=2.1" },
@@ -7051,6 +7054,7 @@ requires-dist = [
     { name = "pytest", marker = "extra == 'dev'", specifier = ">=8" },
     { name = "python-dotenv", specifier = ">=1.0" },
     { name = "pyvi", marker = "extra == 'gpu'" },
+    { name = "requests", marker = "extra == 'dev'", specifier = ">=2.31" },
     { name = "ruff", marker = "extra == 'dev'", specifier = ">=0.5" },
     { name = "s3fs", specifier = ">=2024.6" },
     { name = "tenacity", specifier = ">=8.2" },

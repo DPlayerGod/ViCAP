@@ -32,8 +32,10 @@ media = ["imageio-ffmpeg>=0.5", "pillow", "numpy>=1.26", "mutagen>=1.47"]
 gpu = ["vicap[media]", "torch", "transformers>=4.56,<5", "pyvi", "mlflow==2.22.1", "opencv-python-headless"]
 # scripts/ của Giai đoạn 0
 scripts = ["yt-dlp[default]==2026.11.23", "pandas", "opencv-python-headless", "pillow"]
-api = ["fastapi>=0.110", "uvicorn[standard]>=0.29"]
-dev = ["pytest>=8", "ruff>=0.5", "pyiceberg[sql-sqlite]>=0.9"]
+# web app (vicap.api.app, apps/backend); httpx cho TestClient
+api = ["fastapi>=0.110", "uvicorn[standard]>=0.29", "httpx>=0.27"]
+# vicap.tools.superset_setup chạy trên host, gọi REST API của Superset
+dev = ["pytest>=8", "ruff>=0.5", "pyiceberg[sql-sqlite]>=0.9", "requests>=2.31"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/vicap"]

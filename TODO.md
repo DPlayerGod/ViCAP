@@ -68,8 +68,8 @@
 - [x] Đo RAM khi bật toàn bộ dịch vụ (2026-11-25, nghỉ): tổng ≈ 3,0 GB — scheduler 0,6, ClickHouse 0,54, MLflow 0,44, api-server 0,32, Kafka 0,3, dag-processor 0,25, Superset 0,2, Iceberg REST 0,14, MinIO 0,1, Postgres 0,07 GB. Lúc chạy cộng thêm Spark (~1–2 GB, trong scheduler) và gpu-worker (~3 GB) → sát 7,4 GB của VM
 
 ### Dữ liệu ban đầu
-- [ ] Viết job nạp dataset v5 (nhãn, metadata, transcript, embedding `.npz`) vào Bronze / Silver / Gold
-- [ ] Kiểm tra: 2.107 video, 168 creator, `text_emb` 2×768, `image_emb` 8×768 (PLAN mục 4.1)
+- [~] ~~Viết job nạp dataset v5 vào Bronze / Silver / Gold~~ — bỏ: v5 là dữ liệu train của P1, lakehouse chỉ chứa dữ liệu crawl thật (PLAN mục 3)
+- [~] ~~Kiểm tra: 2.107 video, 168 creator, `text_emb` 2×768, `image_emb` 8×768~~ — bỏ cùng dòng trên
 
 ### Mô hình
 - [x] Tải `final_model.pt` + `kltn_model.py` của notebook v12 (`kaggle kernels output cngngquc/mainnotebook -p models/`) — `TwoTower` concat, input `[1536, 768]`, 20 nhãn, ngưỡng 0,75, `zscore`; load + predict thử trong `gpu-worker` được
@@ -82,7 +82,7 @@
 
 ### Pipeline
 - [x] `ingestion/`: crawler yt-dlp (theo kết quả Giai đoạn 0) → mp4 / ảnh slideshow + ảnh bìa + `info.json` (`itemStruct`) lên `raw/videos/{video_id}/` trước, rồi gửi message vào topic `tiktok.videos` (key `video_id`, metadata chính + key MinIO, PLAN mục 4.2); `vicap.pipelines.crawl.run_crawl` / `make crawl`; chạy thật 2 video + 1 slideshow (8 ảnh), message 0,7–1,1 KB, crawl lại không tải lại mp4
-- [ ] Điền `configs/creators.txt`: 25–30 creator Đợt B (mới, không có trong dataset v5)
+- [x] Điền `configs/creators.txt`: 20 creator Đợt B (mới, đã đối chiếu không trùng 168 creator v5 và 8 creator phase0; chốt 20 thay vì 25–30)
 - [x] `bronze/`: consumer kafka-python đọc tới `end_offsets` (so `position`), đọc message bằng `VideoMessage.from_bytes`, đọc `info.json` từ `raw/` vào cột `raw_json`, khử trùng theo `(batch_id, video_id)` (giữ `crawl_ts` mới nhất), ghi đè `bronze.videos_raw` theo `batch_id`, rồi mới commit offset; message lỗi parse / sai schema và message `status="error"` → `ops.quarantine` — `vicap.pipelines.bronze.run_bronze` / `make bronze`; chạy thật 12 message (6 video × 2 lô) → 12 dòng, chạy lại 0 dòng; quarantine gộp theo `(stage, batch_id)` (`merge_quarantine_rows`), video đã vào Bronze thì bỏ khỏi quarantine
 - [x] Log bằng Loguru (`vicap.utils.log.setup_logging`): màu theo level khi chạy ở terminal, chữ trơn trong Airflow; log `logging` chuẩn của thư viện được chuyển sang Loguru; image Airflow / gpu-worker build lại có `loguru`
 - [x] Test integration không ghi vào bảng / bucket thật: fixture `iceberg_scratch` (namespace tạm), `kafka_topic` (topic tạm), test S3 tự xoá; đã dọn rác cũ trong `lakehouse/`
@@ -96,17 +96,17 @@
 - [x] `pipelines/predict.py` → `gold.video_predictions` (`replace_by_keys`, `gold_predictions_suite`, ghi `model_name` / `model_version` / `model_run_id` / ngưỡng; bỏ qua video đã có dự đoán của cùng phiên bản, đổi alias thì dự đoán lại) — `make predict`; chạy thật 6 video: hoanganhquan_blv → Sports, radiovietnam.sound → Entertainment_Sing
 - [x] `gold/profile.py` + `pipelines/profile.py` (Spark) → `gold.creator_profiles` (`MERGE` theo `username`), `gold.creator_profile_history` (`MERGE` theo `(snapshot_date, username)`): trung bình `probs` bỏ Others (19 nhãn, thứ tự `ModelConfig.labels` = `ck["labels"]`), nhóm chính = argmax, tin cậy low < 5 / medium 5–9 / high ≥ 10; chỉ ghi dòng đổi; `--batch-id` chỉ tính lại creator có video trong lô — `make profile`; chạy thật 2 creator (3 video mỗi người): Sports 0,994, Entertainment_Sing 0,989, lệch so với numpy ≤ 6e-8; chạy lại giữ nguyên 2
 - [x] Nạp 3 bảng gold sang ClickHouse (`pipelines/load_clickhouse.py`): tăng dần theo mốc `max(predicted_at / updated_at)` trong ClickHouse, ReplacingMergeTree gộp cùng khoá (truy vấn `FINAL`), `--full` nạp lại + `OPTIMIZE FINAL` — `make load-clickhouse`; chạy thật: 6 dự đoán, 2 hồ sơ, 2 history; chạy lại +0
-- [ ] `dags/daily_pipeline.py` nối đủ các task (mỗi task gọi một `vicap.pipelines.run_<bước>(batch_id)`); `asr`, `embed`, `predict` chạy bằng DockerOperator; `quality_check` ở cuối
-- [ ] `pipelines/`: `run_<bước>(batch_id)` cho từng bước + `run_daily(batch_id)` nối tất cả để chạy không cần Airflow / test đầu–cuối
-- [ ] Chạy lại cùng một lô hai lần → không có bản ghi trùng
-- [ ] Lô có 1 video lỗi → video đó vào `ops.quarantine`, các video còn lại vẫn tới dashboard
+- [x] `dags/daily_pipeline.py` nối đủ các task (mỗi task gọi một `vicap.pipelines.run_<bước>(batch_id)`); `media`, `asr`, `embed`, `predict` chạy bằng DockerOperator (dev: mount `./src` của host, `GPU_WORKER_DEV_SRC`); `quality_check` ở cuối → `ops.quality_checks` (n_videos, thiếu transcript / embedding / dự đoán, cách ly, `label_shift`) — `make up-daily`; `airflow dags test` thật 1 creator × 3 bài mới: 11 task xanh trong ~4 phút, hoanganhquan_blv 6 video → Sports 0,997, medium
+- [x] `pipelines/`: `run_<bước>(batch_id)` cho từng bước + `run_daily(batch_id)` nối tất cả để chạy không cần Airflow / test đầu–cuối (`pipelines/daily.py`, `--only` / `--skip`)
+- [x] Chạy lại cùng một lô hai lần → không có bản ghi trùng — `make e2e` (`vicap.tools.e2e`): `dags test` hai lần cùng logical date (lô 20261126-090000), cả 11 bảng Iceberg không trùng khoá, ClickHouse `FINAL` = số dòng gold, số dòng lần 2 giống hệt lần 1 (media / asr / embed / predict bỏ qua video đã xử lý, load +0)
+- [x] Lô có 1 video lỗi → video đó vào `ops.quarantine`, các video còn lại vẫn tới dashboard — cùng `make e2e`: 2 video giả `vicap_e2e` qua crawler thật (client giả), mp4 rác → `ops.quarantine` stage `media` (`MediaError: không đọc được duration`), asr / embed bỏ qua nó, video còn lại tới `vicap.video_predictions` + hồ sơ; `quality_check` cảnh báo `quarantined` và `missing_embedding` = 1; `cleanup` xoá hết dữ liệu giả
 
 ### Dashboard
-- [ ] Superset kết nối ClickHouse
-- [ ] Biểu đồ: phân bố nhóm nội dung; bảng creator lọc theo nhóm chính và mức tin cậy; hồ sơ một creator; lịch sử hồ sơ
+- [x] Superset kết nối ClickHouse — `make superset-setup` (`vicap.tools.superset_setup`): tạo view ClickHouse (`v_creators`, `v_creator_labels`, `v_creator_history`, `v_videos`, `v_video_labels`, đọc `FINAL`), kết nối, dataset, chart, dashboard qua REST API; chạy lại không tạo trùng
+- [x] Biểu đồ: phân bố nhóm nội dung; bảng creator lọc theo nhóm chính và mức tin cậy; hồ sơ một creator; lịch sử hồ sơ — dashboard `vicap` 9 chart + bộ lọc Creator / Nhóm chính / Mức tin cậy; đã truy vấn thử cả 9 chart trên lô 5 creator Đợt B
 
 ### Đợt B (đánh giá trên dữ liệu thật)
-- [ ] Crawl Đợt B: 25–30 creator mới, 10 video gần nhất, không chọn lọc
+- [ ] Crawl Đợt B: 20 creator mới, 10 video gần nhất, không chọn lọc
 - [ ] Chạy `daily_pipeline` trên Đợt B
 - [ ] Gán nhãn tay Đợt B theo guideline v5
 - [ ] Đo F1 Cấp 1 (ngưỡng 0,75, `at_least_one=True`) và độ đúng hồ sơ Cấp 2
@@ -121,9 +121,16 @@
 - [ ] DAG `recrawl`: crawl lại theo tần suất đăng
 - [ ] Chọn cách gộp hồ sơ theo số video (dưới 10: trung bình xác suất; từ 10: đếm nhãn)
 - [ ] Cờ đổi hướng nội dung (cosine hồ sơ mới so với cũ)
-- [ ] `apps/backend/` FastAPI (`pip install .[api]`): `/creators` (lọc theo nhãn, số video), `/creators/{username}`, `/creators/{username}/history`, `/compare`; test bằng ClickHouse có dữ liệu v5
-- [ ] `apps/frontend/` (Vite + React): màn Tìm creator, Hồ sơ creator, So sánh creator
-- [ ] Thêm `backend`, `frontend` vào docker-compose profile `app` (`build: ./apps/backend`, `./apps/frontend`)
+- [x] Gộp web app `ct-platform` của Thanh (commit `e68ea5d`, không kèm lịch sử) vào `apps/frontend/`; API ở `vicap.api.app` (`apps/backend/Dockerfile`) đọc ClickHouse thay cho snapshot JSON
+- [x] API `GET /api/creators`, `GET /api/creators/{username}` (kèm `profile` từ `creator_profiles`), `GET /api/thumbnails/{video_id}` (ảnh bìa từ bucket `raw`); test `tests/test_api.py`
+- [x] Bảng ClickHouse `vicap.video_meta` (caption, ngày đăng, lượt xem / thích / bình luận, key ảnh bìa) nạp từ `silver.videos` trong `load_clickhouse`; `make clickhouse-schema` cho volume cũ
+- [x] Profile compose `app` (`backend` :8000, `frontend` nginx :3000), `make up-app`
+- [x] Hồ sơ TikTok của creator: `silver.creators` (Spark, từ `author` / `authorStats` trong `raw_json`) → ClickHouse `vicap.creator_meta`; API trả nickname, bio, follower, tổng tim, tổng video, verified + tương tác trung bình trên video đã crawl
+- [x] Crawler lưu avatar vào `raw/creators/{username}/avatar.{ext}` (link avatar của TikTok hết hạn sau vài ngày), API `/api/avatars/{username}`
+- [x] `localhost` ra `::1` (WSL mirrored) làm Kafka / PyArrow S3 trên host lỗi: client trên host dùng `127.0.0.1`, Kafka quảng bá `127.0.0.1:29092`
+- [x] API `/api/creators/{username}/history` (ảnh chụp hồ sơ + cosine với lần trước) và `/api/compare?u=a&u=b[&u=c]` (tóm tắt + ma trận cosine)
+- [ ] API `/api/creators?label=&min_videos=`; FE màn So sánh creator và biểu đồ dùng `/history`
+- [ ] FE dùng `profile` (nhãn chính + độ tin cậy do pipeline tính) bên cạnh hồ sơ FE tự tính; ảnh nền landing `coastal-landscape.svg` đang thiếu (repo gốc cũng không có)
 
 ## Việc song song
 

@@ -1,0 +1,2 @@
+import {ArrowUpRight} from 'lucide-react';import type {Lang} from '../types/dataset';import {tr} from '../lib/analytics';import CinematicStats from '../components/CinematicStats';
+export default function LandingPage({lang,onExplore,triggerKey}:{lang:Lang;onExplore:()=>void;triggerKey:string}){return <main className="landing"><div className="landing-cta"><button className="primary-button" onClick={onExplore}>{tr(lang,'Khám phá Creator','Explore Creators')}<ArrowUpRight size={17}/></button></div><CinematicStats lang={lang} triggerKey={triggerKey}/></main>}

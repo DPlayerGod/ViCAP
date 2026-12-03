@@ -1,0 +1,2 @@
+import type {LabelStat,Lang} from '../types/dataset';import {labelInfo,labelName,number} from '../lib/analytics';
+export default function StackedBar({stats,lang}:{stats:LabelStat[];lang:Lang}){return <div className="stacked" role="img" aria-label={stats.map(s=>`${labelName(s.label,lang)} ${number(s.percentage,lang,1)}%`).join(', ')}>{stats.map(s=><span key={s.label} style={{width:`${s.percentage}%`,background:labelInfo(s.label).color}} title={`${labelName(s.label,lang)} ${number(s.percentage,lang,1)}%`}/>)}</div>}

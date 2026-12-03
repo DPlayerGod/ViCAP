@@ -14,8 +14,7 @@ cp .env.example .env                    # điền mật khẩu; không commit .e
 Cần Docker Desktop. Trên Windows:
 
 - Cấp 8 GB RAM cho WSL và cho WSL trả RAM thừa về Windows: thêm vào mục `[wsl2]` của `%UserProfile%\.wslconfig` hai dòng `memory=8GB`, `autoMemoryReclaim=gradual` (mục `[experimental]` trên bản WSL cũ), rồi `wsl --shutdown`. Bật theo từng bước (`make up-spark`, `make up-gpu`, …) thì 8 GB là đủ.
-- Nếu WSL dùng `networkingMode=mirrored`: `localhost` ra `::1` trước và kết nối vào Docker treo ~21 s (PyArrow S3 lỗi luôn). Cho Windows ưu tiên IPv4 (PowerShell Admin, đảo lại được):
-  `netsh interface ipv6 set prefixpolicy ::ffff:0:0/96 60 4`
+- WSL `networkingMode=mirrored`: `localhost` vẫn ra `::1` trước, mà cổng Docker chỉ mở trên `127.0.0.1` nên kết nối tới `::1` treo tới hết timeout (PyArrow S3 và kafka-python lỗi luôn, client khác chậm ~3 s). Vì vậy `.env` / `config.py` dùng `127.0.0.1` cho mọi dịch vụ gọi từ host, Kafka quảng bá `127.0.0.1:29092`; trình duyệt vẫn mở `localhost:…` bình thường.
 
 ```bash
 cp .env.example .env                    # điền mọi ô trống (mật khẩu chỉ chữ + số)
@@ -32,7 +31,7 @@ make ps                                 # trạng thái; make stats để xem RA
 | MinIO console | http://localhost:9001 (user root trong `.env`) |
 | Iceberg REST | http://localhost:8181 |
 | ClickHouse | http://localhost:8123, native 9002 |
-| Kafka | localhost:29092 |
+| Kafka | 127.0.0.1:29092 |
 | MLflow | http://localhost:5000 |
 | Superset | http://localhost:8088 (`admin` / `SUPERSET_ADMIN_PASSWORD`) |
 
@@ -89,9 +88,30 @@ make asr         # PhoWhisper trong gpu-worker → silver.transcripts (lần đ�
 make embed       # PhoBERT + SigLIP2 trong gpu-worker → gold.features
 make register    # một lần: models/final_model.pt → MLflow kltn-p1, alias @champion
 make predict     # models:/kltn-p1@champion → gold.video_predictions
+make profile     # gold.video_predictions → gold.creator_profiles + creator_profile_history (Spark)
+make load-clickhouse  # 3 bảng gold → ClickHouse vicap.* (tăng dần); FULL=1 để nạp lại toàn bộ
+make superset-setup   # cần make up-serving: view ClickHouse + dashboard http://localhost:8088/superset/dashboard/vicap/
+make purge CREATORS="a b" YES=1  # xoá hẳn creator khỏi Iceberg, ClickHouse, MinIO (bỏ YES để xem trước)
+```
+
+Cả chuỗi bằng Airflow (DAG `daily_pipeline`, lịch `@daily`, tạo ra ở trạng thái paused):
+
+```bash
+make up-daily    # mọi dịch vụ trừ Superset
+docker compose exec airflow-scheduler airflow dags test daily_pipeline -c '{"creators": "hoanganhquan_blv", "n": 3}'   # chạy thử một lần
+make dag-trigger # hoặc unpause / trigger từ UI localhost:8080
+make e2e         # kiểm tra độ bền: chạy lại cùng lô không trùng, 1 video hỏng bị cách ly (vicap.tools.e2e)
 ```
 
 Cắt ảnh / tách audio là port nguyên script dựng dataset lúc train (`scripts/reference/`); ASR, PhoBERT, SigLIP2 giống notebook (đã so với cache `.npz` của Kaggle, xem TODO).
+
+## Web app
+
+Frontend (`apps/frontend/`, gốc từ `ct-platform` của Thanh) + API `vicap.api.app` đọc ClickHouse. Cách chạy, API và cấu trúc: [apps/README.md](apps/README.md).
+
+```bash
+make up-app   # frontend http://localhost:3000, API http://localhost:8000/docs
+```
 
 ## Test
 
@@ -107,7 +127,7 @@ Test `spark` (cần Java + jar Iceberg) chạy trong container Airflow: `make te
 
 - `src/vicap/`: `config`, `iceberg/` (catalog, reader, writer, tables), `quality/` (check PyArrow + NumPy, suite theo bảng), `storage/` (key MinIO + quy ước tên file, đọc / ghi object, quarantine), `clickhouse/`. `ingestion/` (crawler yt-dlp: `parse`, `message` Kafka, `tiktok`, `crawler`), `bronze/` (Kafka → Bronze), `silver/` (`text`: caption / hashtag như v5, `videos`: Spark), `pipelines/{crawl,bronze,silver}`. Các package `features/`, `model/`, `gold/` mới có khung.
 - `dags/`: định nghĩa DAG Airflow, mỗi task gọi một `vicap.pipelines.run_<bước>`.
-- `apps/`: `backend/` (FastAPI, `pip install .[api]`), `frontend/` (Vite + React).
+- `apps/`: `backend/` (Dockerfile chạy `vicap.api.app`, `pip install .[api]`), `frontend/` (Vite + React, gốc từ `ct-platform`).
 - `infra/`: Dockerfile và cấu hình từng service (airflow, gpu_worker, postgres, minio, clickhouse, kafka, mlflow, superset); `docker-compose.yml` ở gốc.
 - `configs/`: `creators.txt` (creator cần crawl); sau này hashtag, lịch crawl lại.
 - `scripts/`: script Giai đoạn 0 (yt-dlp). Input của phép đối chiếu nằm ở `phase0/phase0_inputs/`.

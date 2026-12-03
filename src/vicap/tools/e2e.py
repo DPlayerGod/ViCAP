@@ -36,9 +36,9 @@ from collections.abc import Sequence
 from typing import Any
 
 import pyarrow as pa
-from pyiceberg.expressions import EqualTo, In, Or
+from pyiceberg.expressions import EqualTo, In
 
-from vicap.config import ClickHouseConfig, MinioConfig, crawler_minio_config
+from vicap.config import ClickHouseConfig, MinioConfig
 from vicap.iceberg.reader import read_table
 from vicap.iceberg.tables import (
     ALL_TABLES,
@@ -222,47 +222,10 @@ def check(batch_id: str) -> list[str]:
 
 
 def cleanup(batch_id: str | None) -> None:
-    catalog, client = _catalog(), _clickhouse()
-    db = ClickHouseConfig().database
-    ids = list(E2E_IDS)
-    for t in ALL_TABLES:
-        if not catalog.table_exists(t.identifier):
-            continue
-        names = {f.name for f in t.schema.fields}
-        conds = []
-        if "video_id" in names:
-            conds.append(In("video_id", ids))
-        if "username" in names:
-            conds.append(EqualTo("username", E2E_USER))
-        if t is OPS_QUALITY_CHECKS and batch_id:
-            conds.append(EqualTo("batch_id", batch_id))
-        if not conds:
-            continue
-        flt = conds[0] if len(conds) == 1 else Or(*conds)
-        table = catalog.load_table(t.identifier)
-        n = read_table(table, flt).num_rows
-        if n:
-            table.delete(delete_filter=flt)
-        print(f"{t.identifier}: xoá {n}")
+    from vicap.tools.purge import purge
 
-    for ch in CH_TABLES:
-        cond = "username = {u:String}" + (" OR video_id IN {ids:Array(String)}" if ch == "video_predictions" else "")
-        client.command(f"ALTER TABLE {db}.{ch} DELETE WHERE {cond} SETTINGS mutations_sync = 2",
-                       parameters={"u": E2E_USER, "ids": ids})
-        print(f"{db}.{ch}: xoá dòng {E2E_USER}")
-
-    lake = s3_filesystem(MinioConfig())
-    cfg = MinioConfig()
-    derived = [f"{cfg.bucket}/{paths.frame(v, k)}" for v in ids for k in range(paths.N_FRAMES)]
-    derived += [f"{cfg.bucket}/{paths.audio(v)}" for v in ids]
-    lake.rm([p for p in derived if lake.exists(p)])
-    crawler = crawler_minio_config()
-    raw_fs = s3_filesystem(crawler)
-    for v in ids:
-        prefix = f"{crawler.raw_bucket}/{paths.raw_prefix(v)}"
-        if raw_fs.exists(prefix):
-            raw_fs.rm(prefix, recursive=True)
-    print("xoá file raw/ và derived/ của video giả")
+    purge([E2E_USER], video_ids=E2E_IDS, batch_ids=[batch_id] if batch_id else [], yes=True,
+          catalog=_catalog(), clickhouse=_clickhouse())
 
 
 def main(argv: Sequence[str] | None = None) -> int:

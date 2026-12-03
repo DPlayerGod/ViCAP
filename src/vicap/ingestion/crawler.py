@@ -9,6 +9,9 @@ Mỗi bài:
 3. Chỉ khi ghi xong mới gửi message (key ``video_id``) vào Kafka. Bronze đọc message thấy key nào thì file
    đó đã có trên MinIO.
 
+Mỗi creator: ở bài đầu tiên tải được, lưu thêm avatar vào ``raw/creators/{username}/avatar.{ext}`` (link avatar
+trong ``itemStruct`` có chữ ký, hết hạn sau vài ngày). Lỗi avatar chỉ ghi log, không làm hỏng bài.
+
 Bài lỗi được thử lại; vẫn lỗi thì gửi message ``status="error"`` để Bronze ghi vào ``ops.quarantine``.
 ``mp4`` đã có trên MinIO thì không tải lại (crawl lại chủ yếu để cập nhật lượt xem / thích), trừ khi
 ``refresh_media=True``. Ảnh bìa, ảnh slideshow và ``info.json`` luôn ghi lại.
@@ -36,7 +39,7 @@ from vicap.storage.objects import s3_filesystem
 from vicap.utils.dates import now_utc
 
 MIN_VIDEO_BYTES = 10_000  # nhỏ hơn thì coi như tải hỏng (Giai đoạn 0)
-_CONTENT_TYPES = {"jpg": "image/jpeg", "png": "image/png"}
+_CONTENT_TYPES = {"jpg": "image/jpeg", "png": "image/png", "webp": "image/webp"}
 
 
 class Client(Protocol):
@@ -139,6 +142,23 @@ def _download_any(client: Client, urls: Iterable[str]) -> bytes:
     raise RuntimeError(f"không tải được từ CDN nào: {last}")
 
 
+def save_avatar(client: Client, store: Store, item: dict[str, Any]) -> str | None:
+    """Avatar của tác giả bài → ``raw/creators/{username}/avatar.{ext}``. Trả key, hoặc ``None`` nếu không có / lỗi."""
+    author = item.get("author") or {}
+    username = str(author.get("uniqueId") or "")
+    urls = [u for u in (author.get("avatarLarger"), author.get("avatarMedium"), author.get("avatarThumb")) if u]
+    if not username or not urls:
+        return None
+    try:
+        data = _download_any(client, urls)
+        key = paths.raw_avatar(username, paths.avatar_ext(data))
+        _put_image(store, key, data)
+        return key
+    except Exception as e:  # noqa: BLE001 — avatar chỉ để hiển thị, không làm hỏng bài
+        logger.warning("[{}] không lưu được avatar: {}", username, e)
+        return None
+
+
 def crawl_post(
     client: Client,
     store: Store,
@@ -148,12 +168,15 @@ def crawl_post(
     batch_id: str,
     crawl_ts: datetime,
     refresh_media: bool = False,
+    with_avatar: bool = False,
 ) -> tuple[VideoMessage, bool]:
     """Tải một bài lên ``raw/``. Trả ``(message, đã bỏ qua mp4 vì có sẵn)``."""
     item = client.fetch_item(username, video_id)
     meta: PostMeta = parse_item(item)
     if meta.video_id != video_id:
         raise ValueError(f"TikTok trả bài {meta.video_id} khi hỏi {video_id}")
+    if with_avatar:
+        save_avatar(client, store, item)
 
     skipped = False
     image_keys: list[str] = []
@@ -237,6 +260,7 @@ def crawl_creators(
             logger.warning("[{}] danh sách bài rỗng", username)
             continue
 
+        avatar_done = False
         for k, video_id in enumerate(ids, 1):
             stats.posts += 1
             crawl_ts = now()
@@ -246,6 +270,7 @@ def crawl_creators(
                     message, skipped = crawl_post(
                         client, store, username, video_id,
                         batch_id=batch_id, crawl_ts=crawl_ts, refresh_media=refresh_media,
+                        with_avatar=not avatar_done,
                     )
                     break
                 except Exception as e:  # noqa: BLE001 — lỗi tạm thời (vd. status=10231) thường qua khi thử lại
@@ -260,6 +285,7 @@ def crawl_creators(
                 )
 
             send(message)
+            avatar_done = avatar_done or message.ok
             stats.ok += message.ok
             stats.failed += not message.ok
             stats.media_skipped += skipped

@@ -41,7 +41,7 @@ def _optional(name: str, default: str):
 
 @dataclass(frozen=True)
 class MinioConfig:
-    endpoint: str = _optional("MINIO_ENDPOINT", "http://localhost:9000")
+    endpoint: str = _optional("MINIO_ENDPOINT", "http://127.0.0.1:9000")
     access_key: str = _required("AWS_ACCESS_KEY_ID")
     secret_key: str = _required("AWS_SECRET_ACCESS_KEY")
     region: str = _optional("AWS_REGION", "us-east-1")
@@ -63,9 +63,9 @@ def crawler_minio_config() -> MinioConfig:
 @dataclass(frozen=True)
 class IcebergConfig:
     catalog_name: str = "lakehouse"
-    uri: str = _optional("CATALOG_URI_CLIENT", "http://localhost:8181")
+    uri: str = _optional("CATALOG_URI_CLIENT", "http://127.0.0.1:8181")
     warehouse: str = _optional("CATALOG_WAREHOUSE", "s3://lakehouse/warehouse/")
-    s3_endpoint: str = _optional("MINIO_ENDPOINT", "http://localhost:9000")
+    s3_endpoint: str = _optional("MINIO_ENDPOINT", "http://127.0.0.1:9000")
     access_key: str = _required("AWS_ACCESS_KEY_ID")
     secret_key: str = _required("AWS_SECRET_ACCESS_KEY")
     region: str = _optional("AWS_REGION", "us-east-1")
@@ -73,7 +73,7 @@ class IcebergConfig:
 
 @dataclass(frozen=True)
 class ClickHouseConfig:
-    host: str = _optional("CLICKHOUSE_HOST", "localhost")
+    host: str = _optional("CLICKHOUSE_HOST", "127.0.0.1")
     port: int = field(default_factory=lambda: int(_env("CLICKHOUSE_PORT", "8123")))
     username: str = _required("CLICKHOUSE_USER")
     password: str = _required("CLICKHOUSE_PASSWORD")
@@ -83,14 +83,14 @@ class ClickHouseConfig:
 
 @dataclass(frozen=True)
 class KafkaConfig:
-    bootstrap_servers: str = _optional("KAFKA_BOOTSTRAP_SERVERS", "localhost:29092")
+    bootstrap_servers: str = _optional("KAFKA_BOOTSTRAP_SERVERS", "127.0.0.1:29092")
     topic: str = _optional("KAFKA_TOPIC_VIDEOS", "tiktok.videos")
     group_id: str = "bronze-writer"  # PLAN mục 5: tắt auto commit, commit sau khi ghi Iceberg
 
 
 @dataclass(frozen=True)
 class MlflowConfig:
-    tracking_uri: str = _optional("MLFLOW_TRACKING_URI", "http://localhost:5000")
+    tracking_uri: str = _optional("MLFLOW_TRACKING_URI", "http://127.0.0.1:5000")
     model_name: str = "kltn-p1"
     model_alias: str = "champion"
 

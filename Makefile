@@ -1,10 +1,11 @@
 .PHONY: up up-all down build ps stats logs test test-integration lint dag-trigger \
-        up-crawl up-spark up-gpu up-serving crawl bronze silver media asr embed register predict profile test-spark
+        up-crawl up-spark up-gpu up-serving up-daily crawl bronze silver media asr embed register predict profile load-clickhouse test-spark e2e \
+        superset-setup purge up-app clickhouse-schema
 
 PROFILE ?= core
 DAG ?= daily_pipeline
 N ?= 10
-ALL_PROFILES := core stream pipeline ml serving
+ALL_PROFILES := core stream pipeline ml serving app
 PROFILE_FLAGS = $(foreach p,$(PROFILE),--profile $(p))
 DC := docker compose --profile "*"
 
@@ -22,7 +23,7 @@ up-all:
 # Airflow 3: task gọi Execution API của api-server → api-server luôn phải chạy cùng scheduler.
 CORE_SVCS    := postgres minio minio-init iceberg-rest
 AIRFLOW_SVCS := airflow-init airflow-api-server airflow-scheduler airflow-dag-processor
-OPTIONAL_SVCS := kafka kafka-init docker-proxy mlflow clickhouse superset superset-init
+OPTIONAL_SVCS := kafka kafka-init docker-proxy mlflow clickhouse superset superset-init backend frontend
 
 # $(call only,<dịch vụ cần>): bật danh sách đó, dừng các dịch vụ tuỳ chọn không có trong danh sách
 define only
@@ -45,6 +46,14 @@ up-gpu:
 # nạp ClickHouse + xem dashboard
 up-serving:
 	$(call only,$(CORE_SVCS) $(AIRFLOW_SVCS) clickhouse superset-init superset)
+
+# web app (apps/): backend FastAPI :8000 + frontend :3000; đọc ClickHouse đã nạp, không cần Airflow
+up-app:
+	$(call only,$(CORE_SVCS) clickhouse backend frontend)
+
+# DAG daily_pipeline đủ bước (crawl → … → load_clickhouse): mọi thứ trừ Superset
+up-daily:
+	$(call only,$(CORE_SVCS) $(AIRFLOW_SVCS) kafka kafka-init docker-proxy mlflow clickhouse)
 
 down:
 	$(DC) down
@@ -87,6 +96,22 @@ silver:
 profile:
 	docker compose exec airflow-scheduler python -m vicap.pipelines.profile $(if $(BATCH),--batch-id $(BATCH))
 
+# 3 bảng gold + silver.videos → ClickHouse vicap.* (nạp tăng dần theo predicted_at / updated_at); FULL=1 nạp lại hết
+load-clickhouse:
+	docker compose exec airflow-scheduler python -m vicap.pipelines.load_clickhouse $(if $(FULL),--full)
+
+# Tạo bảng ClickHouse còn thiếu khi volume đã có dữ liệu (init.sql chỉ dùng IF NOT EXISTS)
+clickhouse-schema:
+	docker compose exec -T clickhouse sh -c 'clickhouse-client --user "$$CLICKHOUSE_USER" --password "$$CLICKHOUSE_PASSWORD" --multiquery' < infra/clickhouse/init.sql
+
+# View ClickHouse + kết nối, dataset, chart, dashboard Superset (cần make up-serving); chạy lại được
+superset-setup:
+	uv run python -m vicap.tools.superset_setup
+
+# Xoá hẳn creator khỏi Iceberg, ClickHouse, MinIO: make purge CREATORS="a b" (thêm YES=1 để xoá thật)
+purge:
+	docker compose exec airflow-scheduler python -m vicap.tools.purge $(foreach c,$(CREATORS),--creator $(c)) $(if $(YES),--yes)
+
 # 8 ảnh + audio → lakehouse/derived/ + silver.media, chạy trên máy host (uv sync --extra media)
 media:
 	uv run python -m vicap.pipelines.media $(if $(BATCH),--batch-id $(BATCH))
@@ -121,3 +146,18 @@ test-spark:
 
 dag-trigger:
 	docker compose exec airflow-scheduler airflow dags trigger $(DAG)
+
+# Kiểm tra độ bền daily_pipeline (cần make up-daily): bơm 2 video giả vicap_e2e (1 mp4 hỏng) vào lô E2E_BATCH,
+# chạy DAG hai lần cùng logical date, mỗi lần check (không trùng khoá, video hỏng bị cách ly, video tốt tới
+# ClickHouse), rồi xoá dữ liệu giả. Dừng ở bước lỗi thì dọn bằng: python -m vicap.tools.e2e cleanup --batch-id …
+E2E_DATE ?= 2026-11-26T09:00:00+00:00
+E2E_BATCH ?= 20261126-090000
+E2E_CONF ?= {"creators": "hoanganhquan_blv", "n": 1}
+E2E = docker compose exec -T airflow-scheduler
+e2e:
+	$(E2E) python -m vicap.tools.e2e seed --batch-id $(E2E_BATCH)
+	$(E2E) airflow dags test $(DAG) $(E2E_DATE) -c '$(E2E_CONF)'
+	$(E2E) python -m vicap.tools.e2e check --batch-id $(E2E_BATCH)
+	$(E2E) airflow dags test $(DAG) $(E2E_DATE) -c '$(E2E_CONF)'
+	$(E2E) python -m vicap.tools.e2e check --batch-id $(E2E_BATCH)
+	$(E2E) python -m vicap.tools.e2e cleanup --batch-id $(E2E_BATCH)

@@ -12,7 +12,13 @@ import pyarrow as pa
 import pytest
 from pyiceberg.io.pyarrow import schema_to_pyarrow
 
-from vicap.iceberg.tables import GOLD_CREATOR_PROFILE_HISTORY, GOLD_CREATOR_PROFILES, GOLD_VIDEO_PREDICTIONS
+from vicap.iceberg.tables import (
+    GOLD_CREATOR_PROFILE_HISTORY,
+    GOLD_CREATOR_PROFILES,
+    GOLD_VIDEO_PREDICTIONS,
+    SILVER_CREATORS,
+    SILVER_VIDEOS,
+)
 from vicap.iceberg.writer import replace_by_keys, write_table
 from vicap.pipelines.load_clickhouse import run_load_clickhouse
 
@@ -52,8 +58,11 @@ def test_load_real_clickhouse(ch_db, iceberg_scratch) -> None:
     preds = iceberg_scratch("video_predictions", GOLD_VIDEO_PREDICTIONS)
     prof = iceberg_scratch("creator_profiles", GOLD_CREATOR_PROFILES)
     hist = iceberg_scratch("creator_profile_history", GOLD_CREATOR_PROFILE_HISTORY)
+    iceberg_scratch("videos", SILVER_VIDEOS)
+    creators = iceberg_scratch("creators", SILVER_CREATORS)
     ns = preds.name()[-2]
     sources = {t: f"{ns}.{t}" for t in ("video_predictions", "creator_profiles", "creator_profile_history")}
+    sources |= {"video_meta": f"{ns}.videos", "creator_meta": f"{ns}.creators"}  # không đọc silver.* thật
 
     def pred(vid, ts, label):
         return {"video_id": vid, "username": "a", "probs": [0.5] * 20, "labels": [label], "threshold": 0.75,
@@ -65,11 +74,18 @@ def test_load_real_clickhouse(ch_db, iceberg_scratch) -> None:
     write_table(preds, _rows(preds, [pred("1", T1, "Sports"), pred("2", T1, "Tech")]))
     write_table(prof, _rows(prof, [prof_row]))
     write_table(hist, _rows(hist, [{"snapshot_date": date(2026, 11, 26), **prof_row}]))
+    write_table(creators, _rows(creators, [{
+        "username": "a", "unique_id": "A", "nickname": "Chị A", "bio": "dòng 1\ndòng 2", "verified": True,
+        "private_account": None, "follower_count": 10, "following_count": None, "heart_count": 99, "video_count": 3,
+        "crawl_ts": T1, "batch_id": "b", "updated_at": T1}]))
 
     def run(**kw):
         return run_load_clickhouse(client=client, database=db, sources=sources, **kw).loaded
 
-    assert run() == {"video_predictions": 2, "creator_profiles": 1, "creator_profile_history": 1}
+    assert run() == {"video_predictions": 2, "creator_profiles": 1, "creator_profile_history": 1, "video_meta": 0,
+                     "creator_meta": 1}
+    meta = client.query(f"SELECT nickname, bio, verified, private_account, heart_count FROM {db}.creator_meta FINAL")
+    assert meta.result_rows == [("Chị A", "dòng 1\ndòng 2", True, None, 99)]
     assert set(run().values()) == {0}
 
     replace_by_keys(preds, _rows(preds, [pred("1", T2, "Food_Review")]))  # dự đoán lại video 1
