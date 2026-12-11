@@ -24,6 +24,8 @@ export interface VideoItem {
   views: number | null;
 
   thumbnail?: string | null;
+  /** mp4 gốc qua API (/api/videos/{id}); bài slideshow trả 404 → FE lùi về TikTok. */
+  video?: string | null;
   url?: string;
   caption: string | null;
 

@@ -21,6 +21,7 @@ data/
 models/
 test_out/
 *.mp4
+!apps/frontend/public/roberto-head.mp4
 *.mp3
 mlruns/
 

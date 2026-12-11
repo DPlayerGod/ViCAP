@@ -56,6 +56,9 @@ HISTORY = [
 ]
 
 
+MP4 = bytes(range(256)) * 4  # 1024 byte giả làm video
+
+
 class _Res:
     def __init__(self, rows: list[dict], cols: list[str]):
         self.column_names = cols
@@ -92,8 +95,15 @@ class FakeS3:
     def __init__(self):
         self.read: list[str] = []
 
-    def cat_file(self, path: str) -> bytes:
+    def size(self, path: str) -> int:
+        if path != "raw/videos/7001/video.mp4":
+            raise FileNotFoundError(path)
+        return len(MP4)
+
+    def cat_file(self, path: str, start: int | None = None, end: int | None = None) -> bytes:
         self.read.append(path)
+        if path.endswith("video.mp4"):
+            return MP4[start:end]
         if path.endswith("8001/cover.png"):
             raise FileNotFoundError(path)
         return b"\xff\xd8jpeg"
@@ -136,7 +146,7 @@ def test_creator_profile_contract(client) -> None:
     assert body["engagement"] == {"videos": 1, "avgViews": 1000, "avgLikes": 0, "avgComments": 0, "rate": 0.01}
     first, second = body["videos"]
     assert first == {
-        "id": "7001", "title": "review laptop", "thumbnail": "/api/thumbnails/7001",
+        "id": "7001", "title": "review laptop", "thumbnail": "/api/thumbnails/7001", "video": "/api/videos/7001",
         "publishedAt": "2026-11-01T12:00:00+00:00", "likes": 0, "comments": None, "shares": 5, "saves": 5,
         "views": 1000,
         "caption": "review laptop", "url": "https://www.tiktok.com/@Hung.RV/video/7001",
@@ -205,3 +215,23 @@ def test_compare_validation(client) -> None:
     r = client.get("/api/compare", params=[("u", "hung.rv"), ("u", "nobody")])
     assert r.status_code == 404 and "nobody" in r.json()["detail"]
     assert client.get("/api/compare").status_code == 422
+
+
+def test_video_stream_supports_range(client) -> None:
+    full = client.get("/api/videos/7001")
+    assert full.status_code == 200 and full.headers["content-type"] == "video/mp4" and full.content == MP4
+    assert full.headers["accept-ranges"] == "bytes"
+    part = client.get("/api/videos/7001", headers={"Range": "bytes=100-199"})
+    assert part.status_code == 206 and part.content == MP4[100:200]
+    assert part.headers["content-range"] == "bytes 100-199/1024"
+    tail = client.get("/api/videos/7001", headers={"Range": "bytes=-24"})
+    assert tail.status_code == 206 and tail.content == MP4[-24:]
+    assert client.get("/api/videos/7001", headers={"Range": "bytes=5000-"}).status_code == 416
+    assert client.get("/api/videos/7002").status_code == 404  # slideshow / chưa tải mp4
+    assert client.get("/api/videos/abc").status_code == 404  # id không hợp lệ
+
+
+def test_video_range_is_capped(client, monkeypatch) -> None:
+    monkeypatch.setattr("vicap.api.app.VIDEO_CHUNK", 64)
+    r = client.get("/api/videos/7001", headers={"Range": "bytes=0-"})
+    assert r.status_code == 206 and r.headers["content-range"] == "bytes 0-63/1024" and len(r.content) == 64

@@ -29,11 +29,8 @@ export default function VideoPreview({id, lang}: {id: string; lang: Lang}) {
         onError={() => setStatus('error')}/>
       {status !== 'ready' && <p className="text-xs text-muted mt-2" role="status">
         {status === 'loading' ? tr(lang, 'Đang tải trình phát TikTok…', 'Loading TikTok player…')
-          : status === 'slow' ? tr(lang, 'Trình phát chưa phản hồi. Bạn có thể mở video gốc bên dưới.', 'The player has not responded. You can open the original video below.')
-          : tr(lang, 'Không phát được video tại đây. Hãy thử mở video gốc bên dưới.', 'Unable to play here. Try opening the original video below.')}
+          : status === 'slow' ? tr(lang, 'Trình phát chưa phản hồi.', 'The player has not responded.')
+          : tr(lang, 'Không phát được video tại đây.', 'Unable to play here.')}
       </p>}
-    <p className="text-xs text-muted mt-2">{tr(lang,
-      'Phát qua TikTok; nếu video không khả dụng hoặc bị chặn, hãy chọn “Video gốc”.',
-      'Plays through TikTok; if the video is unavailable or blocked, choose “Original video”.')}</p>
   </section>;
 }

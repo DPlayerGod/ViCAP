@@ -13,7 +13,7 @@
 .video-player{display:block;width:100%;max-width:340px;aspect-ratio:9/16;margin:auto;border:0;border-radius:8px;background:#111}
 .hover-video{position:relative;border-radius:8px;overflow:hidden}
 .hover-video-player{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none;opacity:0;z-index:1}
-.hover-video-player.is-playing{opacity:1}
+.hover-video-player.is-playing{opacity:1}video.hover-video-player{object-fit:cover;background:#000}
 .hover-video .weight-badge,.hover-video .play-badge{z-index:2;pointer-events:none}
 .hover-preview-hint{position:absolute;bottom:8px;left:8px;right:8px;z-index:2;padding:7px 9px;border-radius:6px;background:#111b;color:#fff;font-size:10px;pointer-events:none;opacity:0;transition:opacity .15s}
 .hover-video:hover .hover-preview-hint,.hover-video:focus-within .hover-preview-hint{opacity:1}

@@ -3,6 +3,8 @@
 - ``GET /api/creators``: mọi creator có dự đoán.
 - ``GET /api/creators/{username}``: một creator (bỏ ``@``, không phân biệt hoa thường).
 - ``GET /api/thumbnails/{video_id}``: ảnh bìa, đọc từ bucket ``raw`` bằng key ``vicap-pipeline`` (chỉ đọc).
+- ``GET /api/videos/{video_id}``: file ``video.mp4`` gốc trong bucket ``raw`` (hỗ trợ ``Range`` để trình duyệt
+  phát / tua); FE dùng để xem trước khi rê chuột, khỏi phụ thuộc trình phát TikTok. Bài slideshow không có mp4 → 404.
 - ``GET /api/avatars/{username}``: avatar crawler đã lưu ở ``raw/creators/{username}/avatar.{ext}``.
 - ``GET /api/creators/{username}/history``: ảnh chụp hồ sơ nhãn theo ngày (``creator_profile_history``), kèm cosine
   với ảnh chụp liền trước để thấy creator đổi hướng nội dung.
@@ -25,20 +27,23 @@ Dữ liệu do ``load_clickhouse`` nạp; bảng dùng ``FINAL``. Chạy trên h
 from __future__ import annotations
 
 import math
+import re
 from collections import defaultdict
 from datetime import UTC, datetime
 from functools import lru_cache
 from typing import Annotated, Any
 
-from fastapi import Depends, FastAPI, HTTPException, Query, Response
+from fastapi import Depends, FastAPI, Header, HTTPException, Query, Response
 from loguru import logger
 
 from vicap.config import P1_LABELS, MinioConfig, ModelConfig
-from vicap.storage.paths import raw_avatar_prefix
+from vicap.storage.paths import VIDEO_FILE, raw_avatar_prefix, raw_video
 
 PROFILE_LABELS = ModelConfig().profile_labels
 IMAGE_TYPES = {"jpg": "image/jpeg", "jpeg": "image/jpeg", "png": "image/png", "webp": "image/webp"}
 CACHE = {"Cache-Control": "public, max-age=86400"}
+VIDEO_CHUNK = 2 * 1024 * 1024  # mỗi phản hồi 206 tối đa 2 MiB; trình duyệt tự xin đoạn tiếp
+_RANGE = re.compile(r"^bytes=(\d*)-(\d*)$")
 
 VIDEOS_SQL = """
 SELECT p.video_id, p.username, p.probs, p.labels, p.predicted_at,
@@ -124,6 +129,7 @@ def video_json(row: dict) -> dict:
         "id": row["video_id"],
         "title": caption,
         "thumbnail": f"/api/thumbnails/{row['video_id']}" if row.get("thumbnail_key") else None,
+        "video": f"/api/videos/{row['video_id']}",
         "publishedAt": _iso(row.get("posted_at")),
         "likes": _count(row.get("like_count")),
         "comments": _count(row.get("comment_count")),
@@ -306,6 +312,42 @@ def thumbnail(video_id: str, db: DB, s3: S3) -> Response:
     if not key:
         raise HTTPException(status_code=404, detail="No thumbnail")
     return _image(s3, key)
+
+
+@app.get("/api/videos/{video_id}")
+def video(video_id: str, s3: S3, range_: Annotated[str | None, Header(alias="range")] = None) -> Response:
+    try:
+        path = f"{MinioConfig.raw_bucket}/{raw_video(video_id, VIDEO_FILE)}"
+    except ValueError:
+        raise HTTPException(status_code=404, detail="No video") from None
+    try:
+        size = int(s3.size(path))
+    except FileNotFoundError:
+        raise HTTPException(status_code=404, detail="No video") from None
+    except Exception as e:
+        logger.warning("MinIO: {}", e)
+        raise HTTPException(status_code=503, detail="Object storage unavailable") from None
+    headers = {**CACHE, "Accept-Ranges": "bytes"}
+    m = _RANGE.match(range_.strip()) if range_ else None
+    if m is None or not (m[1] or m[2]):
+        start, end, status = 0, size - 1, 200
+    else:
+        if m[1]:
+            start, end = int(m[1]), int(m[2]) if m[2] else size - 1
+        else:  # "bytes=-N": N byte cuối
+            start, end = max(0, size - int(m[2])), size - 1
+        if start >= size or end < start:
+            raise HTTPException(status_code=416, detail="Range not satisfiable",
+                                headers={"Content-Range": f"bytes */{size}"})
+        end = min(end, size - 1, start + VIDEO_CHUNK - 1)
+        status = 206
+        headers["Content-Range"] = f"bytes {start}-{end}/{size}"
+    try:
+        data = s3.cat_file(path, start=start, end=end + 1)
+    except Exception as e:
+        logger.warning("MinIO: {}", e)
+        raise HTTPException(status_code=503, detail="Object storage unavailable") from None
+    return Response(data, status_code=status, media_type="video/mp4", headers=headers)
 
 
 @app.get("/api/avatars/{username}")
