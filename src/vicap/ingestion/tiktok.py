@@ -5,7 +5,9 @@
   của yt-dlp (có thể đổi giữa các phiên bản), nên ``yt-dlp`` được ghim trong ``pyproject.toml``. Dùng hàm này
   vì ``itemStruct`` có ``imagePost`` (ảnh slideshow) và không chứa cookie / header như ``info.json`` của yt-dlp.
 - URL mp4: dựng lại info của yt-dlp từ ``itemStruct`` rồi chọn format như Giai đoạn 0 (bỏ bản watermark
-  ``download``, ưu tiên h264).
+  ``download``, ưu tiên h264). Có bài TikTok chỉ trả nhạc nền, không có luồng hình (``playAddr``, ``bitrateInfo``,
+  ``downloadAddr`` đều rỗng khi chưa đăng nhập): khi đó ``b`` chọn format ``audio``, nên ``video_source`` báo
+  ``NoVideoStreamError`` thay vì để file nhạc thành ``video.mp4``.
 
 Không cần cookie (Giai đoạn 0: 246 bài tải được không cookie). Bị chặn thì truyền
 ``cookies_from_browser="firefox"`` (Chrome trên Windows không đọc được cookie).
@@ -28,6 +30,23 @@ class TikTokError(RuntimeError):
         super().__init__(f"{video_id}: TikTok status={status}")
         self.video_id = video_id
         self.status = status
+
+
+class NoVideoStreamError(RuntimeError):
+    """TikTok không trả luồng hình cho bài (chỉ có nhạc nền). Lỗi cố định: thử lại không có ích."""
+
+    def __init__(self, video_id: str, format_id: Any = None):
+        super().__init__(f"{video_id}: TikTok không trả luồng hình (format={format_id})")
+        self.video_id = video_id
+
+
+def require_video(selected: dict[str, Any], video_id: str) -> str:
+    """URL của format yt-dlp đã chọn; báo lỗi nếu format đó không có hình (``vcodec="none"``)."""
+    if selected.get("vcodec") == "none":
+        raise NoVideoStreamError(video_id, selected.get("format_id"))
+    if not selected.get("url"):
+        raise RuntimeError(f"{video_id}: yt-dlp không chọn được format mp4")
+    return selected["url"]
 
 
 def post_url(username: str, video_id: str) -> str:
@@ -62,10 +81,9 @@ class TikTokClient:
         info = self._ie._parse_aweme_video_web(item, url, str(item["id"]))
         self._ydl.add_default_extra_info(info, self._ie, url)
         selected = self._ydl.process_ie_result(info, download=False)
-        if not selected.get("url"):
-            raise RuntimeError(f"{item['id']}: yt-dlp không chọn được format mp4")
+        video_url = require_video(selected, str(item["id"]))
         headers = selected.get("http_headers") or info.get("http_headers") or {}
-        return selected["url"], headers
+        return video_url, headers
 
     def download(self, url: str, headers: dict[str, str] | None = None) -> bytes:
         with self._ydl.urlopen(Request(url, headers=headers or {})) as resp:

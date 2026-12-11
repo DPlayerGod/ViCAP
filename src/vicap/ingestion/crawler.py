@@ -12,7 +12,8 @@ Mỗi bài:
 Mỗi creator: ở bài đầu tiên tải được, lưu thêm avatar vào ``raw/creators/{username}/avatar.{ext}`` (link avatar
 trong ``itemStruct`` có chữ ký, hết hạn sau vài ngày). Lỗi avatar chỉ ghi log, không làm hỏng bài.
 
-Bài lỗi được thử lại; vẫn lỗi thì gửi message ``status="error"`` để Bronze ghi vào ``ops.quarantine``.
+Bài lỗi được thử lại (trừ ``NoVideoStreamError``: TikTok không trả luồng hình, thử lại cũng vậy); vẫn lỗi thì
+gửi message ``status="error"`` để Bronze ghi vào ``ops.quarantine``.
 ``mp4`` đã có trên MinIO thì không tải lại (crawl lại chủ yếu để cập nhật lượt xem / thích), trừ khi
 ``refresh_media=True``. Ảnh bìa, ảnh slideshow và ``info.json`` luôn ghi lại.
 
@@ -34,6 +35,7 @@ from loguru import logger
 from vicap.config import KafkaConfig, MinioConfig, crawler_minio_config
 from vicap.ingestion.message import VideoMessage
 from vicap.ingestion.parse import SLIDESHOW, PostMeta, parse_item
+from vicap.ingestion.tiktok import NoVideoStreamError
 from vicap.storage import paths
 from vicap.storage.objects import s3_filesystem
 from vicap.utils.dates import now_utc
@@ -265,9 +267,10 @@ def crawl_creators(
             stats.posts += 1
             crawl_ts = now()
             error = ""
+            result: tuple[VideoMessage, bool] | None = None
             for attempt in range(retries + 1):
                 try:
-                    message, skipped = crawl_post(
+                    result = crawl_post(
                         client, store, username, video_id,
                         batch_id=batch_id, crawl_ts=crawl_ts, refresh_media=refresh_media,
                         with_avatar=not avatar_done,
@@ -276,8 +279,12 @@ def crawl_creators(
                 except Exception as e:  # noqa: BLE001 — lỗi tạm thời (vd. status=10231) thường qua khi thử lại
                     error = f"{type(e).__name__}: {e}"
                     logger.info("[{} {}] lần {} lỗi: {}", username, video_id, attempt + 1, error)
+                    if isinstance(e, NoVideoStreamError):
+                        break
                     if attempt < retries:
                         pause(3 * (attempt + 1))
+            if result is not None:
+                message, skipped = result
             else:
                 message, skipped = (
                     VideoMessage.failed(video_id, username, batch_id=batch_id, crawl_ts=crawl_ts, error=error),

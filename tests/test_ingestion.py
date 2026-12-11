@@ -10,6 +10,7 @@ import pytest
 from vicap.ingestion.crawler import CrawlStats, KafkaSink, crawl_creators, crawl_post
 from vicap.ingestion.message import MessageError, VideoMessage
 from vicap.ingestion.parse import ItemParseError, extract_hashtags, parse_item, strip_hashtags
+from vicap.ingestion.tiktok import NoVideoStreamError, require_video
 from vicap.pipelines.crawl import read_creators
 
 JPEG = b"\xff\xd8\xff" + b"j" * 100
@@ -177,10 +178,12 @@ class FakeStore:
 
 class FakeClient:
     def __init__(self, items: dict[str, dict], posts: dict[str, list[str]], files: dict[str, bytes],
-                 fail_fetch: dict[str, int] | None = None):
+                 fail_fetch: dict[str, int] | None = None, no_video: set[str] | None = None):
         self.items, self.posts, self.files = items, posts, files
         self.fail_fetch = dict(fail_fetch or {})  # video_id → số lần lỗi trước khi qua
+        self.no_video = set(no_video or ())  # bài TikTok chỉ trả nhạc nền
         self.downloads: list[str] = []
+        self.fetches: list[str] = []
 
     def list_post_ids(self, username, n):
         if username not in self.posts:
@@ -188,12 +191,15 @@ class FakeClient:
         return self.posts[username][:n]
 
     def fetch_item(self, username, video_id):
+        self.fetches.append(video_id)
         if self.fail_fetch.get(video_id, 0) > 0:
             self.fail_fetch[video_id] -= 1
             raise RuntimeError("status=10231")
         return self.items[video_id]
 
     def video_source(self, item, username):
+        if item["id"] in self.no_video:
+            raise NoVideoStreamError(item["id"], "audio")
         return f"https://cdn/mp4/{item['id']}", {"Referer": "x"}
 
     def download(self, url, headers=None):
@@ -279,6 +285,24 @@ def test_crawl_creators_retries_then_sends_error_message():
     assert by_id["11"].ok  # lỗi 1 lần rồi qua
     assert not by_id["22"].ok and "10231" in by_id["22"].error
     assert (stats.ok, stats.failed) == (1, 1)
+
+
+def test_require_video_rejects_audio_only_format():
+    assert require_video({"format_id": "h264_540p", "vcodec": "h264", "url": "https://cdn/v"}, "11") == "https://cdn/v"
+    with pytest.raises(NoVideoStreamError, match="luồng hình"):
+        require_video({"format_id": "audio", "vcodec": "none", "acodec": "aac", "url": "https://cdn/a"}, "11")
+    with pytest.raises(RuntimeError, match="format mp4"):
+        require_video({"vcodec": "h264"}, "11")
+
+
+def test_crawl_creators_does_not_retry_post_without_video_stream():
+    client = make_client(no_video={"11"})
+    stats, sent, store = run(client, retries=2)
+    by_id = {m.video_id: m for m in sent}
+    assert not by_id["11"].ok and "NoVideoStreamError" in by_id["11"].error
+    assert client.fetches.count("11") == 1  # lỗi cố định: không thử lại
+    assert not any(k.startswith("videos/11/") for k in store.objects)  # không lưu nhạc thành video.mp4
+    assert by_id["22"].ok and (stats.ok, stats.failed) == (1, 1)
 
 
 def test_crawl_creators_records_creator_errors_and_respects_n():
