@@ -6,7 +6,6 @@
 #   stream   Kafka (+tạo topic)
 #   pipeline Airflow 3 (api-server, scheduler, dag-processor) + docker-socket-proxy; cần core + stream
 #   ml       MLflow + image gpu-worker (DockerOperator gọi); cần core
-#   serving  Superset; cần core
 #   app      web app: backend (FastAPI, vicap.api.app) + frontend (nginx); cần core
 # Ví dụ: make up PROFILE="core stream pipeline ml"
 
@@ -330,38 +329,6 @@ services:
       resources:
         reservations:
           devices: [{driver: nvidia, count: all, capabilities: [gpu]}]
-    networks: [lakehouse]
-
-  # ────────────────────────────── serving ─────────────────────────────
-  superset-init:
-    build:
-      context: .
-      dockerfile: infra/superset/Dockerfile
-    image: vicap/superset:dev
-    profiles: ["serving"]
-    depends_on:
-      postgres: {condition: service_healthy}
-    environment: &superset-env
-      SUPERSET_SECRET_KEY: ${SUPERSET_SECRET_KEY:?}
-      SUPERSET_DATABASE_URI: postgresql+psycopg2://${POSTGRES_USER:?}:${POSTGRES_PASSWORD:?}@postgres:5432/superset
-      SUPERSET_ADMIN_PASSWORD: ${SUPERSET_ADMIN_PASSWORD:?}
-    command: >
-      sh -c "superset db upgrade &&
-      (superset fab create-admin --username admin --firstname ViCAP --lastname Admin
-      --email admin@localhost --password \"$$SUPERSET_ADMIN_PASSWORD\" || true) &&
-      superset init"
-    networks: [lakehouse]
-
-  superset:
-    image: vicap/superset:dev
-    profiles: ["serving"]
-    restart: unless-stopped
-    mem_limit: 1g
-    depends_on:
-      superset-init: {condition: service_completed_successfully}
-      clickhouse: {condition: service_healthy}
-    environment: *superset-env
-    ports: ["127.0.0.1:${SUPERSET_PORT:-8088}:8088"]
     networks: [lakehouse]
 
   # ──────────────────────────────── app ───────────────────────────────

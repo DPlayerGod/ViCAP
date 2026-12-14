@@ -1,7 +1,7 @@
 """Ghi dòng bị cách ly vào bảng Iceberg ``ops.quarantine`` (mức "cách ly dòng", PLAN mục 9.3).
 
 Mỗi dòng ``bad`` của ``split_valid`` thành một dòng ``ops.quarantine``. Dạng bảng thay cho file Parquet
-để đếm, lọc, join, đưa lên Superset và chạy lại dễ hơn. Lỗi cấp lô vẫn ghi file vào ``quarantine/`` trên
+để đếm, lọc, join, đưa lên dashboard và chạy lại dễ hơn. Lỗi cấp lô vẫn ghi file vào ``quarantine/`` trên
 MinIO (``vicap.storage.quarantine``).
 
 Cách dùng::

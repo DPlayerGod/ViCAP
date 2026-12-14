@@ -18,10 +18,10 @@ Cần Docker Desktop. Trên Windows:
 
 ```bash
 cp .env.example .env                    # điền mọi ô trống (mật khẩu chỉ chữ + số)
-make build                              # image airflow, gpu-worker, mlflow, superset
+make build                              # image airflow, gpu-worker, mlflow, backend, frontend
 make up PROFILE="core stream"           # MinIO, Iceberg REST, ClickHouse, Postgres, Kafka
 make up PROFILE="core stream pipeline ml"
-make up-all                             # cả Superset
+make up-all                             # cả web app
 make ps                                 # trạng thái; make stats để xem RAM
 ```
 
@@ -33,7 +33,6 @@ make ps                                 # trạng thái; make stats để xem RA
 | ClickHouse | http://localhost:8123, native 9002 |
 | Kafka | 127.0.0.1:29092 |
 | MLflow | http://localhost:5000 |
-| Superset | http://localhost:8088 (`admin` / `SUPERSET_ADMIN_PASSWORD`) |
 
 Bật theo bước pipeline để tiết kiệm RAM (dừng các dịch vụ bước đó không cần):
 
@@ -42,7 +41,6 @@ Bật theo bước pipeline để tiết kiệm RAM (dừng các dịch vụ bư
 | `make up-crawl` | Kafka | |
 | `make up-spark` | — (Spark chạy trong `airflow-scheduler`) | ~1,4 GB nghỉ, ~2,5 GB lúc Spark chạy |
 | `make up-gpu` | `docker-proxy`, MLflow (+ container gpu-worker ~3 GB khi chạy) | |
-| `make up-serving` | ClickHouse, Superset | |
 
 Windows chưa có `make`: `winget install ezwinports.make` (hoặc chạy lệnh `docker compose` tương ứng trong Makefile).
 
@@ -90,14 +88,13 @@ make register    # một lần: models/final_model.pt → MLflow kltn-p1, alias 
 make predict     # models:/kltn-p1@champion → gold.video_predictions
 make profile     # gold.video_predictions → gold.creator_profiles + creator_profile_history (Spark)
 make load-clickhouse  # 3 bảng gold → ClickHouse vicap.* (tăng dần); FULL=1 để nạp lại toàn bộ
-make superset-setup   # cần make up-serving: view ClickHouse + dashboard http://localhost:8088/superset/dashboard/vicap/
 make purge CREATORS="a b" YES=1  # xoá hẳn creator khỏi Iceberg, ClickHouse, MinIO (bỏ YES để xem trước)
 ```
 
 Cả chuỗi bằng Airflow (DAG `daily_pipeline`, lịch `@daily`, tạo ra ở trạng thái paused):
 
 ```bash
-make up-daily    # mọi dịch vụ trừ Superset
+make up-daily    # mọi dịch vụ trừ web app
 docker compose exec airflow-scheduler airflow dags test daily_pipeline -c '{"creators": "hoanganhquan_blv", "n": 3}'   # chạy thử một lần
 make dag-trigger # hoặc unpause / trigger từ UI localhost:8080
 make e2e         # kiểm tra độ bền: chạy lại cùng lô không trùng, 1 video hỏng bị cách ly (vicap.tools.e2e)
@@ -128,6 +125,6 @@ Test `spark` (cần Java + jar Iceberg) chạy trong container Airflow: `make te
 - `src/vicap/`: `config`, `iceberg/` (catalog, reader, writer, tables), `quality/` (check PyArrow + NumPy, suite theo bảng), `storage/` (key MinIO + quy ước tên file, đọc / ghi object, quarantine), `clickhouse/`. `ingestion/` (crawler yt-dlp: `parse`, `message` Kafka, `tiktok`, `crawler`), `bronze/` (Kafka → Bronze), `silver/` (`text`: caption / hashtag như v5, `videos`: Spark), `pipelines/{crawl,bronze,silver}`. Các package `features/`, `model/`, `gold/` mới có khung.
 - `dags/`: định nghĩa DAG Airflow, mỗi task gọi một `vicap.pipelines.run_<bước>`.
 - `apps/`: `backend/` (Dockerfile chạy `vicap.api.app`, `pip install .[api]`), `frontend/` (Vite + React, gốc từ `ct-platform`).
-- `infra/`: Dockerfile và cấu hình từng service (airflow, gpu_worker, postgres, minio, clickhouse, kafka, mlflow, superset); `docker-compose.yml` ở gốc.
+- `infra/`: Dockerfile và cấu hình từng service (airflow, gpu_worker, postgres, minio, clickhouse, kafka, mlflow); `docker-compose.yml` ở gốc.
 - `configs/`: `creators.txt` (creator cần crawl); sau này hashtag, lịch crawl lại.
 - `scripts/`: script Giai đoạn 0 (yt-dlp). Input của phép đối chiếu nằm ở `phase0/phase0_inputs/`.

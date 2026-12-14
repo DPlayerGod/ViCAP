@@ -6995,7 +6995,6 @@ crawler = [
 dev = [
     { name = "pyiceberg", extra = ["sql-sqlite"] },
     { name = "pytest" },
-    { name = "requests" },
     { name = "ruff" },
 ]
 gpu = [
@@ -7054,7 +7053,6 @@ requires-dist = [
     { name = "pytest", marker = "extra == 'dev'", specifier = ">=8" },
     { name = "python-dotenv", specifier = ">=1.0" },
     { name = "pyvi", marker = "extra == 'gpu'" },
-    { name = "requests", marker = "extra == 'dev'", specifier = ">=2.31" },
     { name = "ruff", marker = "extra == 'dev'", specifier = ">=0.5" },
     { name = "s3fs", specifier = ">=2024.6" },
     { name = "tenacity", specifier = ">=8.2" },

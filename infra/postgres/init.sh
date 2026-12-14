@@ -3,7 +3,7 @@
 # Mỗi dịch vụ một DB; cùng owner là POSTGRES_USER.
 set -eu
 
-for db in airflow iceberg mlflow superset; do
+for db in airflow iceberg mlflow; do
   echo "tạo database $db"
   psql -v ON_ERROR_STOP=1 --username "$POSTGRES_USER" --dbname postgres \
     -c "CREATE DATABASE $db OWNER \"$POSTGRES_USER\""

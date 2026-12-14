@@ -1,4 +1,4 @@
-# Build context "." (airflow, gpu-worker, mlflow, superset, backend) chỉ cần pyproject.toml, README.md, src/, infra/
+# Build context "." (airflow, gpu-worker, mlflow, backend) chỉ cần pyproject.toml, README.md, src/, infra/
 .git
 .venv
 data

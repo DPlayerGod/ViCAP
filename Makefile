@@ -1,17 +1,17 @@
 .PHONY: up up-all down build ps stats logs test test-integration lint dag-trigger \
-        up-crawl up-spark up-gpu up-serving up-daily crawl bronze silver media asr embed register predict profile load-clickhouse test-spark e2e \
-        superset-setup purge up-app clickhouse-schema
+        up-crawl up-spark up-gpu up-daily crawl bronze silver media asr embed register predict profile load-clickhouse test-spark e2e \
+        purge up-app clickhouse-schema
 
 PROFILE ?= core
 DAG ?= daily_pipeline
 N ?= 10
-ALL_PROFILES := core stream pipeline ml serving app
+ALL_PROFILES := core stream pipeline ml app
 PROFILE_FLAGS = $(foreach p,$(PROFILE),--profile $(p))
 DC := docker compose --profile "*"
 
 # ── Bật theo profile ──
 # make up PROFILE=core | make up PROFILE="core stream pipeline ml"
-# pipeline cần core + stream; ml và serving cần core.
+# pipeline cần core + stream; ml và app cần core.
 up:
 	docker compose $(PROFILE_FLAGS) up -d
 
@@ -23,7 +23,7 @@ up-all:
 # Airflow 3: task gọi Execution API của api-server → api-server luôn phải chạy cùng scheduler.
 CORE_SVCS    := postgres minio minio-init iceberg-rest
 AIRFLOW_SVCS := airflow-init airflow-api-server airflow-scheduler airflow-dag-processor
-OPTIONAL_SVCS := kafka kafka-init docker-proxy mlflow clickhouse superset superset-init backend frontend
+OPTIONAL_SVCS := kafka kafka-init docker-proxy mlflow clickhouse backend frontend
 
 # $(call only,<dịch vụ cần>): bật danh sách đó, dừng các dịch vụ tuỳ chọn không có trong danh sách
 define only
@@ -43,22 +43,18 @@ up-spark:
 up-gpu:
 	$(call only,$(CORE_SVCS) $(AIRFLOW_SVCS) docker-proxy mlflow)
 
-# nạp ClickHouse + xem dashboard
-up-serving:
-	$(call only,$(CORE_SVCS) $(AIRFLOW_SVCS) clickhouse superset-init superset)
-
 # web app (apps/): backend FastAPI :8000 + frontend :3000; đọc ClickHouse đã nạp, không cần Airflow
 up-app:
 	$(call only,$(CORE_SVCS) clickhouse backend frontend)
 
-# DAG daily_pipeline đủ bước (crawl → … → load_clickhouse): mọi thứ trừ Superset
+# DAG daily_pipeline đủ bước (crawl → … → load_clickhouse): mọi thứ trừ web app
 up-daily:
 	$(call only,$(CORE_SVCS) $(AIRFLOW_SVCS) kafka kafka-init docker-proxy mlflow clickhouse)
 
 down:
 	$(DC) down
 
-# build image tự dựng: airflow, gpu-worker, mlflow, superset
+# build image tự dựng: airflow, gpu-worker, mlflow, backend, frontend
 build:
 	$(DC) build
 
@@ -103,10 +99,6 @@ load-clickhouse:
 # Tạo bảng ClickHouse còn thiếu khi volume đã có dữ liệu (init.sql chỉ dùng IF NOT EXISTS)
 clickhouse-schema:
 	docker compose exec -T clickhouse sh -c 'clickhouse-client --user "$$CLICKHOUSE_USER" --password "$$CLICKHOUSE_PASSWORD" --multiquery' < infra/clickhouse/init.sql
-
-# View ClickHouse + kết nối, dataset, chart, dashboard Superset (cần make up-serving); chạy lại được
-superset-setup:
-	uv run python -m vicap.tools.superset_setup
 
 # Xoá hẳn creator khỏi Iceberg, ClickHouse, MinIO: make purge CREATORS="a b" (thêm YES=1 để xoá thật)
 purge:

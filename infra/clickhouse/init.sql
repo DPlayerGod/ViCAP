@@ -1,4 +1,4 @@
--- Bảng phục vụ dashboard (Superset) và web app (FastAPI). Nạp từ Iceberg (src/vicap/pipelines/load_clickhouse.py).
+-- Bảng phục vụ web app (FastAPI). Nạp từ Iceberg (src/vicap/pipelines/load_clickhouse.py).
 -- Chạy một lần khi volume ClickHouse còn trống (docker-entrypoint-initdb.d); volume đã có dữ liệu thì
 -- `make clickhouse-schema` (mọi lệnh đều IF NOT EXISTS, chạy lại an toàn).
 -- ReplacingMergeTree: nạp lại cùng khoá thì giữ bản có cột version lớn nhất; truy vấn dùng FINAL.
