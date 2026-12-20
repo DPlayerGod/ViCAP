@@ -1,4 +1,4 @@
-"""Kiểm tra độ bền ``daily_pipeline`` trên dữ liệu thật (TODO "Chạy lại cùng một lô" và "Lô có 1 video lỗi").
+"""Kiểm tra độ bền ``daily_pipeline`` trên dữ liệu thật: chạy lại cùng một lô và lô có 1 video lỗi.
 
 Bơm vào một lô 2 video giả của creator ``vicap_e2e``, dựng từ một video thật đã crawl (copy ``info.json``,
 mp4, ảnh bìa; đổi ``id`` và ``author.uniqueId``): ``E2E_GOOD`` giữ nguyên mp4, ``E2E_BAD`` có mp4 là 20 KB

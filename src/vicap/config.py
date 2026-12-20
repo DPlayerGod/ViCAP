@@ -123,7 +123,6 @@ class ModelConfig:
     n_images: int = 8  # _0 ảnh bìa, _1…_7 frame
     text_max_tokens: int = 256
     transcript_chunk_tokens: int = 254
-    # TODO: đối chiếu đúng checkpoint PhoBERT với notebook v12 trước khi tính embedding mới.
     text_encoder: str = _optional("TEXT_ENCODER", "vinai/phobert-base")
     image_encoder: str = _optional("IMAGE_ENCODER", "google/siglip2-base-patch16-224")
 

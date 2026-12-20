@@ -29,6 +29,11 @@ không xuất hiện khi train), mỗi fold 3 seed. Nguồn: `overall_metrics.cs
 | P1: chiếu tuyến tính + InfoNCE, λ = 0,1 (mô hình cuối) | 0,7716 [0,719; 0,793] | 0,7691 [0,726; 0,810] | 0,0249 |
 | A: ghép thô (baseline) | 0,7722 [0,724; 0,793] | 0,7676 [0,723; 0,810] | 0,0243 |
 
+Hai dòng trên tính trên dự đoán OOF gộp của cả 2.107 video. Kết quả chính của luận văn là trung bình ± độ lệch chuẩn
+của 15 lần chạy: P1 đạt macro-F1 **0,756 ± 0,034**, A đạt 0,760 ± 0,033 (`rq1_creator.csv`, `rq2_creator.csv`). Hai
+mô hình ngang nhau về macro-F1. P1 được chọn vì xác suất tốt hơn trên CV theo creator: Brier 0,0169 so với 0,0194,
+NLL 0,0656 so với 0,0722, mAP 0,834 so với 0,801 (`rq4_calibration.csv`, bảng `tab:c5-calib`).
+
 Bảng / hình nào của luận văn ra từ file và lệnh nào: [docs/results-map.md](docs/results-map.md).
 
 ## Tái lập

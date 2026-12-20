@@ -13,14 +13,14 @@ export function CreatorDataProvider({children}: {children: ReactNode}) {
     setError(false);
     fetch('/api/creators', {signal: controller.signal})
       .then(response => {
-        if (!response.ok) throw new Error(`CT: ${response.status}`);
+        if (!response.ok) throw new Error(`ViCAP: ${response.status}`);
         return response.json() as Promise<Creator[]>;
       })
       .then(setCreators)
       .catch(() => { if (!controller.signal.aborted) setError(true); });
     return () => controller.abort();
   }, [attempt]);
-  if (error) return <main className="page"><p role="alert">Không tải được dữ liệu CT / Unable to load CT data.</p><button className="secondary-button" onClick={() => setAttempt(value => value + 1)}>Thử lại / Retry</button></main>;
-  if (creators === null) return <main className="page" role="status">Đang tải dữ liệu CT… / Loading CT data…</main>;
+  if (error) return <main className="page"><p role="alert">Không tải được dữ liệu ViCAP / Unable to load ViCAP data.</p><button className="secondary-button" onClick={() => setAttempt(value => value + 1)}>Thử lại / Retry</button></main>;
+  if (creators === null) return <main className="page" role="status">Đang tải dữ liệu ViCAP… / Loading ViCAP data…</main>;
   return <CreatorContext.Provider value={creators}>{children}</CreatorContext.Provider>;
 }

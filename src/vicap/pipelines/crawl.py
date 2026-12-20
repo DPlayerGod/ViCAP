@@ -19,7 +19,7 @@ from vicap.utils.dates import format_batch_id, now_utc
 from vicap.utils.log import setup_logging
 
 DEFAULT_CREATORS_FILE = Path(os.getenv("CREATORS_FILE", "configs/creators.txt"))  # Airflow: /opt/airflow/configs/…
-DEFAULT_N = 10  # Đợt B: 10 video gần nhất mỗi creator
+DEFAULT_N = 10  # lô hằng ngày; Đợt B (chương 5) chạy với --n 20 (tối đa 20 video gần nhất)
 
 
 class CrawlFailedError(RuntimeError):

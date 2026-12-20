@@ -1,7 +1,7 @@
 # Creator cho bước crawl (vicap.pipelines.crawl).
 # Mỗi dòng một username TikTok (có hoặc không có @); "#" là comment.
-# Đợt B: 20 creator MỚI (không có trong dataset v5), 10 video gần nhất, không chọn lọc.
-# Không dùng 8 creator của phase0/test_creators.txt: họ nằm trong dữ liệu train.
+# Đợt B: 20 creator MỚI (không có trong dataset v5), tối đa 20 video gần nhất (--n 20), không chọn lọc.
+# Không dùng 8 creator thử nghiệm ở giai đoạn 0: họ nằm trong dữ liệu train.
 
 # Thử trước — có trong dataset v5, không dùng cho Đợt B
 # hoanganhquan_blv
