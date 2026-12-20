@@ -7,10 +7,15 @@ export default function VideoThumbnail({video, lang, color}: {
   video: VideoItem; lang: Lang; color: string;
 }) {
   const [failed, setFailed] = useState(false);
-  useEffect(() => setFailed(false), [video.thumbnail]);
+  const [loaded, setLoaded] = useState(false);
+  useEffect(() => { setFailed(false); setLoaded(false); }, [video.thumbnail]);
   if (video.thumbnail && !failed) {
-    return <img src={video.thumbnail} alt={tr(lang, 'Ảnh bìa: ', 'Thumbnail: ') + video.title}
-      loading="lazy" decoding="async" onError={() => setFailed(true)}/>;
+    return <>
+      {!loaded && <span className="thumb-skeleton" aria-hidden="true"/>}
+      <img src={video.thumbnail} alt={tr(lang, 'Ảnh bìa: ', 'Thumbnail: ') + video.title}
+        className={`thumb-img ${loaded ? 'loaded' : ''}`}
+        loading="lazy" decoding="async" onLoad={() => setLoaded(true)} onError={() => setFailed(true)}/>
+    </>;
   }
   return <span className="absolute inset-0 flex flex-col items-center justify-end gap-2 p-4 pb-8"
     style={{background: `linear-gradient(145deg, ${color}, #303848)`, color: '#fff'}}>
