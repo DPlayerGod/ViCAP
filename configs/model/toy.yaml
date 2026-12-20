@@ -1,0 +1,14 @@
+# Dữ liệu giả cho CI / smoke test (python -m model toy). Số liệu không mang ý nghĩa thực nghiệm.
+compute_features: false
+run_asr: false
+run_ocr: false
+run_zeroshot: false
+attn_token_report: false
+allow_train: true
+epochs: 4
+patience: 2
+fold_tries: 4
+b_boot: 50
+n_resample: 5
+encoders: [clip, visobert, me5, bgem3, asr_clean]
+device: cpu

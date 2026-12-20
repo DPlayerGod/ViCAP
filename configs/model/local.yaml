@@ -1,0 +1,14 @@
+# Chạy trên máy local (CPU hoặc GPU). Đường dẫn tính từ gốc repo.
+# Dữ liệu: `make train-data` tải các dataset Kaggle private vào data/model/input (cần được cấp quyền).
+# Output Kaggle cũ (npz, transcript, OCR, ablation_out.pkl, cv_folds_bal.json): đặt vào data/model/cache.
+input_root: data/model/input
+cache_dirs: [data/model/cache]
+work_dir: data/model/runs/latest
+
+# Lộ trình A (tái tạo bảng từ kết quả đã lưu, không train, không cần GPU):
+#   python -m model run all --set allow_train=false --set compute_features=false
+# Lộ trình B (train lại từ embedding đã cache): để mặc định, compute_features=false nếu không có GPU.
+allow_train: true
+compute_features: false   # local thường không có GPU: chỉ dùng cache; bật khi muốn tính lại embedding
+run_zeroshot: false       # cần GPU ~6 GB
+device: auto

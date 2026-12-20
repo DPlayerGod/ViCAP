@@ -1,0 +1,40 @@
+{
+  "note": "Chỉ có tên file + sha256; dữ liệu nằm trong dataset Kaggle private.",
+  "datasets": [
+    {
+      "slug": "cngngquc/tiktok-multilabel-content",
+      "files": [
+        {
+          "name": "dataset.csv",
+          "sha256": "8420de59f2bf856d0b3f101718749097ce973ae2105c12dc1e3ca9faa78862cb",
+          "bytes": 592922
+        },
+        {
+          "name": "label_list.json",
+          "sha256": "5a2072606b8dbdb484cea8719a7150a1081e0a0db064809c8be25888fe7b1d7f",
+          "bytes": 416
+        }
+      ]
+    },
+    {
+      "slug": "cngngquc/tiktok-frames-v1",
+      "files": [
+        {
+          "name": "frames_manifest.csv",
+          "sha256": "46ee416881a9fd34cfbee85d09431fc65fe927f609a206bd60f6c80a1f4f5920",
+          "bytes": 91828
+        }
+      ]
+    },
+    {
+      "slug": "cngngquc/tiktok-audio-v1",
+      "files": [
+        {
+          "name": "audio_index.csv",
+          "sha256": "44b19787f48cbf217713210adc0677461e3edb41452226da0f40042fe37f47b5",
+          "bytes": 104865
+        }
+      ]
+    }
+  ]
+}

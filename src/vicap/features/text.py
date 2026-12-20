@@ -1,4 +1,4 @@
-"""PhoBERT cho ``text_emb`` (PLAN mục 4.1), port nguyên ``word_segment`` / ``encode_texts`` / ``encode_chunked``
+"""PhoBERT cho ``text_emb``, port nguyên ``word_segment`` / ``encode_texts`` / ``encode_chunked``
 của notebook (cell 16) đã sinh cache ``text_caphash_*.npz`` và ``text_asr_chunked_PhoWhisper_medium_*.npz``.
 
 - Tách từ bằng pyvi (``ViTokenizer.tokenize``); text rỗng → ``""``; pyvi lỗi thì giữ nguyên text.
@@ -48,16 +48,38 @@ class PhoBert:
             m = attention_mask.unsqueeze(-1).float()
             return ((out * m).sum(1) / m.sum(1).clamp(min=1e-9)).cpu().float().numpy()
 
-    def encode_texts(self, texts: Sequence[str], batch_size: int = BATCH_SIZE) -> np.ndarray:
+    def encode_texts(
+        self, texts: Sequence[str], batch_size: int = BATCH_SIZE, presegmented: bool = False
+    ) -> np.ndarray:
+        """``presegmented=True``: text đã tách từ sẵn (``text_all`` của notebook), không gọi pyvi lần nữa."""
         feats = []
         for i in range(0, len(texts), batch_size):
-            batch = [word_segment(t) for t in texts[i:i + batch_size]]
+            batch = list(texts[i:i + batch_size])
+            if not presegmented:
+                batch = [word_segment(t) for t in batch]
             inputs = self.tok(batch, padding=True, truncation=True, max_length=MAX_LENGTH,
                               return_tensors="pt").to(self.device)
             feats.append(self._pool(inputs["input_ids"], inputs["attention_mask"]))
         if not feats:
             return np.zeros((0, self.model.config.hidden_size), dtype=np.float32)
         return np.concatenate(feats, axis=0)
+
+    def encode_tokens(self, texts: Sequence[str], max_length: int = 128, batch_size: int = BATCH_SIZE) -> np.ndarray:
+        """Giữ vector **từng token** (attention pooling, mục 9 của notebook): ``(n, max_length, 768)`` float16,
+        token padding = vector 0. Trung bình các token thật = ``encode_texts`` (mean pooling)."""
+        out = np.zeros((len(texts), max_length, self.model.config.hidden_size), dtype=np.float16)
+        n_cut = 0
+        for i in range(0, len(texts), batch_size):
+            batch = [word_segment(t) for t in texts[i:i + batch_size]]
+            n_cut += sum(len(x) > max_length for x in self.tok(batch, truncation=False)["input_ids"])
+            inputs = self.tok(batch, padding="max_length", truncation=True, max_length=max_length,
+                              return_tensors="pt").to(self.device)
+            with self.torch.no_grad():
+                h = self.model(input_ids=inputs["input_ids"], attention_mask=inputs["attention_mask"]).last_hidden_state
+                h = h * inputs["attention_mask"].unsqueeze(-1)
+            out[i:i + len(batch)] = h.half().cpu().numpy()
+        self.n_cut = n_cut
+        return out
 
     def encode_chunked(self, texts: Sequence[str], batch_size: int = BATCH_SIZE) -> np.ndarray:
         torch, tok = self.torch, self.tok

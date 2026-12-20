@@ -1,0 +1,10 @@
+# Chạy trong kernel Kaggle (push batch hoặc phiên SSH). Dataset được mount ở /kaggle/input;
+# đường dẫn từng dataset tự dò theo file đặc trưng (label_list.json, audio_index.csv, frames_manifest.csv).
+input_root: /kaggle/input
+cache_dirs: []
+work_dir: /kaggle/working
+copy_cache_to_work: true   # output version này mang theo cache, lần sau chỉ cần add output mới nhất
+compute_features: true
+allow_train: true
+run_zeroshot: true
+device: auto

@@ -30,17 +30,22 @@ media = ["imageio-ffmpeg>=0.5", "pillow", "numpy>=1.26", "mutagen>=1.47"]
 # Image gpu-worker: torch 2.7.1 + CUDA 11.8 (driver host 537.70 tối đa CUDA 12.2). transformers 4.x như notebook;
 # >= 4.56: pipeline nhận dtype=.
 gpu = ["vicap[media]", "torch", "transformers>=4.56,<5", "pyvi", "mlflow==2.22.1", "opencv-python-headless"]
-# scripts/ của Giai đoạn 0
-scripts = ["yt-dlp[default]==2026.11.23", "pandas", "opencv-python-headless", "pillow"]
 # web app (vicap.api.app, apps/backend); httpx cho TestClient
 api = ["fastapi>=0.110", "uvicorn[standard]>=0.29", "httpx>=0.27"]
+# Huấn luyện + thực nghiệm (thư mục model/ ở gốc repo, tách từ mainnotebook): uv sync --extra model
+model = [
+    "torch", "transformers>=4.56,<5", "pyvi", "pillow", "pandas", "scikit-learn", "scipy", "matplotlib",
+    "iterative-stratification", "tqdm", "pyyaml", "openpyxl",
+]
+# Phần nặng / tuỳ chọn của model/: OCR (EasyOCR), zero-shot Qwen2.5-VL 4-bit, Kaggle CLI (SSH / push)
+model-extra = ["vicap[model]", "easyocr", "bitsandbytes", "accelerate", "kaggle>=2"]
 dev = ["pytest>=8", "ruff>=0.5", "pyiceberg[sql-sqlite]>=0.9"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/vicap"]
 
 [tool.pytest.ini_options]
-pythonpath = ["src"]
+pythonpath = ["src", "."]  # "." cho thư mục model/ (huấn luyện) ở gốc repo
 testpaths = ["tests"]
 addopts = "-q -p no:cacheprovider"
 markers = [
@@ -50,7 +55,7 @@ markers = [
 
 [tool.ruff]
 line-length = 120
-src = ["src", "tests"]
+src = ["src", ".", "tests"]
 extend-exclude = ["src/vicap/model/kltn_model.py"]  # giữ nguyên bản của notebook v12
 
 [tool.ruff.lint]
@@ -61,4 +66,6 @@ ignore = ["UP042"]  # giữ `class X(str, Enum)` như HOSE
 # [airflow] / [spark] cài trong image Airflow, [gpu] trong image gpu-worker: không bao giờ chung một môi trường.
 conflicts = [
     [{ extra = "gpu" }, { extra = "airflow" }],
+    [{ extra = "model" }, { extra = "airflow" }],
+    [{ extra = "model-extra" }, { extra = "airflow" }],
 ]
