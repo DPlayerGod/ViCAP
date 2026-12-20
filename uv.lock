@@ -1,36 +1,36 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = ">=3.11"
 resolution-markers = [
     "python_full_version >= '3.14' and sys_platform != 'win32' and extra != 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu'",
-    "python_full_version == '3.13.*' and sys_platform != 'win32' and extra != 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu'",
-    "python_full_version == '3.12.*' and sys_platform != 'win32' and extra != 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu'",
-    "python_full_version < '3.12' and sys_platform != 'win32' and extra != 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu'",
     "python_full_version >= '3.14' and sys_platform == 'win32' and extra != 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu'",
-    "python_full_version == '3.13.*' and sys_platform == 'win32' and extra != 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu'",
-    "python_full_version == '3.12.*' and sys_platform == 'win32' and extra != 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu'",
-    "python_full_version < '3.12' and sys_platform == 'win32' and extra != 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu'",
     "python_full_version >= '3.14' and sys_platform == 'win32' and extra == 'extra-5-vicap-airflow' and extra != 'extra-5-vicap-gpu' and extra != 'extra-5-vicap-model' and extra != 'extra-5-vicap-model-extra'",
     "python_full_version >= '3.14' and sys_platform == 'emscripten' and extra == 'extra-5-vicap-airflow' and extra != 'extra-5-vicap-gpu' and extra != 'extra-5-vicap-model' and extra != 'extra-5-vicap-model-extra'",
     "python_full_version >= '3.14' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra == 'extra-5-vicap-airflow' and extra != 'extra-5-vicap-gpu' and extra != 'extra-5-vicap-model' and extra != 'extra-5-vicap-model-extra'",
-    "python_full_version == '3.13.*' and sys_platform == 'win32' and extra == 'extra-5-vicap-airflow' and extra != 'extra-5-vicap-gpu' and extra != 'extra-5-vicap-model' and extra != 'extra-5-vicap-model-extra'",
-    "python_full_version == '3.12.*' and sys_platform == 'win32' and extra == 'extra-5-vicap-airflow' and extra != 'extra-5-vicap-gpu' and extra != 'extra-5-vicap-model' and extra != 'extra-5-vicap-model-extra'",
-    "python_full_version == '3.13.*' and sys_platform == 'emscripten' and extra == 'extra-5-vicap-airflow' and extra != 'extra-5-vicap-gpu' and extra != 'extra-5-vicap-model' and extra != 'extra-5-vicap-model-extra'",
-    "python_full_version == '3.12.*' and sys_platform == 'emscripten' and extra == 'extra-5-vicap-airflow' and extra != 'extra-5-vicap-gpu' and extra != 'extra-5-vicap-model' and extra != 'extra-5-vicap-model-extra'",
-    "python_full_version == '3.13.*' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra == 'extra-5-vicap-airflow' and extra != 'extra-5-vicap-gpu' and extra != 'extra-5-vicap-model' and extra != 'extra-5-vicap-model-extra'",
-    "python_full_version == '3.12.*' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra == 'extra-5-vicap-airflow' and extra != 'extra-5-vicap-gpu' and extra != 'extra-5-vicap-model' and extra != 'extra-5-vicap-model-extra'",
-    "python_full_version < '3.12' and sys_platform == 'win32' and extra == 'extra-5-vicap-airflow' and extra != 'extra-5-vicap-gpu' and extra != 'extra-5-vicap-model' and extra != 'extra-5-vicap-model-extra'",
-    "python_full_version < '3.12' and sys_platform == 'emscripten' and extra == 'extra-5-vicap-airflow' and extra != 'extra-5-vicap-gpu' and extra != 'extra-5-vicap-model' and extra != 'extra-5-vicap-model-extra'",
-    "python_full_version < '3.12' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra == 'extra-5-vicap-airflow' and extra != 'extra-5-vicap-gpu' and extra != 'extra-5-vicap-model' and extra != 'extra-5-vicap-model-extra'",
     "python_full_version >= '3.14' and sys_platform == 'win32' and extra != 'extra-5-vicap-airflow' and extra != 'extra-5-vicap-gpu'",
     "python_full_version >= '3.14' and sys_platform == 'emscripten' and extra != 'extra-5-vicap-airflow' and extra != 'extra-5-vicap-gpu'",
     "python_full_version >= '3.14' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'extra-5-vicap-airflow' and extra != 'extra-5-vicap-gpu'",
+    "python_full_version == '3.13.*' and sys_platform != 'win32' and extra != 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu'",
+    "python_full_version == '3.13.*' and sys_platform == 'win32' and extra != 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu'",
+    "python_full_version == '3.13.*' and sys_platform == 'win32' and extra == 'extra-5-vicap-airflow' and extra != 'extra-5-vicap-gpu' and extra != 'extra-5-vicap-model' and extra != 'extra-5-vicap-model-extra'",
+    "python_full_version == '3.13.*' and sys_platform == 'emscripten' and extra == 'extra-5-vicap-airflow' and extra != 'extra-5-vicap-gpu' and extra != 'extra-5-vicap-model' and extra != 'extra-5-vicap-model-extra'",
+    "python_full_version == '3.13.*' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra == 'extra-5-vicap-airflow' and extra != 'extra-5-vicap-gpu' and extra != 'extra-5-vicap-model' and extra != 'extra-5-vicap-model-extra'",
     "python_full_version == '3.13.*' and sys_platform == 'win32' and extra != 'extra-5-vicap-airflow' and extra != 'extra-5-vicap-gpu'",
-    "python_full_version == '3.12.*' and sys_platform == 'win32' and extra != 'extra-5-vicap-airflow' and extra != 'extra-5-vicap-gpu'",
     "python_full_version == '3.13.*' and sys_platform == 'emscripten' and extra != 'extra-5-vicap-airflow' and extra != 'extra-5-vicap-gpu'",
-    "python_full_version == '3.12.*' and sys_platform == 'emscripten' and extra != 'extra-5-vicap-airflow' and extra != 'extra-5-vicap-gpu'",
     "python_full_version == '3.13.*' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'extra-5-vicap-airflow' and extra != 'extra-5-vicap-gpu'",
+    "python_full_version == '3.12.*' and sys_platform != 'win32' and extra != 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu'",
+    "python_full_version == '3.12.*' and sys_platform == 'win32' and extra != 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu'",
+    "python_full_version == '3.12.*' and sys_platform == 'win32' and extra == 'extra-5-vicap-airflow' and extra != 'extra-5-vicap-gpu' and extra != 'extra-5-vicap-model' and extra != 'extra-5-vicap-model-extra'",
+    "python_full_version == '3.12.*' and sys_platform == 'emscripten' and extra == 'extra-5-vicap-airflow' and extra != 'extra-5-vicap-gpu' and extra != 'extra-5-vicap-model' and extra != 'extra-5-vicap-model-extra'",
+    "python_full_version == '3.12.*' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra == 'extra-5-vicap-airflow' and extra != 'extra-5-vicap-gpu' and extra != 'extra-5-vicap-model' and extra != 'extra-5-vicap-model-extra'",
+    "python_full_version == '3.12.*' and sys_platform == 'win32' and extra != 'extra-5-vicap-airflow' and extra != 'extra-5-vicap-gpu'",
+    "python_full_version == '3.12.*' and sys_platform == 'emscripten' and extra != 'extra-5-vicap-airflow' and extra != 'extra-5-vicap-gpu'",
     "python_full_version == '3.12.*' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'extra-5-vicap-airflow' and extra != 'extra-5-vicap-gpu'",
+    "python_full_version < '3.12' and sys_platform != 'win32' and extra != 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu'",
+    "python_full_version < '3.12' and sys_platform == 'win32' and extra != 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu'",
+    "python_full_version < '3.12' and sys_platform == 'win32' and extra == 'extra-5-vicap-airflow' and extra != 'extra-5-vicap-gpu' and extra != 'extra-5-vicap-model' and extra != 'extra-5-vicap-model-extra'",
+    "python_full_version < '3.12' and sys_platform == 'emscripten' and extra == 'extra-5-vicap-airflow' and extra != 'extra-5-vicap-gpu' and extra != 'extra-5-vicap-model' and extra != 'extra-5-vicap-model-extra'",
+    "python_full_version < '3.12' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra == 'extra-5-vicap-airflow' and extra != 'extra-5-vicap-gpu' and extra != 'extra-5-vicap-model' and extra != 'extra-5-vicap-model-extra'",
     "python_full_version < '3.12' and sys_platform == 'win32' and extra != 'extra-5-vicap-airflow' and extra != 'extra-5-vicap-gpu'",
     "python_full_version < '3.12' and sys_platform == 'emscripten' and extra != 'extra-5-vicap-airflow' and extra != 'extra-5-vicap-gpu'",
     "python_full_version < '3.12' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'extra-5-vicap-airflow' and extra != 'extra-5-vicap-gpu'",
@@ -63,8 +63,7 @@ dependencies = [
     { name = "huggingface-hub" },
     { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version < '3.12' and extra != 'extra-5-vicap-airflow') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model-extra')" },
     { name = "numpy", version = "2.5.5", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version >= '3.12' and extra != 'extra-5-vicap-airflow') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model-extra')" },
-    { name = "packaging", version = "24.2", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'extra-5-vicap-gpu' or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model-extra')" },
-    { name = "packaging", version = "26.4", source = { registry = "https://pypi.org/simple" }, marker = "(extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu') or (extra != 'extra-5-vicap-gpu' and extra == 'extra-5-vicap-model') or (extra != 'extra-5-vicap-gpu' and extra == 'extra-5-vicap-model-extra') or (extra != 'extra-5-vicap-airflow' and extra != 'extra-5-vicap-gpu')" },
+    { name = "packaging" },
     { name = "psutil" },
     { name = "pyyaml" },
     { name = "safetensors" },
@@ -113,7 +112,7 @@ dependencies = [
     { name = "frozenlist" },
     { name = "multidict" },
     { name = "propcache" },
-    { name = "typing-extensions", marker = "python_full_version < '3.13' or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model-extra')" },
+    { name = "typing-extensions", marker = "python_full_version < '3.13'" },
     { name = "yarl" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/6c/4c/bdccd81e9ee225b69c60e7766c9a5b05364f118f4d383713b89a682d772d/aiohttp-3.14.5.tar.gz", hash = "sha256:5558a7f5a05af9ecf744af91e5baefc436f93c9333e656c27ec253f9a6bbe178", size = 8078052, upload-time = "2026-10-11T01:05:12.408Z" }
@@ -277,7 +276,7 @@ version = "1.4.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "frozenlist" },
-    { name = "typing-extensions", marker = "python_full_version < '3.13' or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model-extra')" },
+    { name = "typing-extensions", marker = "python_full_version < '3.13'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/61/62/06741b579156360248d1ec624842ad0edf697050bbaf7c3e46394e106ad1/aiosignal-1.4.0.tar.gz", hash = "sha256:f47eecd9468083c2029cc99945502cb7708b082c232f9aca65da147157b251c7", size = 25007, upload-time = "2025-07-03T22:54:43.528Z" }
 wheels = [
@@ -340,7 +339,7 @@ version = "4.16.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "idna" },
-    { name = "typing-extensions", marker = "python_full_version < '3.15' or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model-extra')" },
+    { name = "typing-extensions", marker = "python_full_version < '3.15'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/a1/98/7e457a3b014976887a050561955c0b76e1e7e2d6e27b78ecef2ef80518f2/anyio-4.16.0.tar.gz", hash = "sha256:59bb03251907983d1603d27c3087ddb1e93299ea2163adcdba37899a4fb12ffb", size = 310971, upload-time = "2026-11-01T11:20:07.282Z" }
 wheels = [
@@ -377,7 +376,7 @@ dependencies = [
     { name = "argcomplete" },
     { name = "asgiref" },
     { name = "attrs" },
-    { name = "cachetools", version = "7.3.3", source = { registry = "https://pypi.org/simple" } },
+    { name = "cachetools" },
     { name = "cadwyn" },
     { name = "colorlog" },
     { name = "cron-descriptor" },
@@ -388,7 +387,7 @@ dependencies = [
     { name = "dill" },
     { name = "fastapi", extra = ["standard-no-fastapi-cloud-cli"], marker = "extra == 'extra-5-vicap-airflow'" },
     { name = "httpx2" },
-    { name = "importlib-metadata", version = "10.2.0", source = { registry = "https://pypi.org/simple" } },
+    { name = "importlib-metadata" },
     { name = "isoduration" },
     { name = "itsdangerous" },
     { name = "jinja2" },
@@ -403,7 +402,7 @@ dependencies = [
     { name = "opentelemetry-api" },
     { name = "opentelemetry-exporter-otlp" },
     { name = "opentelemetry-proto" },
-    { name = "packaging", version = "26.4", source = { registry = "https://pypi.org/simple" } },
+    { name = "packaging" },
     { name = "pathspec" },
     { name = "pendulum" },
     { name = "pluggy" },
@@ -535,14 +534,14 @@ dependencies = [
     { name = "fsspec" },
     { name = "greenback" },
     { name = "httpx2" },
-    { name = "importlib-metadata", version = "10.2.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
+    { name = "importlib-metadata", marker = "python_full_version < '3.12'" },
     { name = "isoduration" },
     { name = "jinja2" },
     { name = "jsonschema" },
     { name = "methodtools" },
     { name = "msgspec" },
     { name = "opentelemetry-api" },
-    { name = "packaging", version = "26.4", source = { registry = "https://pypi.org/simple" } },
+    { name = "packaging" },
     { name = "pathspec" },
     { name = "pendulum" },
     { name = "pluggy" },
@@ -693,8 +692,7 @@ source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version < '3.12' and extra != 'extra-5-vicap-airflow') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model-extra')" },
     { name = "numpy", version = "2.5.5", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version >= '3.12' and extra != 'extra-5-vicap-airflow') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model-extra')" },
-    { name = "packaging", version = "24.2", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'extra-5-vicap-gpu' or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model-extra')" },
-    { name = "packaging", version = "26.4", source = { registry = "https://pypi.org/simple" }, marker = "(extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu') or (extra != 'extra-5-vicap-gpu' and extra == 'extra-5-vicap-model') or (extra != 'extra-5-vicap-gpu' and extra == 'extra-5-vicap-model-extra') or (extra != 'extra-5-vicap-airflow' and extra != 'extra-5-vicap-gpu')" },
+    { name = "packaging" },
     { name = "torch" },
 ]
 wheels = [
@@ -854,41 +852,8 @@ wheels = [
 
 [[package]]
 name = "cachetools"
-version = "5.5.2"
-source = { registry = "https://pypi.org/simple" }
-resolution-markers = [
-    "python_full_version >= '3.14' and sys_platform != 'win32'",
-    "python_full_version == '3.13.*' and sys_platform != 'win32'",
-    "python_full_version == '3.12.*' and sys_platform != 'win32'",
-    "python_full_version < '3.12' and sys_platform != 'win32'",
-    "python_full_version >= '3.14' and sys_platform == 'win32'",
-    "python_full_version == '3.13.*' and sys_platform == 'win32'",
-    "python_full_version == '3.12.*' and sys_platform == 'win32'",
-    "python_full_version < '3.12' and sys_platform == 'win32'",
-]
-sdist = { url = "https://files.pythonhosted.org/packages/6c/81/3747dad6b14fa2cf53fcf10548cf5aea6913e96fab41a3c198676f8948a5/cachetools-5.5.2.tar.gz", hash = "sha256:1a661caa9175d26759571b2e19580f9d6393969e5dfca11fdb1f947a23e640d4", size = 28380, upload-time = "2025-02-20T21:01:19.524Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/72/76/20fa66124dbe6be5cafeb312ece67de6b61dd91a0247d1ea13db4ebb33c2/cachetools-5.5.2-py3-none-any.whl", hash = "sha256:d26a22bcc62eb95c3beabd9f1ee5e820d3d2704fe2967cbe350e20c8ffcd3f0a", size = 10080, upload-time = "2025-02-20T21:01:16.647Z" },
-]
-
-[[package]]
-name = "cachetools"
 version = "7.3.3"
 source = { registry = "https://pypi.org/simple" }
-resolution-markers = [
-    "python_full_version >= '3.14' and sys_platform == 'win32'",
-    "python_full_version >= '3.14' and sys_platform == 'emscripten'",
-    "python_full_version >= '3.14' and sys_platform != 'emscripten' and sys_platform != 'win32'",
-    "python_full_version == '3.13.*' and sys_platform == 'win32'",
-    "python_full_version == '3.12.*' and sys_platform == 'win32'",
-    "python_full_version == '3.13.*' and sys_platform == 'emscripten'",
-    "python_full_version == '3.12.*' and sys_platform == 'emscripten'",
-    "python_full_version == '3.13.*' and sys_platform != 'emscripten' and sys_platform != 'win32'",
-    "python_full_version == '3.12.*' and sys_platform != 'emscripten' and sys_platform != 'win32'",
-    "python_full_version < '3.12' and sys_platform == 'win32'",
-    "python_full_version < '3.12' and sys_platform == 'emscripten'",
-    "python_full_version < '3.12' and sys_platform != 'emscripten' and sys_platform != 'win32'",
-]
 sdist = { url = "https://files.pythonhosted.org/packages/1c/48/a5abcdd3c3b2aac71fb4379b451ac832cb1c988ed050cccd9ca1bd0c9c46/cachetools-7.3.3.tar.gz", hash = "sha256:46e92905f580cb137c499b9ec6acd73d569c2c3542ddfeb286618685e55cb340", size = 51165, upload-time = "2026-11-19T17:49:11.203Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/35/a3/62e2d09a9e1e45a9b586f3b4a2cb47196315617d4251c83f4c93baee4b7c/cachetools-7.3.3-py3-none-any.whl", hash = "sha256:32305addec0581cae6d4f7952d01d078dbc521f922650eba395b9d25b7481843", size = 20106, upload-time = "2026-11-19T17:49:09.462Z" },
@@ -940,7 +905,7 @@ name = "cffi"
 version = "2.1.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "pycparser", marker = "implementation_name != 'PyPy' or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model-extra')" },
+    { name = "pycparser", marker = "implementation_name != 'PyPy'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/9e/ef/008a1939e372c06329a3fce4279c02f328488f3526744906eeec3da7ad5f/cffi-2.1.1.tar.gz", hash = "sha256:dd31f52ea1086513bb9df30f8fcee9b8918323ae067a3d5b78bc826a000712be", size = 530807, upload-time = "2026-08-03T21:21:18.939Z" }
 wheels = [
@@ -1194,10 +1159,10 @@ name = "clickhouse-connect"
 version = "1.13.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "backports-zstd", marker = "python_full_version < '3.14' or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model-extra')" },
+    { name = "backports-zstd", marker = "python_full_version < '3.14'" },
     { name = "certifi" },
-    { name = "lz4", marker = "python_full_version < '3.14' or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model-extra')" },
-    { name = "tzdata", marker = "sys_platform == 'win32' or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model-extra')" },
+    { name = "lz4", marker = "python_full_version < '3.14'" },
+    { name = "tzdata", marker = "sys_platform == 'win32'" },
     { name = "urllib3" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/84/ed/b447c90934d712f1200c6354abd5fd7ae0e59c14c5aa0a3bca67b66b04ae/clickhouse_connect-1.13.0.tar.gz", hash = "sha256:ecb78af2680088824cb0833c40a4082c715b5e2a12a0410f144b256ac57f4376", size = 301987, upload-time = "2026-11-17T00:03:31.296Z" }
@@ -1392,19 +1357,19 @@ version = "1.4.0"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
     "python_full_version >= '3.14' and sys_platform != 'win32' and extra != 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu'",
-    "python_full_version == '3.13.*' and sys_platform != 'win32' and extra != 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu'",
-    "python_full_version == '3.12.*' and sys_platform != 'win32' and extra != 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu'",
     "python_full_version >= '3.14' and sys_platform == 'win32' and extra != 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu'",
-    "python_full_version == '3.13.*' and sys_platform == 'win32' and extra != 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu'",
-    "python_full_version == '3.12.*' and sys_platform == 'win32' and extra != 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu'",
     "python_full_version >= '3.14' and sys_platform == 'win32' and extra != 'extra-5-vicap-airflow' and extra != 'extra-5-vicap-gpu'",
     "python_full_version >= '3.14' and sys_platform == 'emscripten' and extra != 'extra-5-vicap-airflow' and extra != 'extra-5-vicap-gpu'",
     "python_full_version >= '3.14' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'extra-5-vicap-airflow' and extra != 'extra-5-vicap-gpu'",
+    "python_full_version == '3.13.*' and sys_platform != 'win32' and extra != 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu'",
+    "python_full_version == '3.13.*' and sys_platform == 'win32' and extra != 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu'",
     "python_full_version == '3.13.*' and sys_platform == 'win32' and extra != 'extra-5-vicap-airflow' and extra != 'extra-5-vicap-gpu'",
-    "python_full_version == '3.12.*' and sys_platform == 'win32' and extra != 'extra-5-vicap-airflow' and extra != 'extra-5-vicap-gpu'",
     "python_full_version == '3.13.*' and sys_platform == 'emscripten' and extra != 'extra-5-vicap-airflow' and extra != 'extra-5-vicap-gpu'",
-    "python_full_version == '3.12.*' and sys_platform == 'emscripten' and extra != 'extra-5-vicap-airflow' and extra != 'extra-5-vicap-gpu'",
     "python_full_version == '3.13.*' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'extra-5-vicap-airflow' and extra != 'extra-5-vicap-gpu'",
+    "python_full_version == '3.12.*' and sys_platform != 'win32' and extra != 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu'",
+    "python_full_version == '3.12.*' and sys_platform == 'win32' and extra != 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu'",
+    "python_full_version == '3.12.*' and sys_platform == 'win32' and extra != 'extra-5-vicap-airflow' and extra != 'extra-5-vicap-gpu'",
+    "python_full_version == '3.12.*' and sys_platform == 'emscripten' and extra != 'extra-5-vicap-airflow' and extra != 'extra-5-vicap-gpu'",
     "python_full_version == '3.12.*' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'extra-5-vicap-airflow' and extra != 'extra-5-vicap-gpu'",
 ]
 dependencies = [
@@ -1685,7 +1650,7 @@ source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "certifi" },
     { name = "google-auth" },
-    { name = "protobuf", version = "6.33.6", source = { registry = "https://pypi.org/simple" } },
+    { name = "protobuf" },
     { name = "requests" },
     { name = "urllib3" },
 ]
@@ -1720,10 +1685,10 @@ resolution-markers = [
     "python_full_version >= '3.14' and sys_platform == 'emscripten'",
     "python_full_version >= '3.14' and sys_platform != 'emscripten' and sys_platform != 'win32'",
     "python_full_version == '3.13.*' and sys_platform == 'win32'",
-    "python_full_version == '3.12.*' and sys_platform == 'win32'",
     "python_full_version == '3.13.*' and sys_platform == 'emscripten'",
-    "python_full_version == '3.12.*' and sys_platform == 'emscripten'",
     "python_full_version == '3.13.*' and sys_platform != 'emscripten' and sys_platform != 'win32'",
+    "python_full_version == '3.12.*' and sys_platform == 'win32'",
+    "python_full_version == '3.12.*' and sys_platform == 'emscripten'",
     "python_full_version == '3.12.*' and sys_platform != 'emscripten' and sys_platform != 'win32'",
 ]
 dependencies = [
@@ -1897,6 +1862,19 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/26/00/35d85dcce6c57fdc871f3867d465d780f302a175ea360f62533f12b27e2b/flask-3.1.3.tar.gz", hash = "sha256:0ef0e52b8a9cd932855379197dd8f94047b359ca0a78695144304cb45f87c9eb", size = 759004, upload-time = "2026-02-19T05:00:57.678Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/7f/9c/34f6962f9b9e9c71f6e5ed806e0d0ff03c9d1b0b2340088a0cf4bce09b18/flask-3.1.3-py3-none-any.whl", hash = "sha256:f4bcbefc124291925f1a26446da31a5178f9483862233b23c0c96a20701f670c", size = 103424, upload-time = "2026-02-19T05:00:56.027Z" },
+]
+
+[[package]]
+name = "flask-cors"
+version = "6.0.5"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "flask" },
+    { name = "werkzeug" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/47/03/4e464a50860f9adf08b5c1d3479cb8ea1f12af2aa69535c7042c6e628135/flask_cors-6.0.5.tar.gz", hash = "sha256:30c5031552cd59f620ac0c8211dac45b345d3b2df310e7721879e4f46ef9c601", size = 101386, upload-time = "2026-06-08T20:20:17.765Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/49/55/5bb1a2d918e9f02f131e47a59032bae70e48050e986e941511fd737a935c/flask_cors-6.0.5-py3-none-any.whl", hash = "sha256:68fcf75693e961f3af26683b23c4b9a8fb6b64de17d20d0c37b95e8de7ab2ed8", size = 16692, upload-time = "2026-06-08T20:20:16.247Z" },
 ]
 
 [[package]]
@@ -2127,7 +2105,7 @@ name = "googleapis-common-protos"
 version = "1.76.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "protobuf", version = "7.36.2", source = { registry = "https://pypi.org/simple" } },
+    { name = "protobuf" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/62/b6/bc095b23a3e0d978e75c8c18cabe4c11f791837410670e4486f0d539bfba/googleapis_common_protos-1.76.0.tar.gz", hash = "sha256:71db0e44a1d4c2dd024ebad44ca67129cc1e2892e4861df466764749d5ef8642", size = 156250, upload-time = "2026-10-22T23:43:36.263Z" }
 wheels = [
@@ -2327,7 +2305,7 @@ name = "gunicorn"
 version = "23.0.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "packaging", version = "24.2", source = { registry = "https://pypi.org/simple" }, marker = "sys_platform != 'win32'" },
+    { name = "packaging", marker = "sys_platform != 'win32'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/34/72/9614c465dc206155d93eff0ca20d42e1e35afc533971379482de953521a4/gunicorn-23.0.0.tar.gz", hash = "sha256:f014447a0101dc57e294f6c18ca6b40227a4c90e9bdb586042628030cba004ec", size = 375031, upload-time = "2024-08-10T20:25:27.378Z" }
 wheels = [
@@ -2534,6 +2512,15 @@ wheels = [
 ]
 
 [[package]]
+name = "huey"
+version = "3.5.5"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/cc/75/51da4e5388f27a5a32f5a81059a8a3f607c4bc1af82bb506294ef8f7a474/huey-3.5.5.tar.gz", hash = "sha256:27ad6ea17379603f3f6e97e71771f94ffbf74484dd5b73b9472c9f2bab8d884e", size = 624444, upload-time = "2026-12-11T03:58:28.709Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/8a/64/98a3d8a26dc6625b081798d39beea47f72763855536bfc90626a040cd1ae/huey-3.5.5-py3-none-any.whl", hash = "sha256:753d8b45b5a1c4051260a4083c2a69fd1ad67fa6828399a853e90a94e5a9fa7d", size = 138251, upload-time = "2026-12-11T03:58:27.618Z" },
+]
+
+[[package]]
 name = "huggingface-hub"
 version = "0.36.2"
 source = { registry = "https://pypi.org/simple" }
@@ -2541,8 +2528,7 @@ dependencies = [
     { name = "filelock" },
     { name = "fsspec" },
     { name = "hf-xet", marker = "platform_machine == 'aarch64' or platform_machine == 'amd64' or platform_machine == 'arm64' or platform_machine == 'x86_64'" },
-    { name = "packaging", version = "24.2", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'extra-5-vicap-gpu' or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model-extra')" },
-    { name = "packaging", version = "26.4", source = { registry = "https://pypi.org/simple" }, marker = "(extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu') or (extra != 'extra-5-vicap-gpu' and extra == 'extra-5-vicap-model') or (extra != 'extra-5-vicap-gpu' and extra == 'extra-5-vicap-model-extra') or (extra != 'extra-5-vicap-airflow' and extra != 'extra-5-vicap-gpu')" },
+    { name = "packaging" },
     { name = "pyyaml" },
     { name = "requests" },
     { name = "tqdm" },
@@ -2593,44 +2579,8 @@ wheels = [
 
 [[package]]
 name = "importlib-metadata"
-version = "8.9.0"
-source = { registry = "https://pypi.org/simple" }
-resolution-markers = [
-    "python_full_version >= '3.14' and sys_platform != 'win32'",
-    "python_full_version == '3.13.*' and sys_platform != 'win32'",
-    "python_full_version == '3.12.*' and sys_platform != 'win32'",
-    "python_full_version < '3.12' and sys_platform != 'win32'",
-    "python_full_version >= '3.14' and sys_platform == 'win32'",
-    "python_full_version == '3.13.*' and sys_platform == 'win32'",
-    "python_full_version == '3.12.*' and sys_platform == 'win32'",
-    "python_full_version < '3.12' and sys_platform == 'win32'",
-]
-dependencies = [
-    { name = "zipp" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/e7/72/c600ae4f68c28fc19f9c31b9403053e5dbb8cace2e6842c7b7c3e4d42fe9/importlib_metadata-8.9.0.tar.gz", hash = "sha256:58850626cef4bd2df100378b0f2aea9724a7b92f10770d547725b047078f99ee", size = 56140, upload-time = "2026-03-20T16:56:26.362Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/7d/f9/97f2ca8bb3ec6e4b1d64f983ebe98b9a192faddff67fac3d6303a537e670/importlib_metadata-8.9.0-py3-none-any.whl", hash = "sha256:e0f761b6ea91ced3b0844c14c9d955224d538105921f8e6754c00f6ca79fba7f", size = 27220, upload-time = "2026-03-20T16:56:25.07Z" },
-]
-
-[[package]]
-name = "importlib-metadata"
 version = "10.2.0"
 source = { registry = "https://pypi.org/simple" }
-resolution-markers = [
-    "python_full_version >= '3.14' and sys_platform == 'win32'",
-    "python_full_version >= '3.14' and sys_platform == 'emscripten'",
-    "python_full_version >= '3.14' and sys_platform != 'emscripten' and sys_platform != 'win32'",
-    "python_full_version == '3.13.*' and sys_platform == 'win32'",
-    "python_full_version == '3.12.*' and sys_platform == 'win32'",
-    "python_full_version == '3.13.*' and sys_platform == 'emscripten'",
-    "python_full_version == '3.12.*' and sys_platform == 'emscripten'",
-    "python_full_version == '3.13.*' and sys_platform != 'emscripten' and sys_platform != 'win32'",
-    "python_full_version == '3.12.*' and sys_platform != 'emscripten' and sys_platform != 'win32'",
-    "python_full_version < '3.12' and sys_platform == 'win32'",
-    "python_full_version < '3.12' and sys_platform == 'emscripten'",
-    "python_full_version < '3.12' and sys_platform != 'emscripten' and sys_platform != 'win32'",
-]
 dependencies = [
     { name = "lazy-importer", marker = "python_full_version < '3.15'" },
     { name = "zipp" },
@@ -2767,8 +2717,7 @@ dependencies = [
     { name = "markdown-it-py" },
     { name = "mdit-py-plugins" },
     { name = "nbformat" },
-    { name = "packaging", version = "24.2", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'extra-5-vicap-gpu' or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model-extra')" },
-    { name = "packaging", version = "26.4", source = { registry = "https://pypi.org/simple" }, marker = "(extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu') or (extra != 'extra-5-vicap-gpu' and extra == 'extra-5-vicap-model') or (extra != 'extra-5-vicap-gpu' and extra == 'extra-5-vicap-model-extra') or (extra != 'extra-5-vicap-airflow' and extra != 'extra-5-vicap-gpu')" },
+    { name = "packaging" },
     { name = "pyyaml" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/56/d9/fd8050d6a8a0a7ddbbfe4eba46fa82328ca40f751ddb4834aaa8472c13e0/jupytext-1.19.8.tar.gz", hash = "sha256:ba399ad73f3e25800852c58c70abebf97f1ff3d737a7a967e52724ca2fc73716", size = 4621599, upload-time = "2026-12-06T20:44:15.753Z" }
@@ -2794,10 +2743,8 @@ dependencies = [
     { name = "certifi" },
     { name = "jupytext" },
     { name = "kagglesdk" },
-    { name = "packaging", version = "24.2", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'extra-5-vicap-gpu' or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model-extra')" },
-    { name = "packaging", version = "26.4", source = { registry = "https://pypi.org/simple" }, marker = "(extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu') or (extra != 'extra-5-vicap-gpu' and extra == 'extra-5-vicap-model') or (extra != 'extra-5-vicap-gpu' and extra == 'extra-5-vicap-model-extra') or (extra != 'extra-5-vicap-airflow' and extra != 'extra-5-vicap-gpu')" },
-    { name = "protobuf", version = "6.33.6", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'extra-5-vicap-gpu' or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model-extra')" },
-    { name = "protobuf", version = "7.36.2", source = { registry = "https://pypi.org/simple" }, marker = "(extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu') or (extra != 'extra-5-vicap-gpu' and extra == 'extra-5-vicap-model') or (extra != 'extra-5-vicap-gpu' and extra == 'extra-5-vicap-model-extra') or (extra != 'extra-5-vicap-airflow' and extra != 'extra-5-vicap-gpu')" },
+    { name = "packaging" },
+    { name = "protobuf" },
     { name = "python-dateutil" },
     { name = "python-dotenv" },
     { name = "python-slugify" },
@@ -2816,8 +2763,7 @@ version = "0.1.40"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "certifi" },
-    { name = "protobuf", version = "6.33.6", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'extra-5-vicap-gpu' or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model-extra')" },
-    { name = "protobuf", version = "7.36.2", source = { registry = "https://pypi.org/simple" }, marker = "(extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu') or (extra != 'extra-5-vicap-gpu' and extra == 'extra-5-vicap-model') or (extra != 'extra-5-vicap-gpu' and extra == 'extra-5-vicap-model-extra') or (extra != 'extra-5-vicap-airflow' and extra != 'extra-5-vicap-gpu')" },
+    { name = "protobuf" },
     { name = "requests" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/55/cd/1ba3c20f820ce4e097888d9cabbbead4dd370e2b2a8b167355af5b74ab01/kagglesdk-0.1.40.tar.gz", hash = "sha256:673930d115f4606a020ea5637c3b2582f4d4adb9e91c0590511ff3bb248e88c0", size = 253692, upload-time = "2026-12-16T00:48:11.89Z" }
@@ -2969,8 +2915,7 @@ name = "lazy-loader"
 version = "0.6"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "packaging", version = "24.2", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'extra-5-vicap-gpu' or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model-extra')" },
-    { name = "packaging", version = "26.4", source = { registry = "https://pypi.org/simple" }, marker = "(extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu') or (extra != 'extra-5-vicap-gpu' and extra == 'extra-5-vicap-model') or (extra != 'extra-5-vicap-gpu' and extra == 'extra-5-vicap-model-extra') or (extra != 'extra-5-vicap-airflow' and extra != 'extra-5-vicap-gpu')" },
+    { name = "packaging" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/19/8c/0f2ff2a8b7513e68871a74740c17a504b0488c679b379e6445ebb7bd78dc/lazy_loader-0.6.tar.gz", hash = "sha256:2f4b7824d6401958639008a0cae20c776b61dff619accd6890693e2de8260167", size = 18438, upload-time = "2026-09-21T21:31:32.982Z" }
 wheels = [
@@ -3132,8 +3077,8 @@ name = "loguru"
 version = "0.8.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "colorama", marker = "sys_platform == 'win32' or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model-extra')" },
-    { name = "win32-setctime", marker = "sys_platform == 'win32' or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model-extra')" },
+    { name = "colorama", marker = "sys_platform == 'win32'" },
+    { name = "win32-setctime", marker = "sys_platform == 'win32'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/61/ce/b5bb93d4d9fc7a067f69140b3bb3782f6ad6360bc76e99b6e3d386cb1320/loguru-0.8.0.tar.gz", hash = "sha256:fb3e4623288e37700a0577f6e0ce776cc1860b5d95c657d67f07a2476b304867", size = 71232, upload-time = "2026-11-11T18:50:26.248Z" }
 wheels = [
@@ -3198,15 +3143,6 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/5a/09/e07c4b5579a79f4b16f8d4f29f6c54514ac787c4ad506b8c4f28a0e6b0bf/mako-1.4.3.tar.gz", hash = "sha256:cd6537fe88d5fec315c55c2f8529bc4ce7a9a352ad7db3eeaa6a66e2dd4ec37a", size = 412799, upload-time = "2026-09-22T20:54:31.509Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/6d/a0/053d6af3e8f871e0073b4a36732d9e65be77a72e5434c31b94f6af78a6bb/mako-1.4.3-py3-none-any.whl", hash = "sha256:723296007c870bfd6b3f0c3230dba7198096e5269297ebf5e4eff9e7ffa39d4f", size = 80164, upload-time = "2026-09-22T20:54:33.128Z" },
-]
-
-[[package]]
-name = "markdown"
-version = "3.11.3"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/ca/eb/dc0fd6eff604bfb870b7fb68b90985a32caaf3c76f67736bbf7f438acd59/markdown-3.11.3.tar.gz", hash = "sha256:81eb91631dc97ad1efbc76019ef0f80fe90ca49ddf81546752d79989c3bfff3e", size = 498810, upload-time = "2026-11-05T20:30:52.926Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/81/6f/1fa8970e960e5c832874399e6efa564870ade8206d57fef5d5e296b834f5/markdown-3.11.3-py3-none-any.whl", hash = "sha256:e1a31a112232504d753e5c01bb8c2de90d3f0ba986b063e10770cf7695b09e73", size = 116758, upload-time = "2026-11-05T20:30:51.775Z" },
 ]
 
 [[package]]
@@ -3361,8 +3297,7 @@ dependencies = [
     { name = "kiwisolver" },
     { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version < '3.12' and extra != 'extra-5-vicap-airflow') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model-extra')" },
     { name = "numpy", version = "2.5.5", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version >= '3.12' and extra != 'extra-5-vicap-airflow') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model-extra')" },
-    { name = "packaging", version = "24.2", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'extra-5-vicap-gpu' or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model-extra')" },
-    { name = "packaging", version = "26.4", source = { registry = "https://pypi.org/simple" }, marker = "(extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu') or (extra != 'extra-5-vicap-gpu' and extra == 'extra-5-vicap-model') or (extra != 'extra-5-vicap-gpu' and extra == 'extra-5-vicap-model-extra') or (extra != 'extra-5-vicap-airflow' and extra != 'extra-5-vicap-gpu')" },
+    { name = "packaging" },
     { name = "pillow" },
     { name = "pyparsing" },
     { name = "python-dateutil" },
@@ -3458,59 +3393,87 @@ wheels = [
 
 [[package]]
 name = "mlflow"
-version = "2.22.1"
+version = "3.18.2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
+    { name = "aiohttp" },
     { name = "alembic" },
+    { name = "cryptography" },
     { name = "docker" },
     { name = "flask" },
+    { name = "flask-cors" },
     { name = "graphene" },
     { name = "gunicorn", marker = "sys_platform != 'win32'" },
-    { name = "jinja2" },
-    { name = "markdown" },
+    { name = "huey" },
     { name = "matplotlib" },
     { name = "mlflow-skinny" },
+    { name = "mlflow-tracing" },
     { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version < '3.12' and extra == 'extra-5-vicap-gpu') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model-extra')" },
     { name = "numpy", version = "2.5.5", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version >= '3.12' and extra == 'extra-5-vicap-gpu') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model-extra')" },
-    { name = "pandas", version = "2.3.3", source = { registry = "https://pypi.org/simple" } },
-    { name = "pyarrow", version = "19.0.1", source = { registry = "https://pypi.org/simple" } },
+    { name = "pandas" },
+    { name = "pyarrow" },
     { name = "scikit-learn" },
     { name = "scipy", version = "1.17.1", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version < '3.12' and extra == 'extra-5-vicap-gpu') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model-extra')" },
     { name = "scipy", version = "1.18.1", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version >= '3.12' and extra == 'extra-5-vicap-gpu') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model-extra')" },
+    { name = "skops" },
     { name = "sqlalchemy" },
     { name = "waitress", marker = "sys_platform == 'win32'" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/34/37/65f82b6bf19e9f5751d28a05346a1458b2bb775f9c6a5db21c1aa115ddfc/mlflow-2.22.1.tar.gz", hash = "sha256:b7d6cb294112115cb0031a554629a21647c38ba88d0fd7455e0ddead02b4bb28", size = 28377360, upload-time = "2025-06-06T05:53:06.01Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/81/25/eff53981460ab77f703db9290ec19f5da1ec167068a29eded557f4bf672e/mlflow-3.18.2.tar.gz", hash = "sha256:e4f81bcc94fa1342529cf9778a2c6f42768f684b20f7123f199683ff04ea1335", size = 11716487, upload-time = "2026-12-17T07:11:55.859Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/8d/a2/f6c729f071437712bc1c0e181ab07260395fb4e6ffcbc66d1c814e625713/mlflow-2.22.1-py3-none-any.whl", hash = "sha256:d9702186ba15e4537bd49364adc6256f3ccc03b00b79fcef4e3fda231eaf98b8", size = 29003480, upload-time = "2025-06-06T05:53:02.263Z" },
+    { url = "https://files.pythonhosted.org/packages/59/bb/43e819c237558564e98982dfb626b16ab024fb66e22ee23c577760c12541/mlflow-3.18.2-py3-none-any.whl", hash = "sha256:4629b3369cf9dd41844b2782df206d6ee17f64d4eae93ad729dea39198cc1113", size = 12633342, upload-time = "2026-12-17T07:11:52.908Z" },
 ]
 
 [[package]]
 name = "mlflow-skinny"
-version = "2.22.1"
+version = "3.18.2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "cachetools", version = "5.5.2", source = { registry = "https://pypi.org/simple" } },
+    { name = "anyio" },
+    { name = "cachetools" },
     { name = "click" },
     { name = "cloudpickle" },
     { name = "databricks-sdk" },
     { name = "fastapi" },
     { name = "gitpython" },
-    { name = "importlib-metadata", version = "8.9.0", source = { registry = "https://pypi.org/simple" } },
+    { name = "importlib-metadata" },
     { name = "opentelemetry-api" },
+    { name = "opentelemetry-proto" },
     { name = "opentelemetry-sdk" },
-    { name = "packaging", version = "24.2", source = { registry = "https://pypi.org/simple" } },
-    { name = "protobuf", version = "6.33.6", source = { registry = "https://pypi.org/simple" } },
+    { name = "packaging" },
+    { name = "protobuf" },
     { name = "pydantic" },
+    { name = "python-dotenv" },
+    { name = "python-multipart" },
     { name = "pyyaml" },
     { name = "requests" },
     { name = "sqlparse" },
+    { name = "starlette" },
     { name = "typing-extensions" },
     { name = "uvicorn" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/7c/0d/52bee7edd1270021f161426558315c0443651074503d0a0b49ab6e6324fa/mlflow_skinny-2.22.1.tar.gz", hash = "sha256:d9d4ae77288a3f216aed3c4e6607607baadcb2fd7d299adee6227358f662048d", size = 5891545, upload-time = "2025-06-06T05:41:16.813Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/f9/63/c09dd157da4fb39ef8ab1612b344a153b0122ff76c37e77166f6e6c42d61/mlflow_skinny-3.18.2.tar.gz", hash = "sha256:5de5a33218edd2b04ec20e62982bc3dbf42f4ab34b143a2e3626b32be1f17dc9", size = 3767857, upload-time = "2026-12-17T07:11:32.214Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/75/da/8f77cbbd6c5f38a295d1ad2bc58805bd789fabd24d6d482b2aa19e9eb9fd/mlflow_skinny-2.22.1-py3-none-any.whl", hash = "sha256:3b3f9a17a4b9e60c7683b3458909aff15f3c6f5dc898a6cec13a6efb939e7e79", size = 6270162, upload-time = "2025-06-06T05:41:14.517Z" },
+    { url = "https://files.pythonhosted.org/packages/2d/8d/d863750ba87217324a03b7540323828af797cfee80c40b22df3cd4bafe30/mlflow_skinny-3.18.2-py3-none-any.whl", hash = "sha256:a5320f7790f6b094629e30acc0b5710da271c4e594336a0c15f859d0acb4c8ef", size = 4439808, upload-time = "2026-12-17T07:11:30.223Z" },
+]
+
+[[package]]
+name = "mlflow-tracing"
+version = "3.18.2"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "cachetools" },
+    { name = "databricks-sdk" },
+    { name = "opentelemetry-api" },
+    { name = "opentelemetry-proto" },
+    { name = "opentelemetry-sdk" },
+    { name = "packaging" },
+    { name = "protobuf" },
+    { name = "pydantic" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/64/91/d1a17b55ede41c074f1ab51f2c97a2a05b458b43309dfb9492142ab8d916/mlflow_tracing-3.18.2.tar.gz", hash = "sha256:c893d8c3475d982961ef96827e722cf273bc27b1356adfc39fd14ec1c0b2e3b6", size = 1770685, upload-time = "2026-12-17T07:11:43.121Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/ef/8e/b24d0ac190ec69aa8aabc915f19e0ea139030945a109ceeb847e433b2a2f/mlflow_tracing-3.18.2-py3-none-any.whl", hash = "sha256:3a2232f393695617eac36ba6b5783d55a0c8874442c37c824b033a7702c05159", size = 2074664, upload-time = "2026-12-17T07:11:41.094Z" },
 ]
 
 [[package]]
@@ -3981,19 +3944,19 @@ version = "3.7"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
     "python_full_version >= '3.14' and sys_platform != 'win32' and extra != 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu'",
-    "python_full_version == '3.13.*' and sys_platform != 'win32' and extra != 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu'",
-    "python_full_version == '3.12.*' and sys_platform != 'win32' and extra != 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu'",
     "python_full_version >= '3.14' and sys_platform == 'win32' and extra != 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu'",
-    "python_full_version == '3.13.*' and sys_platform == 'win32' and extra != 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu'",
-    "python_full_version == '3.12.*' and sys_platform == 'win32' and extra != 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu'",
     "python_full_version >= '3.14' and sys_platform == 'win32' and extra != 'extra-5-vicap-airflow' and extra != 'extra-5-vicap-gpu'",
     "python_full_version >= '3.14' and sys_platform == 'emscripten' and extra != 'extra-5-vicap-airflow' and extra != 'extra-5-vicap-gpu'",
     "python_full_version >= '3.14' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'extra-5-vicap-airflow' and extra != 'extra-5-vicap-gpu'",
+    "python_full_version == '3.13.*' and sys_platform != 'win32' and extra != 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu'",
+    "python_full_version == '3.13.*' and sys_platform == 'win32' and extra != 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu'",
     "python_full_version == '3.13.*' and sys_platform == 'win32' and extra != 'extra-5-vicap-airflow' and extra != 'extra-5-vicap-gpu'",
-    "python_full_version == '3.12.*' and sys_platform == 'win32' and extra != 'extra-5-vicap-airflow' and extra != 'extra-5-vicap-gpu'",
     "python_full_version == '3.13.*' and sys_platform == 'emscripten' and extra != 'extra-5-vicap-airflow' and extra != 'extra-5-vicap-gpu'",
-    "python_full_version == '3.12.*' and sys_platform == 'emscripten' and extra != 'extra-5-vicap-airflow' and extra != 'extra-5-vicap-gpu'",
     "python_full_version == '3.13.*' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'extra-5-vicap-airflow' and extra != 'extra-5-vicap-gpu'",
+    "python_full_version == '3.12.*' and sys_platform != 'win32' and extra != 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu'",
+    "python_full_version == '3.12.*' and sys_platform == 'win32' and extra != 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu'",
+    "python_full_version == '3.12.*' and sys_platform == 'win32' and extra != 'extra-5-vicap-airflow' and extra != 'extra-5-vicap-gpu'",
+    "python_full_version == '3.12.*' and sys_platform == 'emscripten' and extra != 'extra-5-vicap-airflow' and extra != 'extra-5-vicap-gpu'",
     "python_full_version == '3.12.*' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'extra-5-vicap-airflow' and extra != 'extra-5-vicap-gpu'",
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/dc/76/3af777226b63a5e64a6b36b1ec5855c14e2b94a37096d4760e595fc43511/networkx-3.7.tar.gz", hash = "sha256:fd77a511bd90f39f3d016351345b52cf5319b813bdca01de3f755d3cca62e96a", size = 1866482, upload-time = "2026-09-21T16:45:16.974Z" }
@@ -4122,28 +4085,28 @@ version = "2.5.5"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
     "python_full_version >= '3.14' and sys_platform != 'win32' and extra != 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu'",
-    "python_full_version == '3.13.*' and sys_platform != 'win32' and extra != 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu'",
-    "python_full_version == '3.12.*' and sys_platform != 'win32' and extra != 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu'",
     "python_full_version >= '3.14' and sys_platform == 'win32' and extra != 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu'",
-    "python_full_version == '3.13.*' and sys_platform == 'win32' and extra != 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu'",
-    "python_full_version == '3.12.*' and sys_platform == 'win32' and extra != 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu'",
     "python_full_version >= '3.14' and sys_platform == 'win32' and extra == 'extra-5-vicap-airflow' and extra != 'extra-5-vicap-gpu' and extra != 'extra-5-vicap-model' and extra != 'extra-5-vicap-model-extra'",
     "python_full_version >= '3.14' and sys_platform == 'emscripten' and extra == 'extra-5-vicap-airflow' and extra != 'extra-5-vicap-gpu' and extra != 'extra-5-vicap-model' and extra != 'extra-5-vicap-model-extra'",
     "python_full_version >= '3.14' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra == 'extra-5-vicap-airflow' and extra != 'extra-5-vicap-gpu' and extra != 'extra-5-vicap-model' and extra != 'extra-5-vicap-model-extra'",
-    "python_full_version == '3.13.*' and sys_platform == 'win32' and extra == 'extra-5-vicap-airflow' and extra != 'extra-5-vicap-gpu' and extra != 'extra-5-vicap-model' and extra != 'extra-5-vicap-model-extra'",
-    "python_full_version == '3.12.*' and sys_platform == 'win32' and extra == 'extra-5-vicap-airflow' and extra != 'extra-5-vicap-gpu' and extra != 'extra-5-vicap-model' and extra != 'extra-5-vicap-model-extra'",
-    "python_full_version == '3.13.*' and sys_platform == 'emscripten' and extra == 'extra-5-vicap-airflow' and extra != 'extra-5-vicap-gpu' and extra != 'extra-5-vicap-model' and extra != 'extra-5-vicap-model-extra'",
-    "python_full_version == '3.12.*' and sys_platform == 'emscripten' and extra == 'extra-5-vicap-airflow' and extra != 'extra-5-vicap-gpu' and extra != 'extra-5-vicap-model' and extra != 'extra-5-vicap-model-extra'",
-    "python_full_version == '3.13.*' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra == 'extra-5-vicap-airflow' and extra != 'extra-5-vicap-gpu' and extra != 'extra-5-vicap-model' and extra != 'extra-5-vicap-model-extra'",
-    "python_full_version == '3.12.*' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra == 'extra-5-vicap-airflow' and extra != 'extra-5-vicap-gpu' and extra != 'extra-5-vicap-model' and extra != 'extra-5-vicap-model-extra'",
     "python_full_version >= '3.14' and sys_platform == 'win32' and extra != 'extra-5-vicap-airflow' and extra != 'extra-5-vicap-gpu'",
     "python_full_version >= '3.14' and sys_platform == 'emscripten' and extra != 'extra-5-vicap-airflow' and extra != 'extra-5-vicap-gpu'",
     "python_full_version >= '3.14' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'extra-5-vicap-airflow' and extra != 'extra-5-vicap-gpu'",
+    "python_full_version == '3.13.*' and sys_platform != 'win32' and extra != 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu'",
+    "python_full_version == '3.13.*' and sys_platform == 'win32' and extra != 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu'",
+    "python_full_version == '3.13.*' and sys_platform == 'win32' and extra == 'extra-5-vicap-airflow' and extra != 'extra-5-vicap-gpu' and extra != 'extra-5-vicap-model' and extra != 'extra-5-vicap-model-extra'",
+    "python_full_version == '3.13.*' and sys_platform == 'emscripten' and extra == 'extra-5-vicap-airflow' and extra != 'extra-5-vicap-gpu' and extra != 'extra-5-vicap-model' and extra != 'extra-5-vicap-model-extra'",
+    "python_full_version == '3.13.*' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra == 'extra-5-vicap-airflow' and extra != 'extra-5-vicap-gpu' and extra != 'extra-5-vicap-model' and extra != 'extra-5-vicap-model-extra'",
     "python_full_version == '3.13.*' and sys_platform == 'win32' and extra != 'extra-5-vicap-airflow' and extra != 'extra-5-vicap-gpu'",
-    "python_full_version == '3.12.*' and sys_platform == 'win32' and extra != 'extra-5-vicap-airflow' and extra != 'extra-5-vicap-gpu'",
     "python_full_version == '3.13.*' and sys_platform == 'emscripten' and extra != 'extra-5-vicap-airflow' and extra != 'extra-5-vicap-gpu'",
-    "python_full_version == '3.12.*' and sys_platform == 'emscripten' and extra != 'extra-5-vicap-airflow' and extra != 'extra-5-vicap-gpu'",
     "python_full_version == '3.13.*' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'extra-5-vicap-airflow' and extra != 'extra-5-vicap-gpu'",
+    "python_full_version == '3.12.*' and sys_platform != 'win32' and extra != 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu'",
+    "python_full_version == '3.12.*' and sys_platform == 'win32' and extra != 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu'",
+    "python_full_version == '3.12.*' and sys_platform == 'win32' and extra == 'extra-5-vicap-airflow' and extra != 'extra-5-vicap-gpu' and extra != 'extra-5-vicap-model' and extra != 'extra-5-vicap-model-extra'",
+    "python_full_version == '3.12.*' and sys_platform == 'emscripten' and extra == 'extra-5-vicap-airflow' and extra != 'extra-5-vicap-gpu' and extra != 'extra-5-vicap-model' and extra != 'extra-5-vicap-model-extra'",
+    "python_full_version == '3.12.*' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra == 'extra-5-vicap-airflow' and extra != 'extra-5-vicap-gpu' and extra != 'extra-5-vicap-model' and extra != 'extra-5-vicap-model-extra'",
+    "python_full_version == '3.12.*' and sys_platform == 'win32' and extra != 'extra-5-vicap-airflow' and extra != 'extra-5-vicap-gpu'",
+    "python_full_version == '3.12.*' and sys_platform == 'emscripten' and extra != 'extra-5-vicap-airflow' and extra != 'extra-5-vicap-gpu'",
     "python_full_version == '3.12.*' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'extra-5-vicap-airflow' and extra != 'extra-5-vicap-gpu'",
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/4e/3a/8770c288c47f0b5c2a786d3c20e79f66fd245f2d42cd232d7cd5e00e83e5/numpy-2.5.5.tar.gz", hash = "sha256:5cddc243c75114ba845f01b1f87aca1572dbf7b6c2d88636ed3e1d2bccd7f1bf", size = 20873892, upload-time = "2026-11-15T21:32:28.607Z" }
@@ -4527,7 +4490,7 @@ name = "opentelemetry-proto"
 version = "1.45.2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "protobuf", version = "7.36.2", source = { registry = "https://pypi.org/simple" } },
+    { name = "protobuf" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/24/9c/1aa4ce60e9bc72af20dc49c92cc0566825092d92b3d6a277439fb5fb7c01/opentelemetry_proto-1.45.2.tar.gz", hash = "sha256:bd8d23cf770605b0af9b7be2071d26a464fea289d35429abfd2a66226114ad64", size = 46486, upload-time = "2026-10-29T17:29:53.007Z" }
 wheels = [
@@ -4575,41 +4538,8 @@ wheels = [
 
 [[package]]
 name = "packaging"
-version = "24.2"
-source = { registry = "https://pypi.org/simple" }
-resolution-markers = [
-    "python_full_version >= '3.14' and sys_platform != 'win32'",
-    "python_full_version == '3.13.*' and sys_platform != 'win32'",
-    "python_full_version == '3.12.*' and sys_platform != 'win32'",
-    "python_full_version < '3.12' and sys_platform != 'win32'",
-    "python_full_version >= '3.14' and sys_platform == 'win32'",
-    "python_full_version == '3.13.*' and sys_platform == 'win32'",
-    "python_full_version == '3.12.*' and sys_platform == 'win32'",
-    "python_full_version < '3.12' and sys_platform == 'win32'",
-]
-sdist = { url = "https://files.pythonhosted.org/packages/d0/63/68dbb6eb2de9cb10ee4c9c14a0148804425e13c4fb20d61cce69f53106da/packaging-24.2.tar.gz", hash = "sha256:c228a6dc5e932d346bc5739379109d49e8853dd8223571c7c5b55260edc0b97f", size = 163950, upload-time = "2024-11-08T09:47:47.202Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/88/ef/eb23f262cca3c0c4eb7ab1933c3b1f03d021f2c48f54763065b6f0e321be/packaging-24.2-py3-none-any.whl", hash = "sha256:09abb1bccd265c01f4a3aa3f7a7db064b36514d2cba19a2f694fe6150451a759", size = 65451, upload-time = "2024-11-08T09:47:44.722Z" },
-]
-
-[[package]]
-name = "packaging"
 version = "26.4"
 source = { registry = "https://pypi.org/simple" }
-resolution-markers = [
-    "python_full_version >= '3.14' and sys_platform == 'win32'",
-    "python_full_version >= '3.14' and sys_platform == 'emscripten'",
-    "python_full_version >= '3.14' and sys_platform != 'emscripten' and sys_platform != 'win32'",
-    "python_full_version == '3.13.*' and sys_platform == 'win32'",
-    "python_full_version == '3.12.*' and sys_platform == 'win32'",
-    "python_full_version == '3.13.*' and sys_platform == 'emscripten'",
-    "python_full_version == '3.12.*' and sys_platform == 'emscripten'",
-    "python_full_version == '3.13.*' and sys_platform != 'emscripten' and sys_platform != 'win32'",
-    "python_full_version == '3.12.*' and sys_platform != 'emscripten' and sys_platform != 'win32'",
-    "python_full_version < '3.12' and sys_platform == 'win32'",
-    "python_full_version < '3.12' and sys_platform == 'emscripten'",
-    "python_full_version < '3.12' and sys_platform != 'emscripten' and sys_platform != 'win32'",
-]
 sdist = { url = "https://files.pythonhosted.org/packages/c3/75/ffb1dc0ed12352139fb4ca0e3fde4325a23e3d0f3f40efe89717bc4f557b/packaging-26.4.tar.gz", hash = "sha256:c4b671c41ddb9bf26e543c37723610d28fb6bf7affc4da17cf048d419d2c062a", size = 355877, upload-time = "2026-11-23T21:44:11.152Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/ba/7b/5504f91c9c2733f693d7759e50ede5d27119d4da7e5836c46d3b5ff81d56/packaging-26.4-py3-none-any.whl", hash = "sha256:81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2", size = 140049, upload-time = "2026-11-23T21:44:09.531Z" },
@@ -4617,92 +4547,13 @@ wheels = [
 
 [[package]]
 name = "pandas"
-version = "2.3.3"
-source = { registry = "https://pypi.org/simple" }
-resolution-markers = [
-    "python_full_version >= '3.14' and sys_platform != 'win32'",
-    "python_full_version == '3.13.*' and sys_platform != 'win32'",
-    "python_full_version == '3.12.*' and sys_platform != 'win32'",
-    "python_full_version < '3.12' and sys_platform != 'win32'",
-    "python_full_version >= '3.14' and sys_platform == 'win32'",
-    "python_full_version == '3.13.*' and sys_platform == 'win32'",
-    "python_full_version == '3.12.*' and sys_platform == 'win32'",
-    "python_full_version < '3.12' and sys_platform == 'win32'",
-]
-dependencies = [
-    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version < '3.12' and extra == 'extra-5-vicap-gpu') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model-extra')" },
-    { name = "numpy", version = "2.5.5", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version >= '3.12' and extra == 'extra-5-vicap-gpu') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model-extra')" },
-    { name = "python-dateutil", marker = "extra == 'extra-5-vicap-gpu' or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model-extra')" },
-    { name = "pytz", marker = "extra == 'extra-5-vicap-gpu' or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model-extra')" },
-    { name = "tzdata", marker = "extra == 'extra-5-vicap-gpu' or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model-extra')" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/33/01/d40b85317f86cf08d853a4f495195c73815fdf205eef3993821720274518/pandas-2.3.3.tar.gz", hash = "sha256:e05e1af93b977f7eafa636d043f9f94c7ee3ac81af99c13508215942e64c993b", size = 4495223, upload-time = "2025-09-29T23:34:51.853Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/c1/fa/7ac648108144a095b4fb6aa3de1954689f7af60a14cf25583f4960ecb878/pandas-2.3.3-cp311-cp311-macosx_10_9_x86_64.whl", hash = "sha256:602b8615ebcc4a0c1751e71840428ddebeb142ec02c786e8ad6b1ce3c8dec523", size = 11578790, upload-time = "2025-09-29T23:18:30.065Z" },
-    { url = "https://files.pythonhosted.org/packages/9b/35/74442388c6cf008882d4d4bdfc4109be87e9b8b7ccd097ad1e7f006e2e95/pandas-2.3.3-cp311-cp311-macosx_11_0_arm64.whl", hash = "sha256:8fe25fc7b623b0ef6b5009149627e34d2a4657e880948ec3c840e9402e5c1b45", size = 10833831, upload-time = "2025-09-29T23:38:56.071Z" },
-    { url = "https://files.pythonhosted.org/packages/fe/e4/de154cbfeee13383ad58d23017da99390b91d73f8c11856f2095e813201b/pandas-2.3.3-cp311-cp311-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:b468d3dad6ff947df92dcb32ede5b7bd41a9b3cceef0a30ed925f6d01fb8fa66", size = 12199267, upload-time = "2025-09-29T23:18:41.627Z" },
-    { url = "https://files.pythonhosted.org/packages/bf/c9/63f8d545568d9ab91476b1818b4741f521646cbdd151c6efebf40d6de6f7/pandas-2.3.3-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:b98560e98cb334799c0b07ca7967ac361a47326e9b4e5a7dfb5ab2b1c9d35a1b", size = 12789281, upload-time = "2025-09-29T23:18:56.834Z" },
-    { url = "https://files.pythonhosted.org/packages/f2/00/a5ac8c7a0e67fd1a6059e40aa08fa1c52cc00709077d2300e210c3ce0322/pandas-2.3.3-cp311-cp311-musllinux_1_2_aarch64.whl", hash = "sha256:1d37b5848ba49824e5c30bedb9c830ab9b7751fd049bc7914533e01c65f79791", size = 13240453, upload-time = "2025-09-29T23:19:09.247Z" },
-    { url = "https://files.pythonhosted.org/packages/27/4d/5c23a5bc7bd209231618dd9e606ce076272c9bc4f12023a70e03a86b4067/pandas-2.3.3-cp311-cp311-musllinux_1_2_x86_64.whl", hash = "sha256:db4301b2d1f926ae677a751eb2bd0e8c5f5319c9cb3f88b0becbbb0b07b34151", size = 13890361, upload-time = "2025-09-29T23:19:25.342Z" },
-    { url = "https://files.pythonhosted.org/packages/8e/59/712db1d7040520de7a4965df15b774348980e6df45c129b8c64d0dbe74ef/pandas-2.3.3-cp311-cp311-win_amd64.whl", hash = "sha256:f086f6fe114e19d92014a1966f43a3e62285109afe874f067f5abbdcbb10e59c", size = 11348702, upload-time = "2025-09-29T23:19:38.296Z" },
-    { url = "https://files.pythonhosted.org/packages/9c/fb/231d89e8637c808b997d172b18e9d4a4bc7bf31296196c260526055d1ea0/pandas-2.3.3-cp312-cp312-macosx_10_13_x86_64.whl", hash = "sha256:6d21f6d74eb1725c2efaa71a2bfc661a0689579b58e9c0ca58a739ff0b002b53", size = 11597846, upload-time = "2025-09-29T23:19:48.856Z" },
-    { url = "https://files.pythonhosted.org/packages/5c/bd/bf8064d9cfa214294356c2d6702b716d3cf3bb24be59287a6a21e24cae6b/pandas-2.3.3-cp312-cp312-macosx_11_0_arm64.whl", hash = "sha256:3fd2f887589c7aa868e02632612ba39acb0b8948faf5cc58f0850e165bd46f35", size = 10729618, upload-time = "2025-09-29T23:39:08.659Z" },
-    { url = "https://files.pythonhosted.org/packages/57/56/cf2dbe1a3f5271370669475ead12ce77c61726ffd19a35546e31aa8edf4e/pandas-2.3.3-cp312-cp312-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:ecaf1e12bdc03c86ad4a7ea848d66c685cb6851d807a26aa245ca3d2017a1908", size = 11737212, upload-time = "2025-09-29T23:19:59.765Z" },
-    { url = "https://files.pythonhosted.org/packages/e5/63/cd7d615331b328e287d8233ba9fdf191a9c2d11b6af0c7a59cfcec23de68/pandas-2.3.3-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:b3d11d2fda7eb164ef27ffc14b4fcab16a80e1ce67e9f57e19ec0afaf715ba89", size = 12362693, upload-time = "2025-09-29T23:20:14.098Z" },
-    { url = "https://files.pythonhosted.org/packages/a6/de/8b1895b107277d52f2b42d3a6806e69cfef0d5cf1d0ba343470b9d8e0a04/pandas-2.3.3-cp312-cp312-musllinux_1_2_aarch64.whl", hash = "sha256:a68e15f780eddf2b07d242e17a04aa187a7ee12b40b930bfdd78070556550e98", size = 12771002, upload-time = "2025-09-29T23:20:26.76Z" },
-    { url = "https://files.pythonhosted.org/packages/87/21/84072af3187a677c5893b170ba2c8fbe450a6ff911234916da889b698220/pandas-2.3.3-cp312-cp312-musllinux_1_2_x86_64.whl", hash = "sha256:371a4ab48e950033bcf52b6527eccb564f52dc826c02afd9a1bc0ab731bba084", size = 13450971, upload-time = "2025-09-29T23:20:41.344Z" },
-    { url = "https://files.pythonhosted.org/packages/86/41/585a168330ff063014880a80d744219dbf1dd7a1c706e75ab3425a987384/pandas-2.3.3-cp312-cp312-win_amd64.whl", hash = "sha256:a16dcec078a01eeef8ee61bf64074b4e524a2a3f4b3be9326420cabe59c4778b", size = 10992722, upload-time = "2025-09-29T23:20:54.139Z" },
-    { url = "https://files.pythonhosted.org/packages/cd/4b/18b035ee18f97c1040d94debd8f2e737000ad70ccc8f5513f4eefad75f4b/pandas-2.3.3-cp313-cp313-macosx_10_13_x86_64.whl", hash = "sha256:56851a737e3470de7fa88e6131f41281ed440d29a9268dcbf0002da5ac366713", size = 11544671, upload-time = "2025-09-29T23:21:05.024Z" },
-    { url = "https://files.pythonhosted.org/packages/31/94/72fac03573102779920099bcac1c3b05975c2cb5f01eac609faf34bed1ca/pandas-2.3.3-cp313-cp313-macosx_11_0_arm64.whl", hash = "sha256:bdcd9d1167f4885211e401b3036c0c8d9e274eee67ea8d0758a256d60704cfe8", size = 10680807, upload-time = "2025-09-29T23:21:15.979Z" },
-    { url = "https://files.pythonhosted.org/packages/16/87/9472cf4a487d848476865321de18cc8c920b8cab98453ab79dbbc98db63a/pandas-2.3.3-cp313-cp313-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:e32e7cc9af0f1cc15548288a51a3b681cc2a219faa838e995f7dc53dbab1062d", size = 11709872, upload-time = "2025-09-29T23:21:27.165Z" },
-    { url = "https://files.pythonhosted.org/packages/15/07/284f757f63f8a8d69ed4472bfd85122bd086e637bf4ed09de572d575a693/pandas-2.3.3-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:318d77e0e42a628c04dc56bcef4b40de67918f7041c2b061af1da41dcff670ac", size = 12306371, upload-time = "2025-09-29T23:21:40.532Z" },
-    { url = "https://files.pythonhosted.org/packages/33/81/a3afc88fca4aa925804a27d2676d22dcd2031c2ebe08aabd0ae55b9ff282/pandas-2.3.3-cp313-cp313-musllinux_1_2_aarch64.whl", hash = "sha256:4e0a175408804d566144e170d0476b15d78458795bb18f1304fb94160cabf40c", size = 12765333, upload-time = "2025-09-29T23:21:55.77Z" },
-    { url = "https://files.pythonhosted.org/packages/8d/0f/b4d4ae743a83742f1153464cf1a8ecfafc3ac59722a0b5c8602310cb7158/pandas-2.3.3-cp313-cp313-musllinux_1_2_x86_64.whl", hash = "sha256:93c2d9ab0fc11822b5eece72ec9587e172f63cff87c00b062f6e37448ced4493", size = 13418120, upload-time = "2025-09-29T23:22:10.109Z" },
-    { url = "https://files.pythonhosted.org/packages/4f/c7/e54682c96a895d0c808453269e0b5928a07a127a15704fedb643e9b0a4c8/pandas-2.3.3-cp313-cp313-win_amd64.whl", hash = "sha256:f8bfc0e12dc78f777f323f55c58649591b2cd0c43534e8355c51d3fede5f4dee", size = 10993991, upload-time = "2025-09-29T23:25:04.889Z" },
-    { url = "https://files.pythonhosted.org/packages/f9/ca/3f8d4f49740799189e1395812f3bf23b5e8fc7c190827d55a610da72ce55/pandas-2.3.3-cp313-cp313t-macosx_10_13_x86_64.whl", hash = "sha256:75ea25f9529fdec2d2e93a42c523962261e567d250b0013b16210e1d40d7c2e5", size = 12048227, upload-time = "2025-09-29T23:22:24.343Z" },
-    { url = "https://files.pythonhosted.org/packages/0e/5a/f43efec3e8c0cc92c4663ccad372dbdff72b60bdb56b2749f04aa1d07d7e/pandas-2.3.3-cp313-cp313t-macosx_11_0_arm64.whl", hash = "sha256:74ecdf1d301e812db96a465a525952f4dde225fdb6d8e5a521d47e1f42041e21", size = 11411056, upload-time = "2025-09-29T23:22:37.762Z" },
-    { url = "https://files.pythonhosted.org/packages/46/b1/85331edfc591208c9d1a63a06baa67b21d332e63b7a591a5ba42a10bb507/pandas-2.3.3-cp313-cp313t-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:6435cb949cb34ec11cc9860246ccb2fdc9ecd742c12d3304989017d53f039a78", size = 11645189, upload-time = "2025-09-29T23:22:51.688Z" },
-    { url = "https://files.pythonhosted.org/packages/44/23/78d645adc35d94d1ac4f2a3c4112ab6f5b8999f4898b8cdf01252f8df4a9/pandas-2.3.3-cp313-cp313t-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:900f47d8f20860de523a1ac881c4c36d65efcb2eb850e6948140fa781736e110", size = 12121912, upload-time = "2025-09-29T23:23:05.042Z" },
-    { url = "https://files.pythonhosted.org/packages/53/da/d10013df5e6aaef6b425aa0c32e1fc1f3e431e4bcabd420517dceadce354/pandas-2.3.3-cp313-cp313t-musllinux_1_2_aarch64.whl", hash = "sha256:a45c765238e2ed7d7c608fc5bc4a6f88b642f2f01e70c0c23d2224dd21829d86", size = 12712160, upload-time = "2025-09-29T23:23:28.57Z" },
-    { url = "https://files.pythonhosted.org/packages/bd/17/e756653095a083d8a37cbd816cb87148debcfcd920129b25f99dd8d04271/pandas-2.3.3-cp313-cp313t-musllinux_1_2_x86_64.whl", hash = "sha256:c4fc4c21971a1a9f4bdb4c73978c7f7256caa3e62b323f70d6cb80db583350bc", size = 13199233, upload-time = "2025-09-29T23:24:24.876Z" },
-    { url = "https://files.pythonhosted.org/packages/04/fd/74903979833db8390b73b3a8a7d30d146d710bd32703724dd9083950386f/pandas-2.3.3-cp314-cp314-macosx_10_13_x86_64.whl", hash = "sha256:ee15f284898e7b246df8087fc82b87b01686f98ee67d85a17b7ab44143a3a9a0", size = 11540635, upload-time = "2025-09-29T23:25:52.486Z" },
-    { url = "https://files.pythonhosted.org/packages/21/00/266d6b357ad5e6d3ad55093a7e8efc7dd245f5a842b584db9f30b0f0a287/pandas-2.3.3-cp314-cp314-macosx_11_0_arm64.whl", hash = "sha256:1611aedd912e1ff81ff41c745822980c49ce4a7907537be8692c8dbc31924593", size = 10759079, upload-time = "2025-09-29T23:26:33.204Z" },
-    { url = "https://files.pythonhosted.org/packages/ca/05/d01ef80a7a3a12b2f8bbf16daba1e17c98a2f039cbc8e2f77a2c5a63d382/pandas-2.3.3-cp314-cp314-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:6d2cefc361461662ac48810cb14365a365ce864afe85ef1f447ff5a1e99ea81c", size = 11814049, upload-time = "2025-09-29T23:27:15.384Z" },
-    { url = "https://files.pythonhosted.org/packages/15/b2/0e62f78c0c5ba7e3d2c5945a82456f4fac76c480940f805e0b97fcbc2f65/pandas-2.3.3-cp314-cp314-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:ee67acbbf05014ea6c763beb097e03cd629961c8a632075eeb34247120abcb4b", size = 12332638, upload-time = "2025-09-29T23:27:51.625Z" },
-    { url = "https://files.pythonhosted.org/packages/c5/33/dd70400631b62b9b29c3c93d2feee1d0964dc2bae2e5ad7a6c73a7f25325/pandas-2.3.3-cp314-cp314-musllinux_1_2_aarch64.whl", hash = "sha256:c46467899aaa4da076d5abc11084634e2d197e9460643dd455ac3db5856b24d6", size = 12886834, upload-time = "2025-09-29T23:28:21.289Z" },
-    { url = "https://files.pythonhosted.org/packages/d3/18/b5d48f55821228d0d2692b34fd5034bb185e854bdb592e9c640f6290e012/pandas-2.3.3-cp314-cp314-musllinux_1_2_x86_64.whl", hash = "sha256:6253c72c6a1d990a410bc7de641d34053364ef8bcd3126f7e7450125887dffe3", size = 13409925, upload-time = "2025-09-29T23:28:58.261Z" },
-    { url = "https://files.pythonhosted.org/packages/a6/3d/124ac75fcd0ecc09b8fdccb0246ef65e35b012030defb0e0eba2cbbbe948/pandas-2.3.3-cp314-cp314-win_amd64.whl", hash = "sha256:1b07204a219b3b7350abaae088f451860223a52cfb8a6c53358e7948735158e5", size = 11109071, upload-time = "2025-09-29T23:32:27.484Z" },
-    { url = "https://files.pythonhosted.org/packages/89/9c/0e21c895c38a157e0faa1fb64587a9226d6dd46452cac4532d80c3c4a244/pandas-2.3.3-cp314-cp314t-macosx_10_13_x86_64.whl", hash = "sha256:2462b1a365b6109d275250baaae7b760fd25c726aaca0054649286bcfbb3e8ec", size = 12048504, upload-time = "2025-09-29T23:29:31.47Z" },
-    { url = "https://files.pythonhosted.org/packages/d7/82/b69a1c95df796858777b68fbe6a81d37443a33319761d7c652ce77797475/pandas-2.3.3-cp314-cp314t-macosx_11_0_arm64.whl", hash = "sha256:0242fe9a49aa8b4d78a4fa03acb397a58833ef6199e9aa40a95f027bb3a1b6e7", size = 11410702, upload-time = "2025-09-29T23:29:54.591Z" },
-    { url = "https://files.pythonhosted.org/packages/f9/88/702bde3ba0a94b8c73a0181e05144b10f13f29ebfc2150c3a79062a8195d/pandas-2.3.3-cp314-cp314t-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:a21d830e78df0a515db2b3d2f5570610f5e6bd2e27749770e8bb7b524b89b450", size = 11634535, upload-time = "2025-09-29T23:30:21.003Z" },
-    { url = "https://files.pythonhosted.org/packages/a4/1e/1bac1a839d12e6a82ec6cb40cda2edde64a2013a66963293696bbf31fbbb/pandas-2.3.3-cp314-cp314t-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:2e3ebdb170b5ef78f19bfb71b0dc5dc58775032361fa188e814959b74d726dd5", size = 12121582, upload-time = "2025-09-29T23:30:43.391Z" },
-    { url = "https://files.pythonhosted.org/packages/44/91/483de934193e12a3b1d6ae7c8645d083ff88dec75f46e827562f1e4b4da6/pandas-2.3.3-cp314-cp314t-musllinux_1_2_aarch64.whl", hash = "sha256:d051c0e065b94b7a3cea50eb1ec32e912cd96dba41647eb24104b6c6c14c5788", size = 12699963, upload-time = "2025-09-29T23:31:10.009Z" },
-    { url = "https://files.pythonhosted.org/packages/70/44/5191d2e4026f86a2a109053e194d3ba7a31a2d10a9c2348368c63ed4e85a/pandas-2.3.3-cp314-cp314t-musllinux_1_2_x86_64.whl", hash = "sha256:3869faf4bd07b3b66a9f462417d0ca3a9df29a9f6abd5d0d0dbab15dac7abe87", size = 13202175, upload-time = "2025-09-29T23:31:59.173Z" },
-]
-
-[[package]]
-name = "pandas"
 version = "3.1.1"
 source = { registry = "https://pypi.org/simple" }
-resolution-markers = [
-    "python_full_version >= '3.14' and sys_platform == 'win32'",
-    "python_full_version >= '3.14' and sys_platform == 'emscripten'",
-    "python_full_version >= '3.14' and sys_platform != 'emscripten' and sys_platform != 'win32'",
-    "python_full_version == '3.13.*' and sys_platform == 'win32'",
-    "python_full_version == '3.12.*' and sys_platform == 'win32'",
-    "python_full_version == '3.13.*' and sys_platform == 'emscripten'",
-    "python_full_version == '3.12.*' and sys_platform == 'emscripten'",
-    "python_full_version == '3.13.*' and sys_platform != 'emscripten' and sys_platform != 'win32'",
-    "python_full_version == '3.12.*' and sys_platform != 'emscripten' and sys_platform != 'win32'",
-    "python_full_version < '3.12' and sys_platform == 'win32'",
-    "python_full_version < '3.12' and sys_platform == 'emscripten'",
-    "python_full_version < '3.12' and sys_platform != 'emscripten' and sys_platform != 'win32'",
-]
 dependencies = [
-    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version < '3.12' and extra != 'extra-5-vicap-airflow' and extra != 'extra-5-vicap-gpu') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model-extra')" },
-    { name = "numpy", version = "2.5.5", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version >= '3.12' and extra != 'extra-5-vicap-airflow' and extra != 'extra-5-vicap-gpu') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model-extra')" },
-    { name = "python-dateutil", marker = "extra != 'extra-5-vicap-gpu'" },
-    { name = "tzdata", marker = "(sys_platform == 'emscripten' and extra != 'extra-5-vicap-gpu') or (sys_platform == 'win32' and extra != 'extra-5-vicap-gpu')" },
+    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version < '3.12' and extra != 'extra-5-vicap-airflow') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model-extra')" },
+    { name = "numpy", version = "2.5.5", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version >= '3.12' and extra != 'extra-5-vicap-airflow') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model-extra')" },
+    { name = "python-dateutil" },
+    { name = "tzdata", marker = "sys_platform == 'emscripten' or sys_platform == 'win32'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/17/ca/24c6bc92aca3d366146358e47f1d374c0e1a50763ef226fc71eff20a63fb/pandas-3.1.1.tar.gz", hash = "sha256:05fed3e3b7c99b226f160e29d7d6cb7ef39638c758cbfe42b3f24ba34f04b859", size = 5936163, upload-time = "2026-11-04T15:08:01.994Z" }
 wheels = [
@@ -4978,6 +4829,18 @@ wheels = [
 ]
 
 [[package]]
+name = "prettytable"
+version = "3.19.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "wcwidth" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/a5/40/61fccab02f0021d99251c4a34d989a72a1b76da658f84d87541af709773e/prettytable-3.19.0.tar.gz", hash = "sha256:0ecedd6d9a560b330503bef15791b77954fa46b7123203d91e463330b61959ba", size = 78157, upload-time = "2026-11-17T11:11:44.778Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/b8/d0/2d400c99b00d83b6aa7a1e595f1ad48fc62e888d5848e9ecbc70622cf067/prettytable-3.19.0-py3-none-any.whl", hash = "sha256:66d0eaf75f21198e92ce09e59a12c140be76c78b8a89252e7e87ac8994f96383", size = 37554, upload-time = "2026-11-17T11:11:43.342Z" },
+]
+
+[[package]]
 name = "propcache"
 version = "0.5.4"
 source = { registry = "https://pypi.org/simple" }
@@ -5107,47 +4970,8 @@ wheels = [
 
 [[package]]
 name = "protobuf"
-version = "6.33.6"
-source = { registry = "https://pypi.org/simple" }
-resolution-markers = [
-    "python_full_version >= '3.14' and sys_platform != 'win32'",
-    "python_full_version == '3.13.*' and sys_platform != 'win32'",
-    "python_full_version == '3.12.*' and sys_platform != 'win32'",
-    "python_full_version < '3.12' and sys_platform != 'win32'",
-    "python_full_version >= '3.14' and sys_platform == 'win32'",
-    "python_full_version == '3.13.*' and sys_platform == 'win32'",
-    "python_full_version == '3.12.*' and sys_platform == 'win32'",
-    "python_full_version < '3.12' and sys_platform == 'win32'",
-]
-sdist = { url = "https://files.pythonhosted.org/packages/66/70/e908e9c5e52ef7c3a6c7902c9dfbb34c7e29c25d2f81ade3856445fd5c94/protobuf-6.33.6.tar.gz", hash = "sha256:a6768d25248312c297558af96a9f9c929e8c4cee0659cb07e780731095f38135", size = 444531, upload-time = "2026-03-18T19:05:00.988Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/fc/9f/2f509339e89cfa6f6a4c4ff50438db9ca488dec341f7e454adad60150b00/protobuf-6.33.6-cp310-abi3-win32.whl", hash = "sha256:7d29d9b65f8afef196f8334e80d6bc1d5d4adedb449971fefd3723824e6e77d3", size = 425739, upload-time = "2026-03-18T19:04:48.373Z" },
-    { url = "https://files.pythonhosted.org/packages/76/5d/683efcd4798e0030c1bab27374fd13a89f7c2515fb1f3123efdfaa5eab57/protobuf-6.33.6-cp310-abi3-win_amd64.whl", hash = "sha256:0cd27b587afca21b7cfa59a74dcbd48a50f0a6400cfb59391340ad729d91d326", size = 437089, upload-time = "2026-03-18T19:04:50.381Z" },
-    { url = "https://files.pythonhosted.org/packages/5c/01/a3c3ed5cd186f39e7880f8303cc51385a198a81469d53d0fdecf1f64d929/protobuf-6.33.6-cp39-abi3-macosx_10_9_universal2.whl", hash = "sha256:9720e6961b251bde64edfdab7d500725a2af5280f3f4c87e57c0208376aa8c3a", size = 427737, upload-time = "2026-03-18T19:04:51.866Z" },
-    { url = "https://files.pythonhosted.org/packages/ee/90/b3c01fdec7d2f627b3a6884243ba328c1217ed2d978def5c12dc50d328a3/protobuf-6.33.6-cp39-abi3-manylinux2014_aarch64.whl", hash = "sha256:e2afbae9b8e1825e3529f88d514754e094278bb95eadc0e199751cdd9a2e82a2", size = 324610, upload-time = "2026-03-18T19:04:53.096Z" },
-    { url = "https://files.pythonhosted.org/packages/9b/ca/25afc144934014700c52e05103c2421997482d561f3101ff352e1292fb81/protobuf-6.33.6-cp39-abi3-manylinux2014_s390x.whl", hash = "sha256:c96c37eec15086b79762ed265d59ab204dabc53056e3443e702d2681f4b39ce3", size = 339381, upload-time = "2026-03-18T19:04:54.616Z" },
-    { url = "https://files.pythonhosted.org/packages/16/92/d1e32e3e0d894fe00b15ce28ad4944ab692713f2e7f0a99787405e43533a/protobuf-6.33.6-cp39-abi3-manylinux2014_x86_64.whl", hash = "sha256:e9db7e292e0ab79dd108d7f1a94fe31601ce1ee3f7b79e0692043423020b0593", size = 323436, upload-time = "2026-03-18T19:04:55.768Z" },
-    { url = "https://files.pythonhosted.org/packages/c4/72/02445137af02769918a93807b2b7890047c32bfb9f90371cbc12688819eb/protobuf-6.33.6-py3-none-any.whl", hash = "sha256:77179e006c476e69bf8e8ce866640091ec42e1beb80b213c3900006ecfba6901", size = 170656, upload-time = "2026-03-18T19:04:59.826Z" },
-]
-
-[[package]]
-name = "protobuf"
 version = "7.36.2"
 source = { registry = "https://pypi.org/simple" }
-resolution-markers = [
-    "python_full_version >= '3.14' and sys_platform == 'win32'",
-    "python_full_version >= '3.14' and sys_platform == 'emscripten'",
-    "python_full_version >= '3.14' and sys_platform != 'emscripten' and sys_platform != 'win32'",
-    "python_full_version == '3.13.*' and sys_platform == 'win32'",
-    "python_full_version == '3.12.*' and sys_platform == 'win32'",
-    "python_full_version == '3.13.*' and sys_platform == 'emscripten'",
-    "python_full_version == '3.12.*' and sys_platform == 'emscripten'",
-    "python_full_version == '3.13.*' and sys_platform != 'emscripten' and sys_platform != 'win32'",
-    "python_full_version == '3.12.*' and sys_platform != 'emscripten' and sys_platform != 'win32'",
-    "python_full_version < '3.12' and sys_platform == 'win32'",
-    "python_full_version < '3.12' and sys_platform == 'emscripten'",
-    "python_full_version < '3.12' and sys_platform != 'emscripten' and sys_platform != 'win32'",
-]
 sdist = { url = "https://files.pythonhosted.org/packages/d9/89/5b8517baa72f84a67b8a307ba953c91057af618bf40bf676f3c03551f8f0/protobuf-7.36.2.tar.gz", hash = "sha256:497d0463ff3316681da6c0b9e8d06cb465d61abce00b613ab42226175644d1bb", size = 512737, upload-time = "2026-09-17T20:07:59.326Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/32/72/98342feb672507c8f3a69e34b4fa8961f608edba5c1a48a6f47156d92cb5/protobuf-7.36.2-cp310-abi3-macosx_10_9_universal2.whl", hash = "sha256:cbc70b17ee27e28894c7fee8bb04be1abead49e936bc70eb60052531eee2079e", size = 456039, upload-time = "2026-09-17T20:07:51.542Z" },
@@ -5198,67 +5022,8 @@ wheels = [
 
 [[package]]
 name = "pyarrow"
-version = "19.0.1"
-source = { registry = "https://pypi.org/simple" }
-resolution-markers = [
-    "python_full_version >= '3.14' and sys_platform != 'win32'",
-    "python_full_version == '3.13.*' and sys_platform != 'win32'",
-    "python_full_version == '3.12.*' and sys_platform != 'win32'",
-    "python_full_version < '3.12' and sys_platform != 'win32'",
-    "python_full_version >= '3.14' and sys_platform == 'win32'",
-    "python_full_version == '3.13.*' and sys_platform == 'win32'",
-    "python_full_version == '3.12.*' and sys_platform == 'win32'",
-    "python_full_version < '3.12' and sys_platform == 'win32'",
-]
-sdist = { url = "https://files.pythonhosted.org/packages/7f/09/a9046344212690f0632b9c709f9bf18506522feb333c894d0de81d62341a/pyarrow-19.0.1.tar.gz", hash = "sha256:3bf266b485df66a400f282ac0b6d1b500b9d2ae73314a153dbe97d6d5cc8a99e", size = 1129437, upload-time = "2025-02-18T18:55:57.027Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/a0/55/f1a8d838ec07fe3ca53edbe76f782df7b9aafd4417080eebf0b42aab0c52/pyarrow-19.0.1-cp311-cp311-macosx_12_0_arm64.whl", hash = "sha256:cc55d71898ea30dc95900297d191377caba257612f384207fe9f8293b5850f90", size = 30713987, upload-time = "2025-02-18T18:52:20.463Z" },
-    { url = "https://files.pythonhosted.org/packages/13/12/428861540bb54c98a140ae858a11f71d041ef9e501e6b7eb965ca7909505/pyarrow-19.0.1-cp311-cp311-macosx_12_0_x86_64.whl", hash = "sha256:7a544ec12de66769612b2d6988c36adc96fb9767ecc8ee0a4d270b10b1c51e00", size = 32135613, upload-time = "2025-02-18T18:52:25.29Z" },
-    { url = "https://files.pythonhosted.org/packages/2f/8a/23d7cc5ae2066c6c736bce1db8ea7bc9ac3ef97ac7e1c1667706c764d2d9/pyarrow-19.0.1-cp311-cp311-manylinux_2_17_aarch64.manylinux2014_aarch64.whl", hash = "sha256:0148bb4fc158bfbc3d6dfe5001d93ebeed253793fff4435167f6ce1dc4bddeae", size = 41149147, upload-time = "2025-02-18T18:52:30.975Z" },
-    { url = "https://files.pythonhosted.org/packages/a2/7a/845d151bb81a892dfb368bf11db584cf8b216963ccce40a5cf50a2492a18/pyarrow-19.0.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:f24faab6ed18f216a37870d8c5623f9c044566d75ec586ef884e13a02a9d62c5", size = 42178045, upload-time = "2025-02-18T18:52:36.859Z" },
-    { url = "https://files.pythonhosted.org/packages/a7/31/e7282d79a70816132cf6cae7e378adfccce9ae10352d21c2fecf9d9756dd/pyarrow-19.0.1-cp311-cp311-manylinux_2_28_aarch64.whl", hash = "sha256:4982f8e2b7afd6dae8608d70ba5bd91699077323f812a0448d8b7abdff6cb5d3", size = 40532998, upload-time = "2025-02-18T18:52:42.578Z" },
-    { url = "https://files.pythonhosted.org/packages/b8/82/20f3c290d6e705e2ee9c1fa1d5a0869365ee477e1788073d8b548da8b64c/pyarrow-19.0.1-cp311-cp311-manylinux_2_28_x86_64.whl", hash = "sha256:49a3aecb62c1be1d822f8bf629226d4a96418228a42f5b40835c1f10d42e4db6", size = 42084055, upload-time = "2025-02-18T18:52:48.749Z" },
-    { url = "https://files.pythonhosted.org/packages/ff/77/e62aebd343238863f2c9f080ad2ef6ace25c919c6ab383436b5b81cbeef7/pyarrow-19.0.1-cp311-cp311-win_amd64.whl", hash = "sha256:008a4009efdb4ea3d2e18f05cd31f9d43c388aad29c636112c2966605ba33466", size = 25283133, upload-time = "2025-02-18T18:52:54.549Z" },
-    { url = "https://files.pythonhosted.org/packages/78/b4/94e828704b050e723f67d67c3535cf7076c7432cd4cf046e4bb3b96a9c9d/pyarrow-19.0.1-cp312-cp312-macosx_12_0_arm64.whl", hash = "sha256:80b2ad2b193e7d19e81008a96e313fbd53157945c7be9ac65f44f8937a55427b", size = 30670749, upload-time = "2025-02-18T18:53:00.062Z" },
-    { url = "https://files.pythonhosted.org/packages/7e/3b/4692965e04bb1df55e2c314c4296f1eb12b4f3052d4cf43d29e076aedf66/pyarrow-19.0.1-cp312-cp312-macosx_12_0_x86_64.whl", hash = "sha256:ee8dec072569f43835932a3b10c55973593abc00936c202707a4ad06af7cb294", size = 32128007, upload-time = "2025-02-18T18:53:06.581Z" },
-    { url = "https://files.pythonhosted.org/packages/22/f7/2239af706252c6582a5635c35caa17cb4d401cd74a87821ef702e3888957/pyarrow-19.0.1-cp312-cp312-manylinux_2_17_aarch64.manylinux2014_aarch64.whl", hash = "sha256:4d5d1ec7ec5324b98887bdc006f4d2ce534e10e60f7ad995e7875ffa0ff9cb14", size = 41144566, upload-time = "2025-02-18T18:53:11.958Z" },
-    { url = "https://files.pythonhosted.org/packages/fb/e3/c9661b2b2849cfefddd9fd65b64e093594b231b472de08ff658f76c732b2/pyarrow-19.0.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:f3ad4c0eb4e2a9aeb990af6c09e6fa0b195c8c0e7b272ecc8d4d2b6574809d34", size = 42202991, upload-time = "2025-02-18T18:53:17.678Z" },
-    { url = "https://files.pythonhosted.org/packages/fe/4f/a2c0ed309167ef436674782dfee4a124570ba64299c551e38d3fdaf0a17b/pyarrow-19.0.1-cp312-cp312-manylinux_2_28_aarch64.whl", hash = "sha256:d383591f3dcbe545f6cc62daaef9c7cdfe0dff0fb9e1c8121101cabe9098cfa6", size = 40507986, upload-time = "2025-02-18T18:53:26.263Z" },
-    { url = "https://files.pythonhosted.org/packages/27/2e/29bb28a7102a6f71026a9d70d1d61df926887e36ec797f2e6acfd2dd3867/pyarrow-19.0.1-cp312-cp312-manylinux_2_28_x86_64.whl", hash = "sha256:b4c4156a625f1e35d6c0b2132635a237708944eb41df5fbe7d50f20d20c17832", size = 42087026, upload-time = "2025-02-18T18:53:33.063Z" },
-    { url = "https://files.pythonhosted.org/packages/16/33/2a67c0f783251106aeeee516f4806161e7b481f7d744d0d643d2f30230a5/pyarrow-19.0.1-cp312-cp312-win_amd64.whl", hash = "sha256:5bd1618ae5e5476b7654c7b55a6364ae87686d4724538c24185bbb2952679960", size = 25250108, upload-time = "2025-02-18T18:53:38.462Z" },
-    { url = "https://files.pythonhosted.org/packages/2b/8d/275c58d4b00781bd36579501a259eacc5c6dfb369be4ddeb672ceb551d2d/pyarrow-19.0.1-cp313-cp313-macosx_12_0_arm64.whl", hash = "sha256:e45274b20e524ae5c39d7fc1ca2aa923aab494776d2d4b316b49ec7572ca324c", size = 30653552, upload-time = "2025-02-18T18:53:44.357Z" },
-    { url = "https://files.pythonhosted.org/packages/a0/9e/e6aca5cc4ef0c7aec5f8db93feb0bde08dbad8c56b9014216205d271101b/pyarrow-19.0.1-cp313-cp313-macosx_12_0_x86_64.whl", hash = "sha256:d9dedeaf19097a143ed6da37f04f4051aba353c95ef507764d344229b2b740ae", size = 32103413, upload-time = "2025-02-18T18:53:52.971Z" },
-    { url = "https://files.pythonhosted.org/packages/6a/fa/a7033f66e5d4f1308c7eb0dfcd2ccd70f881724eb6fd1776657fdf65458f/pyarrow-19.0.1-cp313-cp313-manylinux_2_17_aarch64.manylinux2014_aarch64.whl", hash = "sha256:6ebfb5171bb5f4a52319344ebbbecc731af3f021e49318c74f33d520d31ae0c4", size = 41134869, upload-time = "2025-02-18T18:53:59.471Z" },
-    { url = "https://files.pythonhosted.org/packages/2d/92/34d2569be8e7abdc9d145c98dc410db0071ac579b92ebc30da35f500d630/pyarrow-19.0.1-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:f2a21d39fbdb948857f67eacb5bbaaf36802de044ec36fbef7a1c8f0dd3a4ab2", size = 42192626, upload-time = "2025-02-18T18:54:06.062Z" },
-    { url = "https://files.pythonhosted.org/packages/0a/1f/80c617b1084fc833804dc3309aa9d8daacd46f9ec8d736df733f15aebe2c/pyarrow-19.0.1-cp313-cp313-manylinux_2_28_aarch64.whl", hash = "sha256:99bc1bec6d234359743b01e70d4310d0ab240c3d6b0da7e2a93663b0158616f6", size = 40496708, upload-time = "2025-02-18T18:54:12.347Z" },
-    { url = "https://files.pythonhosted.org/packages/e6/90/83698fcecf939a611c8d9a78e38e7fed7792dcc4317e29e72cf8135526fb/pyarrow-19.0.1-cp313-cp313-manylinux_2_28_x86_64.whl", hash = "sha256:1b93ef2c93e77c442c979b0d596af45e4665d8b96da598db145b0fec014b9136", size = 42075728, upload-time = "2025-02-18T18:54:19.364Z" },
-    { url = "https://files.pythonhosted.org/packages/40/49/2325f5c9e7a1c125c01ba0c509d400b152c972a47958768e4e35e04d13d8/pyarrow-19.0.1-cp313-cp313-win_amd64.whl", hash = "sha256:d9d46e06846a41ba906ab25302cf0fd522f81aa2a85a71021826f34639ad31ef", size = 25242568, upload-time = "2025-02-18T18:54:25.846Z" },
-    { url = "https://files.pythonhosted.org/packages/3f/72/135088d995a759d4d916ec4824cb19e066585b4909ebad4ab196177aa825/pyarrow-19.0.1-cp313-cp313t-macosx_12_0_arm64.whl", hash = "sha256:c0fe3dbbf054a00d1f162fda94ce236a899ca01123a798c561ba307ca38af5f0", size = 30702371, upload-time = "2025-02-18T18:54:30.665Z" },
-    { url = "https://files.pythonhosted.org/packages/2e/01/00beeebd33d6bac701f20816a29d2018eba463616bbc07397fdf99ac4ce3/pyarrow-19.0.1-cp313-cp313t-macosx_12_0_x86_64.whl", hash = "sha256:96606c3ba57944d128e8a8399da4812f56c7f61de8c647e3470b417f795d0ef9", size = 32116046, upload-time = "2025-02-18T18:54:35.995Z" },
-    { url = "https://files.pythonhosted.org/packages/1f/c9/23b1ea718dfe967cbd986d16cf2a31fe59d015874258baae16d7ea0ccabc/pyarrow-19.0.1-cp313-cp313t-manylinux_2_17_aarch64.manylinux2014_aarch64.whl", hash = "sha256:8f04d49a6b64cf24719c080b3c2029a3a5b16417fd5fd7c4041f94233af732f3", size = 41091183, upload-time = "2025-02-18T18:54:42.662Z" },
-    { url = "https://files.pythonhosted.org/packages/3a/d4/b4a3aa781a2c715520aa8ab4fe2e7fa49d33a1d4e71c8fc6ab7b5de7a3f8/pyarrow-19.0.1-cp313-cp313t-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:5a9137cf7e1640dce4c190551ee69d478f7121b5c6f323553b319cac936395f6", size = 42171896, upload-time = "2025-02-18T18:54:49.808Z" },
-    { url = "https://files.pythonhosted.org/packages/23/1b/716d4cd5a3cbc387c6e6745d2704c4b46654ba2668260d25c402626c5ddb/pyarrow-19.0.1-cp313-cp313t-manylinux_2_28_aarch64.whl", hash = "sha256:7c1bca1897c28013db5e4c83944a2ab53231f541b9e0c3f4791206d0c0de389a", size = 40464851, upload-time = "2025-02-18T18:54:57.073Z" },
-    { url = "https://files.pythonhosted.org/packages/ed/bd/54907846383dcc7ee28772d7e646f6c34276a17da740002a5cefe90f04f7/pyarrow-19.0.1-cp313-cp313t-manylinux_2_28_x86_64.whl", hash = "sha256:58d9397b2e273ef76264b45531e9d552d8ec8a6688b7390b5be44c02a37aade8", size = 42085744, upload-time = "2025-02-18T18:55:08.562Z" },
-]
-
-[[package]]
-name = "pyarrow"
 version = "26.0.1"
 source = { registry = "https://pypi.org/simple" }
-resolution-markers = [
-    "python_full_version >= '3.14' and sys_platform == 'win32'",
-    "python_full_version >= '3.14' and sys_platform == 'emscripten'",
-    "python_full_version >= '3.14' and sys_platform != 'emscripten' and sys_platform != 'win32'",
-    "python_full_version == '3.13.*' and sys_platform == 'win32'",
-    "python_full_version == '3.12.*' and sys_platform == 'win32'",
-    "python_full_version == '3.13.*' and sys_platform == 'emscripten'",
-    "python_full_version == '3.12.*' and sys_platform == 'emscripten'",
-    "python_full_version == '3.13.*' and sys_platform != 'emscripten' and sys_platform != 'win32'",
-    "python_full_version == '3.12.*' and sys_platform != 'emscripten' and sys_platform != 'win32'",
-    "python_full_version < '3.12' and sys_platform == 'win32'",
-    "python_full_version < '3.12' and sys_platform == 'emscripten'",
-    "python_full_version < '3.12' and sys_platform != 'emscripten' and sys_platform != 'win32'",
-]
 sdist = { url = "https://files.pythonhosted.org/packages/bc/5e/9cb2a56d5e293aab4e2fbecc5b0620d93227d66b8d5a63c554c31e1f80fe/pyarrow-26.0.1.tar.gz", hash = "sha256:93affcbd8a343e98dc19e9ec8fe17271ebf8fe98102d8b7454175074409f8b72", size = 1237985, upload-time = "2026-11-03T10:54:17.563Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/fd/aa/459f3f5adebf6427a8bf1e976168f55793a3732ec1c6c6fe9e05a060b63b/pyarrow-26.0.1-cp311-cp311-macosx_12_0_arm64.whl", hash = "sha256:9a62748f6b1f9f438706f0307acbb26e6a15010ea58f202c9d2725bc6eac0871", size = 37327168, upload-time = "2026-11-03T09:54:01.046Z" },
@@ -5624,8 +5389,7 @@ name = "pyiceberg"
 version = "0.12.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "cachetools", version = "5.5.2", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'extra-5-vicap-gpu' or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model-extra')" },
-    { name = "cachetools", version = "7.3.3", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'extra-5-vicap-airflow' or extra != 'extra-5-vicap-gpu'" },
+    { name = "cachetools" },
     { name = "click" },
     { name = "fsspec" },
     { name = "mmh3" },
@@ -5818,10 +5582,9 @@ name = "pytest"
 version = "9.2.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "colorama", marker = "sys_platform == 'win32' or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model-extra')" },
+    { name = "colorama", marker = "sys_platform == 'win32'" },
     { name = "iniconfig" },
-    { name = "packaging", version = "24.2", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'extra-5-vicap-gpu' or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model-extra')" },
-    { name = "packaging", version = "26.4", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'extra-5-vicap-airflow' or extra != 'extra-5-vicap-gpu'" },
+    { name = "packaging" },
     { name = "pluggy" },
     { name = "pygments" },
 ]
@@ -6043,15 +5806,6 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/5a/e6/8527e71118340258eb7e81def3f4377924528eda1e1be70fad008a31b70f/python_slugify-9.2.0.tar.gz", hash = "sha256:cee32948083476013804de1667724fb1362dacb71e47b1d5d92adf8db6ee3298", size = 69018, upload-time = "2026-11-16T19:48:49.12Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/fe/ef/ba954e68262a1f658d0e127ecb0282c737ad18b215baf686e6a0e60a9bf8/python_slugify-9.2.0-py3-none-any.whl", hash = "sha256:7298dcfc65e9ccdf834b3c398f163af0d09a9a8fc1ee6a7b2dffd8d38bfb756e", size = 17169, upload-time = "2026-11-16T19:48:48.009Z" },
-]
-
-[[package]]
-name = "pytz"
-version = "2026.6"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/f5/b0/168030b0bfcc334cf09fa3313afdb888d892c8a0027324683d1de0ec277e/pytz-2026.6.tar.gz", hash = "sha256:3b0fc2727707663d6e517936f444fd8a8b240f1fc32f4bf7ee03274245945284", size = 318520, upload-time = "2026-10-29T09:05:47.011Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/b6/25/564f3fc5b70c1398d706c51f2b1470d0ea0b1b2f96fee67877b6f5bdf3b6/pytz-2026.6-py2.py3-none-any.whl", hash = "sha256:7fed3fee8fd6bd4a2b7b75a8d56021d0624127bf69bd5691f115db929ac570b3", size = 506321, upload-time = "2026-10-29T09:05:45.14Z" },
 ]
 
 [[package]]
@@ -6584,8 +6338,7 @@ dependencies = [
     { name = "networkx", version = "3.7", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version >= '3.12' and extra != 'extra-5-vicap-airflow') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model-extra')" },
     { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version < '3.12' and extra != 'extra-5-vicap-airflow') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model-extra')" },
     { name = "numpy", version = "2.5.5", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version >= '3.12' and extra != 'extra-5-vicap-airflow') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model-extra')" },
-    { name = "packaging", version = "24.2", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'extra-5-vicap-gpu' or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model-extra')" },
-    { name = "packaging", version = "26.4", source = { registry = "https://pypi.org/simple" }, marker = "(extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu') or (extra != 'extra-5-vicap-gpu' and extra == 'extra-5-vicap-model') or (extra != 'extra-5-vicap-gpu' and extra == 'extra-5-vicap-model-extra') or (extra != 'extra-5-vicap-airflow' and extra != 'extra-5-vicap-gpu')" },
+    { name = "packaging" },
     { name = "pillow" },
     { name = "scipy", version = "1.17.1", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version < '3.12' and extra != 'extra-5-vicap-airflow') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model-extra')" },
     { name = "scipy", version = "1.18.1", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version >= '3.12' and extra != 'extra-5-vicap-airflow') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model-extra')" },
@@ -6787,19 +6540,19 @@ version = "1.18.1"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
     "python_full_version >= '3.14' and sys_platform != 'win32' and extra != 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu'",
-    "python_full_version == '3.13.*' and sys_platform != 'win32' and extra != 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu'",
-    "python_full_version == '3.12.*' and sys_platform != 'win32' and extra != 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu'",
     "python_full_version >= '3.14' and sys_platform == 'win32' and extra != 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu'",
-    "python_full_version == '3.13.*' and sys_platform == 'win32' and extra != 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu'",
-    "python_full_version == '3.12.*' and sys_platform == 'win32' and extra != 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu'",
     "python_full_version >= '3.14' and sys_platform == 'win32' and extra != 'extra-5-vicap-airflow' and extra != 'extra-5-vicap-gpu'",
     "python_full_version >= '3.14' and sys_platform == 'emscripten' and extra != 'extra-5-vicap-airflow' and extra != 'extra-5-vicap-gpu'",
     "python_full_version >= '3.14' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'extra-5-vicap-airflow' and extra != 'extra-5-vicap-gpu'",
+    "python_full_version == '3.13.*' and sys_platform != 'win32' and extra != 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu'",
+    "python_full_version == '3.13.*' and sys_platform == 'win32' and extra != 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu'",
     "python_full_version == '3.13.*' and sys_platform == 'win32' and extra != 'extra-5-vicap-airflow' and extra != 'extra-5-vicap-gpu'",
-    "python_full_version == '3.12.*' and sys_platform == 'win32' and extra != 'extra-5-vicap-airflow' and extra != 'extra-5-vicap-gpu'",
     "python_full_version == '3.13.*' and sys_platform == 'emscripten' and extra != 'extra-5-vicap-airflow' and extra != 'extra-5-vicap-gpu'",
-    "python_full_version == '3.12.*' and sys_platform == 'emscripten' and extra != 'extra-5-vicap-airflow' and extra != 'extra-5-vicap-gpu'",
     "python_full_version == '3.13.*' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'extra-5-vicap-airflow' and extra != 'extra-5-vicap-gpu'",
+    "python_full_version == '3.12.*' and sys_platform != 'win32' and extra != 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu'",
+    "python_full_version == '3.12.*' and sys_platform == 'win32' and extra != 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu'",
+    "python_full_version == '3.12.*' and sys_platform == 'win32' and extra != 'extra-5-vicap-airflow' and extra != 'extra-5-vicap-gpu'",
+    "python_full_version == '3.12.*' and sys_platform == 'emscripten' and extra != 'extra-5-vicap-airflow' and extra != 'extra-5-vicap-gpu'",
     "python_full_version == '3.12.*' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'extra-5-vicap-airflow' and extra != 'extra-5-vicap-gpu'",
 ]
 dependencies = [
@@ -7082,6 +6835,24 @@ wheels = [
 ]
 
 [[package]]
+name = "skops"
+version = "0.16.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version < '3.12' and extra == 'extra-5-vicap-gpu') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model-extra')" },
+    { name = "numpy", version = "2.5.5", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version >= '3.12' and extra == 'extra-5-vicap-gpu') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model-extra')" },
+    { name = "packaging" },
+    { name = "prettytable" },
+    { name = "scikit-learn" },
+    { name = "scipy", version = "1.17.1", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version < '3.12' and extra == 'extra-5-vicap-gpu') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model-extra')" },
+    { name = "scipy", version = "1.18.1", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version >= '3.12' and extra == 'extra-5-vicap-gpu') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model-extra')" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/52/4b/7fef0af1efcb06c0986762645fb414ad850314a891434a2bbaea12a962ea/skops-0.16.0.tar.gz", hash = "sha256:58ddb63fed9f2a8545baa1a91c45c26d44cf65c83e2fd217541c41e411cf1d74", size = 673544, upload-time = "2026-09-24T06:29:46.96Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/44/a3/08ae9ea7f7c16e20a447d9289dce40f06f52607ed9a39f554a8426d96ba3/skops-0.16.0-py3-none-any.whl", hash = "sha256:5b2eb1bc49392c74a38db04481e2d110f97d9a72d6ae38fbd698aa7a865a9070", size = 148650, upload-time = "2026-09-24T06:29:45.491Z" },
+]
+
+[[package]]
 name = "smmap"
 version = "5.0.3"
 source = { registry = "https://pypi.org/simple" }
@@ -7201,7 +6972,7 @@ version = "1.10.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "anyio" },
-    { name = "typing-extensions", marker = "python_full_version < '3.13' or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model-extra')" },
+    { name = "typing-extensions", marker = "python_full_version < '3.13'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/48/bb/3d8757f21e9a53d9035c9eb039a777047139a16bfdbedfc7a58241c3d914/starlette-1.10.0.tar.gz", hash = "sha256:b8399098d4c1e3522734f7235dc79b1fc967f96cf139c81e0fa30479e0685f9b", size = 2734356, upload-time = "2026-10-24T15:04:12.342Z" }
 wheels = [
@@ -7324,19 +7095,19 @@ version = "2026.12.12"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
     "python_full_version >= '3.14' and sys_platform != 'win32' and extra != 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu'",
-    "python_full_version == '3.13.*' and sys_platform != 'win32' and extra != 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu'",
-    "python_full_version == '3.12.*' and sys_platform != 'win32' and extra != 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu'",
     "python_full_version >= '3.14' and sys_platform == 'win32' and extra != 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu'",
-    "python_full_version == '3.13.*' and sys_platform == 'win32' and extra != 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu'",
-    "python_full_version == '3.12.*' and sys_platform == 'win32' and extra != 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu'",
     "python_full_version >= '3.14' and sys_platform == 'win32' and extra != 'extra-5-vicap-airflow' and extra != 'extra-5-vicap-gpu'",
     "python_full_version >= '3.14' and sys_platform == 'emscripten' and extra != 'extra-5-vicap-airflow' and extra != 'extra-5-vicap-gpu'",
     "python_full_version >= '3.14' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'extra-5-vicap-airflow' and extra != 'extra-5-vicap-gpu'",
+    "python_full_version == '3.13.*' and sys_platform != 'win32' and extra != 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu'",
+    "python_full_version == '3.13.*' and sys_platform == 'win32' and extra != 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu'",
     "python_full_version == '3.13.*' and sys_platform == 'win32' and extra != 'extra-5-vicap-airflow' and extra != 'extra-5-vicap-gpu'",
-    "python_full_version == '3.12.*' and sys_platform == 'win32' and extra != 'extra-5-vicap-airflow' and extra != 'extra-5-vicap-gpu'",
     "python_full_version == '3.13.*' and sys_platform == 'emscripten' and extra != 'extra-5-vicap-airflow' and extra != 'extra-5-vicap-gpu'",
-    "python_full_version == '3.12.*' and sys_platform == 'emscripten' and extra != 'extra-5-vicap-airflow' and extra != 'extra-5-vicap-gpu'",
     "python_full_version == '3.13.*' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'extra-5-vicap-airflow' and extra != 'extra-5-vicap-gpu'",
+    "python_full_version == '3.12.*' and sys_platform != 'win32' and extra != 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu'",
+    "python_full_version == '3.12.*' and sys_platform == 'win32' and extra != 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu'",
+    "python_full_version == '3.12.*' and sys_platform == 'win32' and extra != 'extra-5-vicap-airflow' and extra != 'extra-5-vicap-gpu'",
+    "python_full_version == '3.12.*' and sys_platform == 'emscripten' and extra != 'extra-5-vicap-airflow' and extra != 'extra-5-vicap-gpu'",
     "python_full_version == '3.12.*' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'extra-5-vicap-airflow' and extra != 'extra-5-vicap-gpu'",
 ]
 dependencies = [
@@ -7472,8 +7243,7 @@ dependencies = [
     { name = "huggingface-hub" },
     { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version < '3.12' and extra != 'extra-5-vicap-airflow') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model-extra')" },
     { name = "numpy", version = "2.5.5", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version >= '3.12' and extra != 'extra-5-vicap-airflow') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model-extra')" },
-    { name = "packaging", version = "24.2", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'extra-5-vicap-gpu' or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model-extra')" },
-    { name = "packaging", version = "26.4", source = { registry = "https://pypi.org/simple" }, marker = "(extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu') or (extra != 'extra-5-vicap-gpu' and extra == 'extra-5-vicap-model') or (extra != 'extra-5-vicap-gpu' and extra == 'extra-5-vicap-model-extra') or (extra != 'extra-5-vicap-airflow' and extra != 'extra-5-vicap-gpu')" },
+    { name = "packaging" },
     { name = "pyyaml" },
     { name = "regex" },
     { name = "requests" },
@@ -7605,7 +7375,7 @@ standard = [
     { name = "httptools" },
     { name = "python-dotenv" },
     { name = "pyyaml" },
-    { name = "uvloop", marker = "(platform_python_implementation != 'PyPy' and sys_platform != 'cygwin' and sys_platform != 'win32') or (platform_python_implementation == 'PyPy' and extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu') or (platform_python_implementation == 'PyPy' and extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model') or (platform_python_implementation == 'PyPy' and extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model-extra') or (sys_platform == 'cygwin' and extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu') or (sys_platform == 'cygwin' and extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model') or (sys_platform == 'cygwin' and extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model-extra') or (sys_platform == 'win32' and extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu') or (sys_platform == 'win32' and extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model') or (sys_platform == 'win32' and extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model-extra')" },
+    { name = "uvloop", marker = "platform_python_implementation != 'PyPy' and sys_platform != 'cygwin' and sys_platform != 'win32'" },
     { name = "watchfiles" },
     { name = "websockets" },
 ]
@@ -7667,10 +7437,9 @@ source = { editable = "." }
 dependencies = [
     { name = "clickhouse-connect" },
     { name = "loguru" },
-    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12' or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model-extra')" },
-    { name = "numpy", version = "2.5.5", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12' or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model-extra')" },
-    { name = "pyarrow", version = "19.0.1", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'extra-5-vicap-gpu' or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model-extra')" },
-    { name = "pyarrow", version = "26.0.1", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'extra-5-vicap-airflow' or extra != 'extra-5-vicap-gpu'" },
+    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
+    { name = "numpy", version = "2.5.5", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
+    { name = "pyarrow" },
     { name = "pyiceberg", extra = ["pyiceberg-core", "s3fs"] },
     { name = "python-dotenv" },
     { name = "s3fs" },
@@ -7712,16 +7481,15 @@ gpu = [
 media = [
     { name = "imageio-ffmpeg" },
     { name = "mutagen" },
-    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12' or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model-extra')" },
-    { name = "numpy", version = "2.5.5", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12' or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model-extra')" },
+    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
+    { name = "numpy", version = "2.5.5", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
     { name = "pillow" },
 ]
 model = [
     { name = "iterative-stratification" },
     { name = "matplotlib" },
     { name = "openpyxl" },
-    { name = "pandas", version = "2.3.3", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'extra-5-vicap-gpu' or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model-extra')" },
-    { name = "pandas", version = "3.1.1", source = { registry = "https://pypi.org/simple" }, marker = "(extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu') or (extra != 'extra-5-vicap-gpu' and extra == 'extra-5-vicap-model') or (extra != 'extra-5-vicap-gpu' and extra == 'extra-5-vicap-model-extra') or (extra != 'extra-5-vicap-airflow' and extra != 'extra-5-vicap-gpu')" },
+    { name = "pandas" },
     { name = "pillow" },
     { name = "pyvi" },
     { name = "pyyaml" },
@@ -7740,8 +7508,7 @@ model-extra = [
     { name = "kaggle" },
     { name = "matplotlib" },
     { name = "openpyxl" },
-    { name = "pandas", version = "2.3.3", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'extra-5-vicap-gpu' or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model-extra')" },
-    { name = "pandas", version = "3.1.1", source = { registry = "https://pypi.org/simple" }, marker = "(extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu') or (extra != 'extra-5-vicap-gpu' and extra == 'extra-5-vicap-model') or (extra != 'extra-5-vicap-gpu' and extra == 'extra-5-vicap-model-extra') or (extra != 'extra-5-vicap-airflow' and extra != 'extra-5-vicap-gpu')" },
+    { name = "pandas" },
     { name = "pillow" },
     { name = "pyvi" },
     { name = "pyyaml" },
@@ -7772,7 +7539,7 @@ requires-dist = [
     { name = "kaggle", marker = "extra == 'model-extra'", specifier = ">=2" },
     { name = "loguru", specifier = ">=0.7" },
     { name = "matplotlib", marker = "extra == 'model'" },
-    { name = "mlflow", marker = "extra == 'gpu'", specifier = "==2.22.1" },
+    { name = "mlflow", marker = "extra == 'gpu'", specifier = "==3.18.2" },
     { name = "mutagen", marker = "extra == 'media'", specifier = ">=1.47" },
     { name = "numpy", specifier = ">=1.26" },
     { name = "numpy", marker = "extra == 'media'", specifier = ">=1.26" },
@@ -7858,6 +7625,42 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/92/cc/a3c3f557992a20a5bb24607f0da44d39cf6d6ba3f8f6ed7cb31f6c73371a/watchfiles-1.3.0-pp311-pypy311_pp73-macosx_11_0_arm64.whl", hash = "sha256:6398d250994baff581147ccba846223076fe6492ca93c0d1b3588fcf5355eb5c", size = 394852, upload-time = "2026-09-21T09:08:51.412Z" },
     { url = "https://files.pythonhosted.org/packages/55/65/d45763a5e1108a65af85a217af2930ebf1081c73fd8169d3f75e586992bb/watchfiles-1.3.0-pp311-pypy311_pp73-manylinux_2_17_aarch64.manylinux2014_aarch64.whl", hash = "sha256:591de392458bca26f6130fea4e667c06b657e873ad334ea06fad5a79f5086cef", size = 451789, upload-time = "2026-09-21T09:08:53.144Z" },
     { url = "https://files.pythonhosted.org/packages/02/96/165c6e540bf765ca1115062017adf861d0816525f02464ba71313fe7cf92/watchfiles-1.3.0-pp311-pypy311_pp73-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:5ec46a1ff4c1d81405a5fc645abdbff5e4e9388f7c9a6cdb392316a7c29b884f", size = 456919, upload-time = "2026-09-21T09:08:54.372Z" },
+]
+
+[[package]]
+name = "wcwidth"
+version = "0.9.6"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/26/a7/47de4acf6d05145685a9c8ac9de666af935a1cf491197e8add76d4c4f21d/wcwidth-0.9.6.tar.gz", hash = "sha256:17ed780897b9dcc95eb71324425b2bc0500a6f4d4f2461db6ac4fd212daa3f3c", size = 1029157, upload-time = "2026-12-03T15:41:31.089Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/87/e4/7ae068d2f79d9a9251f1dda5e830aa337a233f80b66fe21f971ca0475e82/wcwidth-0.9.6-cp310-abi3-macosx_10_9_x86_64.whl", hash = "sha256:282021de86c9a0df4e256368e23fb3051e125a796e3e1c23a127a0f7facfe08c", size = 636404, upload-time = "2026-12-03T15:40:49.21Z" },
+    { url = "https://files.pythonhosted.org/packages/68/30/899d780b74db3c81ab3ccf0d9b33e9c0ece66d44ef339d57522a27e73d97/wcwidth-0.9.6-cp310-abi3-macosx_11_0_arm64.whl", hash = "sha256:588d1eca0332b5032ac36d659a429f6a0ed37e30a9160101d08352568d9f7349", size = 643260, upload-time = "2026-12-03T15:40:50.778Z" },
+    { url = "https://files.pythonhosted.org/packages/5e/6b/2b958541fe586272ce88fcce208b05403746a3df57a9ed93cbb07f83bf9c/wcwidth-0.9.6-cp310-abi3-manylinux1_i686.manylinux2014_i686.manylinux_2_17_i686.manylinux_2_5_i686.whl", hash = "sha256:8851572a108e44d248e2b5c20d071c450056e66170398fac7b129284b30cb13a", size = 819166, upload-time = "2026-12-03T15:40:52.165Z" },
+    { url = "https://files.pythonhosted.org/packages/d0/6d/a603120be0b156ad124850be49c4f6aab6a930b400b75fa2ee2e766a5b04/wcwidth-0.9.6-cp310-abi3-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:8250f11f3f4bf48fe4bacb076ebea90ccf68bd01e95fc93bf2899e28536f9d56", size = 830282, upload-time = "2026-12-03T15:40:53.443Z" },
+    { url = "https://files.pythonhosted.org/packages/b8/5e/bdc1d849bea14c735c8a9f467c7b807e6618b63a7dba2e90bee43a122492/wcwidth-0.9.6-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:d71521ccee1bf117a6cc7d1fed8c8d926e908e5b8cda9bc6f84fef386be7233b", size = 827267, upload-time = "2026-12-03T15:40:55.094Z" },
+    { url = "https://files.pythonhosted.org/packages/47/dd/c7de87459dac47fc536abac2c57f16a4150095c62fc2772b503e20b72c46/wcwidth-0.9.6-cp310-abi3-musllinux_1_2_aarch64.whl", hash = "sha256:e9dd836195f96d88671ca00e6ae1df2023c86017210bf6357daebd3ce7f2ebdc", size = 837971, upload-time = "2026-12-03T15:40:56.727Z" },
+    { url = "https://files.pythonhosted.org/packages/4b/4e/5d3043433bfd8e60f61afc48d1d2929f06a43579f662ec2ecbddb5c5f1fb/wcwidth-0.9.6-cp310-abi3-musllinux_1_2_i686.whl", hash = "sha256:31c16847c5eac31d5d3a50236b01a34a4844173cc32d135733306ec8c832c431", size = 833843, upload-time = "2026-12-03T15:40:58.145Z" },
+    { url = "https://files.pythonhosted.org/packages/36/3f/41be4b96de42e7a289249f8b5746480ab751509b71470c72bca08045dcd2/wcwidth-0.9.6-cp310-abi3-musllinux_1_2_x86_64.whl", hash = "sha256:eab8b5b9a702918a4ecfc9461005020a6fc358df583c4be25fb198455624bd65", size = 838922, upload-time = "2026-12-03T15:40:59.529Z" },
+    { url = "https://files.pythonhosted.org/packages/3f/1e/8bb63bfe6260551521d22eca6a9e0e01a5949db19b1c6b59d7201118e795/wcwidth-0.9.6-cp310-abi3-win32.whl", hash = "sha256:184a2d155a4d4a3a751a4313f238fbcade384f8dac318ed3a10ddd8cef65e1de", size = 616302, upload-time = "2026-12-03T15:41:00.923Z" },
+    { url = "https://files.pythonhosted.org/packages/79/81/c60d05fc0430850c8d0c775aca04aec293c021ab072f7261337a64eeff8b/wcwidth-0.9.6-cp310-abi3-win_amd64.whl", hash = "sha256:b5ed974aa361ba250d70d00aa03d6d5ba3badfb3c966c9243cc10c3ef7e0621d", size = 620547, upload-time = "2026-12-03T15:41:02.412Z" },
+    { url = "https://files.pythonhosted.org/packages/e2/3c/438c52131a7c6cd12d5e6491d1984d71376a3fa479e57c8bf63fa43b581a/wcwidth-0.9.6-cp310-abi3-win_arm64.whl", hash = "sha256:651cfec43b0d5ac47a27df78223a669769339e50c2c65611c0372ead38d683d7", size = 620513, upload-time = "2026-12-03T15:41:03.968Z" },
+    { url = "https://files.pythonhosted.org/packages/d2/1f/a291f18ddab2e30f1a876ad1c99ae5b62875dda4d1819bcf3007bf565b02/wcwidth-0.9.6-cp314-cp314t-macosx_10_15_x86_64.whl", hash = "sha256:ecc548b03f4746bc1d9a58e2f2905a8a2f466a1de3750dac49038edf8a5387cd", size = 637937, upload-time = "2026-12-03T15:41:05.511Z" },
+    { url = "https://files.pythonhosted.org/packages/de/d5/f97f9301a1e7dcb8721fee12c48f1db7bae0625168878bf9dfb13e94b243/wcwidth-0.9.6-cp314-cp314t-macosx_11_0_arm64.whl", hash = "sha256:953708dc8962586891e3215843b153d2dd48d7ff661a6c87c3d0a937a9d4793e", size = 644087, upload-time = "2026-12-03T15:41:07.025Z" },
+    { url = "https://files.pythonhosted.org/packages/a5/ff/b3aacb7efc4e61d214e41e68cf196261f7bb6339035b06ec4a0843bffc19/wcwidth-0.9.6-cp314-cp314t-manylinux1_i686.manylinux2014_i686.manylinux_2_17_i686.manylinux_2_5_i686.whl", hash = "sha256:a848982eaa43024f13ca2a44f63cf9d56df272ebdebd4b70ac1214a7bcd47434", size = 835802, upload-time = "2026-12-03T15:41:08.295Z" },
+    { url = "https://files.pythonhosted.org/packages/20/08/2f72e5d9147bcf368f675be3ea7e366e5b751eaff775b8a446a69154d1e0/wcwidth-0.9.6-cp314-cp314t-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:f5abf60c3663c16585af59769d54413db6325e74e5bce43708c99cf61e4c85fc", size = 847941, upload-time = "2026-12-03T15:41:09.738Z" },
+    { url = "https://files.pythonhosted.org/packages/3f/db/c9ec44cfd7256c02a83f66b89f5cbb88aea51243bdfed2dcb017bd9e5568/wcwidth-0.9.6-cp314-cp314t-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:6f7d5697e8bf788c3f1a319ba702d2ed4d954c8c070a5249086e7d54399b4a21", size = 844760, upload-time = "2026-12-03T15:41:11.263Z" },
+    { url = "https://files.pythonhosted.org/packages/70/6c/5384eb850623a00d310cc4704cc8cae2add609da6f85eccc879218c15dd7/wcwidth-0.9.6-cp314-cp314t-win32.whl", hash = "sha256:75c7699f57541e954bf497fbaa81207c733e0c765f5b66c98b304b11ecc5bcd0", size = 620549, upload-time = "2026-12-03T15:41:12.855Z" },
+    { url = "https://files.pythonhosted.org/packages/90/d5/ff35b99758d43ccd3436c315907947b34d1e772c2a7ca8d853f67425e3b0/wcwidth-0.9.6-cp314-cp314t-win_amd64.whl", hash = "sha256:eb5cc04dfb8aaa825148fbad9c1641bc0ab839a9bd451c7c7c4c680a58f68915", size = 626586, upload-time = "2026-12-03T15:41:14.305Z" },
+    { url = "https://files.pythonhosted.org/packages/11/91/6a56fa416474e1883c718e95703c48b1633b7057781c02fa5cd6bc20bbd0/wcwidth-0.9.6-cp314-cp314t-win_arm64.whl", hash = "sha256:12b8f1ff92432e94c5089c3a612eaaa1d1637be20409935b1ca19903cccab998", size = 625006, upload-time = "2026-12-03T15:41:15.82Z" },
+    { url = "https://files.pythonhosted.org/packages/7e/d1/769512108a3d97785912d22e6c0c82c0d608196f34458bed4b1f63a3d088/wcwidth-0.9.6-cp315-cp315t-macosx_10_15_x86_64.whl", hash = "sha256:e673703e345d569ba3eca824db26387ce8d5ffeabc86fb702cbf1f508cb79242", size = 638008, upload-time = "2026-12-03T15:41:17.372Z" },
+    { url = "https://files.pythonhosted.org/packages/1f/9d/16c015f8f6e60f88272808b715f4a5523ab1ff827e81cfc5a28b37e754e2/wcwidth-0.9.6-cp315-cp315t-macosx_11_0_arm64.whl", hash = "sha256:fa1f2b5e307ddaa6ca2aa2d8ecc035a1770cc7ce50589a27f7eba007748498e2", size = 644252, upload-time = "2026-12-03T15:41:18.816Z" },
+    { url = "https://files.pythonhosted.org/packages/d0/ae/fbd8ac47e12bb059e70ab0f98d160205e54e08b6cefc21f6603705d2e64a/wcwidth-0.9.6-cp315-cp315t-manylinux1_i686.manylinux2014_i686.manylinux_2_17_i686.manylinux_2_5_i686.whl", hash = "sha256:170328b904118978fcd41503e8d6336db448b23af31805a5d4e9d4c34cb91951", size = 837083, upload-time = "2026-12-03T15:41:20.408Z" },
+    { url = "https://files.pythonhosted.org/packages/50/73/66879dbffa2853e7a6cb908545c41b87dc5de2dcc97af390fe03f1fc0872/wcwidth-0.9.6-cp315-cp315t-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:d4493dd567eb04b8475cd61c8ec0bbc1594de859250d5f1a5aae5bb4f19d0d89", size = 847374, upload-time = "2026-12-03T15:41:21.927Z" },
+    { url = "https://files.pythonhosted.org/packages/9d/9a/55f473d49b3363de68333c2914e3da60621f5026e54cf77f01ebfef2b58f/wcwidth-0.9.6-cp315-cp315t-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:989db87979f31b8939a22e7cc97a2a6c022e1fd337edaf434503e0418459e37f", size = 846381, upload-time = "2026-12-03T15:41:24.009Z" },
+    { url = "https://files.pythonhosted.org/packages/25/66/d1293dbc943e6abc27fcebba2c599943f6fdc0fa097cba5dc97c3bc21873/wcwidth-0.9.6-cp315-cp315t-win32.whl", hash = "sha256:c5e4449bd63103afe44692665091b286ad9527a49d29d0cf83804c44135de22f", size = 620547, upload-time = "2026-12-03T15:41:25.349Z" },
+    { url = "https://files.pythonhosted.org/packages/76/51/24f5c0587fcf736826a8cfc2a9f0e419d55a5aee647e1f2e7316f18bf04c/wcwidth-0.9.6-cp315-cp315t-win_amd64.whl", hash = "sha256:ace2d1ec80464ae5bd0e4413da13e2abc8ed170dbc0fc1c08455bfc6be12d6e4", size = 626592, upload-time = "2026-12-03T15:41:26.738Z" },
+    { url = "https://files.pythonhosted.org/packages/30/66/0ce6bba4510e5306ebcef710bfa1d2a47064edd54c3ebf215f83ba0a5a7f/wcwidth-0.9.6-cp315-cp315t-win_arm64.whl", hash = "sha256:0b5a38cef327b072e608a27f2bbe6a5110c3ebe5e9afc353122dc8129d788b93", size = 625207, upload-time = "2026-12-03T15:41:28.293Z" },
+    { url = "https://files.pythonhosted.org/packages/d0/fa/11b9b721d6e4026b4552b5f344e1c115b08684bfb42824d790c060434799/wcwidth-0.9.6-py3-none-any.whl", hash = "sha256:a1e564ff7fc57c735e8d798048c2be7ccad6f6e8caa5e2e44979ec56b98aa85c", size = 329650, upload-time = "2026-12-03T15:41:29.774Z" },
 ]
 
 [[package]]
@@ -8293,8 +8096,8 @@ wheels = [
 
 [package.optional-dependencies]
 default = [
-    { name = "brotli", marker = "(implementation_name == 'cpython' and sys_platform != 'ios') or (implementation_name != 'cpython' and extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu') or (implementation_name != 'cpython' and extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model') or (implementation_name != 'cpython' and extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model-extra') or (sys_platform == 'ios' and extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu') or (sys_platform == 'ios' and extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model') or (sys_platform == 'ios' and extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model-extra')" },
-    { name = "brotlicffi", marker = "implementation_name != 'cpython' or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-gpu') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model') or (extra == 'extra-5-vicap-airflow' and extra == 'extra-5-vicap-model-extra')" },
+    { name = "brotli", marker = "implementation_name == 'cpython' and sys_platform != 'ios'" },
+    { name = "brotlicffi", marker = "implementation_name != 'cpython'" },
     { name = "certifi" },
     { name = "mutagen" },
     { name = "pycryptodomex" },
