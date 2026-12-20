@@ -1,4 +1,4 @@
-"""Đăng ký P1 (``final_model.pt`` của notebook v12) vào MLflow: ``kltn-p1``, alias ``@champion`` (PLAN mục 5).
+"""Đăng ký P1 (``final_model.pt`` của notebook v12) vào MLflow: ``kltn-p1``, alias ``@champion``.
 
 Model log theo kiểu "models from code" (``mlflow_p1.py``) + ``code_paths=[kltn_model.py]`` + artifact
 ``checkpoint``; load lại chỉ cần mlflow, torch, numpy. Run ghi param của checkpoint (kiến trúc, chuẩn hoá,

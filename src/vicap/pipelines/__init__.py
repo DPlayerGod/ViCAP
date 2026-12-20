@@ -1,4 +1,4 @@
-"""Điểm vào của từng bước, DAG ở ``dags/`` gọi vào đây (PLAN mục 9.2, 9.5).
+"""Điểm vào của từng bước, DAG ở ``dags/`` gọi vào đây.
 
 Mỗi bước có một hàm ``run_<bước>(batch_id)``: đọc config, gọi logic của bước (nằm trong ``bronze/``,
 ``silver/``, ``features/``, ``model/``, ``gold/``), kiểm định rồi ghi kết quả. Task DAG chỉ gọi đúng một

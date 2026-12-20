@@ -3,7 +3,7 @@
 - Mỗi video giữ bản crawl mới nhất (``crawl_ts`` lớn nhất, hoà thì ``batch_id`` lớn hơn) trong các dòng Bronze
   được chọn.
 - ``caption`` / ``hashtags`` dựng lại từ ``description`` (``desc`` gốc) bằng ``vicap.silver.text`` (UDF Python).
-- Ghi bằng ``MERGE INTO`` (PLAN mục 5): video mới thì thêm; video đã có thì chỉ cập nhật khi bản này crawl sau
+- Ghi bằng ``MERGE INTO``: video mới thì thêm; video đã có thì chỉ cập nhật khi bản này crawl sau
   bản trong Silver, nên chạy lại một lô cũ không đè bản mới hơn.
 
 Import pyspark bên trong hàm: module này chỉ chạy trong image Airflow (có Java + jar Iceberg).

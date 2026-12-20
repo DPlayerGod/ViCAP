@@ -1,4 +1,4 @@
-"""Bước ``bronze`` (PLAN mục 5): ``tiktok.videos`` → ``bronze.videos_raw`` + ``ops.quarantine``.
+"""Bước ``bronze``: ``tiktok.videos`` → ``bronze.videos_raw`` + ``ops.quarantine``.
 
 1. Đọc Kafka từ offset đã commit tới ``end_offsets`` lúc bắt đầu (``KafkaSource``).
 2. Message → ``VideoMessage``, khử trùng theo ``(batch_id, video_id)`` giữ ``crawl_ts`` mới nhất.

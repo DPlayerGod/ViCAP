@@ -1,4 +1,4 @@
-"""Bước ``quality_check`` (cuối DAG, PLAN mục 5 và 9.3 chiều "Hợp lý"): báo cáo một lô → ``ops.quality_checks``.
+"""Bước ``quality_check`` (cuối DAG, chiều "Hợp lý" của kiểm định chất lượng): báo cáo một lô → ``ops.quality_checks``.
 
 Mỗi check một dòng ``(batch_id, check_name, value, severity, detail)``; ``severity`` là ``ok`` hoặc ``warn``.
 Chỉ cảnh báo, không dừng DAG (lỗi dừng lô / cách ly dòng đã xử lý ở từng bước). Chạy lại thì thay cả lô.

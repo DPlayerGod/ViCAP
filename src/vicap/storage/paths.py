@@ -1,4 +1,4 @@
-"""Key trên MinIO và quy ước tên file (PLAN mục 4.2). Thay cho ``StagingPathBuilder`` của HOSE.
+"""Key trên MinIO và quy ước tên file. Thay cho ``StagingPathBuilder`` của HOSE.
 
 Hàm ở đây chỉ dựng key (không có ``s3://`` và bucket); bucket lấy từ ``MinioConfig``:
 
@@ -24,7 +24,7 @@ from vicap.utils.dates import format_date
 
 SEP = "__"
 POSTED_AT_FORMAT = "%Y%m%d_%H%M%S"
-N_FRAMES = 8  # _0 ảnh bìa, _1…_7 frame (PLAN mục 4.1)
+N_FRAMES = 8  # _0 ảnh bìa, _1…_7 frame
 IMAGE_EXTS = ("jpg", "png")
 
 VIDEO_FILE = "video.mp4"
@@ -120,7 +120,7 @@ def frame_name(video_id: str, index: int) -> str:
     """``{video_id}_{k}.jpg``; ``_0`` là ảnh bìa, ``_1…_7`` là frame.
 
     Cả 8 ảnh đều JPEG (chuyển RGB, cạnh dài ≤ 640, quality 90), kể cả khi ảnh bìa gốc là PNG, như
-    ``extract_frame.py`` đã dựng dataset ``tiktok-frames-v1`` (PLAN mục 4.1).
+    ``extract_frame.py`` đã dựng dataset ``tiktok-frames-v1``.
     """
     if not 0 <= index < N_FRAMES:
         raise ValueError(f"index frame phải trong [0, {N_FRAMES - 1}]: {index}")
@@ -128,7 +128,7 @@ def frame_name(video_id: str, index: int) -> str:
 
 
 def audio_name(video_id: str) -> str:
-    """mp3 16 kHz mono 64 kbps, như dataset ``tiktok-audio-v1`` (PLAN mục 4.1)."""
+    """mp3 16 kHz mono 64 kbps, như dataset ``tiktok-audio-v1``."""
     return f"{_check_video_id(video_id)}.mp3"
 
 

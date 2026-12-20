@@ -1,4 +1,4 @@
-"""Crawler: TikTok → bucket ``raw`` + topic ``tiktok.videos`` (PLAN mục 2, 4.2; TODO Pipeline).
+"""Crawler: TikTok → bucket ``raw`` + topic ``tiktok.videos``.
 
 Mỗi bài:
 

@@ -1,4 +1,4 @@
-"""DockerOperator cho các bước chạy trong image gpu-worker (media, asr, embed, predict) — PLAN mục 9.4.
+"""DockerOperator cho các bước chạy trong image gpu-worker (media, asr, embed, predict).
 
 Airflow không mount Docker socket; nó gọi Docker qua service ``docker-proxy`` (chỉ mở API container /
 image). Container GPU chạy trên network ``lakehouse_network`` để gọi được MinIO, Iceberg REST, MLflow.

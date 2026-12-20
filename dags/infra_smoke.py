@@ -1,4 +1,4 @@
-"""Kiểm tra hạ tầng (TODO mục Hạ tầng): Spark + Iceberg REST, PyIceberg + MinIO, GPU worker.
+"""Kiểm tra hạ tầng: Spark + Iceberg REST, PyIceberg + MinIO, GPU worker.
 
 Chạy tay từ UI (không lịch). Mỗi task tự dọn bảng nó tạo trong namespace ``smoke``.
 """

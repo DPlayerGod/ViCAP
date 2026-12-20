@@ -1,5 +1,5 @@
 #!/bin/sh
-# Tạo bucket + 2 user dịch vụ (PLAN mục 4.2, 9.4). Chạy lại được nhiều lần.
+# Tạo bucket + 2 user dịch vụ. Chạy lại được nhiều lần.
 #   vicap-crawler : ghi raw/            (chỉ crawler)
 #   vicap-pipeline: đọc raw/, ghi lakehouse/ + mlflow/
 # Không bucket nào mở anonymous.

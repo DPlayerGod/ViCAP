@@ -1,4 +1,4 @@
-"""SparkSession local cho các job tổng hợp (silver_clean, profile) — PLAN mục 9.4."""
+"""SparkSession local cho các job tổng hợp (silver_clean, profile)."""
 
 from vicap.spark.session import get_spark, spark_conf
 

@@ -1,4 +1,4 @@
-"""SigLIP2 cho ``image_emb`` (PLAN mục 4.1), port ``siglip_encode`` / ``extract_pooled`` của notebook (cell 19) đã
+"""SigLIP2 cho ``image_emb``, port ``siglip_encode`` / ``extract_pooled`` của notebook (cell 19) đã
 sinh cache ``siglip_frames8_seq__v2a.npz`` (``per_frame=True``) và ``siglip_frames8__v2a.npz`` (trung bình).
 
 - ``google/siglip2-base-patch16-224`` fp32, ``eval()``; ``AutoImageProcessor`` trên ảnh ``convert("RGB")``.

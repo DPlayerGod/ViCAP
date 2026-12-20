@@ -1,4 +1,4 @@
-"""vicap.quality.quarantine: dòng bị cách ly → bảng ops.quarantine (PLAN mục 9.3)."""
+"""vicap.quality.quarantine: dòng bị cách ly → bảng ops.quarantine."""
 
 from __future__ import annotations
 

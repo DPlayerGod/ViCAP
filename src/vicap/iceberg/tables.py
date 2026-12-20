@@ -1,4 +1,4 @@
-"""Schema Iceberg bản v0 cho 8 bảng ở PLAN mục 4 và ``ops.quarantine`` (mục 9.3).
+"""Schema Iceberg bản v0 cho 8 bảng dữ liệu và ``ops.quarantine``.
 
 Bronze / Silver còn giữ cột ``raw_json`` (itemStruct gốc) để chỉnh schema sau khi crawler chạy thật.
 Cột embedding lưu ``list<list<float>>`` (float32): ``text_emb`` 2×768, ``image_emb`` 8×768.
@@ -81,7 +81,7 @@ BRONZE_VIDEOS_RAW_SCHEMA = _schema(
     ("username", StringType(), True),
     ("batch_id", StringType(), True),
     ("crawl_ts", TimestamptzType(), True),
-    ("media_type", StringType(), True),  # video / slideshow (PLAN mục 4.1)
+    ("media_type", StringType(), True),  # video / slideshow
     ("posted_at", TimestamptzType(), True),
     ("description", StringType(), False),  # caption gốc, gồm cả #hashtag
     ("hashtags", STRING_LIST, True),
@@ -193,7 +193,7 @@ GOLD_VIDEO_PREDICTIONS_SCHEMA = _schema(
     ("video_id", StringType(), True),
     ("username", StringType(), True),
     ("probs", FLOAT_VECTOR, True),  # 20 xác suất
-    ("labels", STRING_LIST, True),  # decide(P, th, at_least_one=True), PLAN mục 4.3
+    ("labels", STRING_LIST, True),  # decide(P, th, at_least_one=True)
     ("threshold", FloatType(), True),
     ("model_name", StringType(), True),
     ("model_version", StringType(), True),
@@ -216,7 +216,7 @@ _PROFILE_COLUMNS: tuple[tuple[str, _TypeSpec, bool], ...] = (
 GOLD_CREATOR_PROFILES_SCHEMA = _schema(*_PROFILE_COLUMNS)
 GOLD_CREATOR_PROFILE_HISTORY_SCHEMA = _schema(("snapshot_date", DateType(), True), *_PROFILE_COLUMNS)
 
-# Dòng bị cách ly ở mọi bước (PLAN mục 9.3); vicap.quality.quarantine ghi vào đây.
+# Dòng bị cách ly ở mọi bước; vicap.quality.quarantine ghi vào đây.
 OPS_QUARANTINE_SCHEMA = _schema(
     ("video_id", StringType(), False),  # null khi dòng không gắn với video (hồ sơ creator)
     ("username", StringType(), False),
@@ -230,7 +230,7 @@ OPS_QUARANTINE_SCHEMA = _schema(
     ("created_at", TimestamptzType(), True),
 )
 
-# Kết quả bước quality_check (PLAN mục 5, 9.3): một dòng mỗi (batch_id, check_name); chạy lại thì thay cả lô.
+# Kết quả bước quality_check: một dòng mỗi (batch_id, check_name); chạy lại thì thay cả lô.
 OPS_QUALITY_CHECKS_SCHEMA = _schema(
     ("batch_id", StringType(), True),
     ("check_name", StringType(), True),  # n_videos, missing_transcript_ratio, label_shift, …

@@ -1,4 +1,4 @@
-# Airflow 3.4 + Spark local (PLAN mục 9.4). Build từ gốc repo: docker compose build airflow-scheduler
+# Airflow 3.4 + Spark local. Build từ gốc repo: docker compose build airflow-scheduler
 FROM apache/airflow:3.4.0-python3.12
 
 ARG AIRFLOW_VERSION=3.4.0

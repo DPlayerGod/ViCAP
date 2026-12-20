@@ -1,4 +1,4 @@
-"""Gọi TikTok qua yt-dlp theo cách đã kiểm ở Giai đoạn 0 (``scripts/test_collect.py``, PLAN mục 3).
+"""Gọi TikTok qua yt-dlp theo cách đã kiểm ở Giai đoạn 0.
 
 - Danh sách bài: trang ``@username`` với ``extract_flat`` (chỉ lấy id, nhanh).
 - Một bài: ``TikTokIE._extract_web_data_and_status`` trả ``itemStruct`` gốc của TikTok. Đây là **hàm nội bộ**

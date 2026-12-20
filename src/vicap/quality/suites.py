@@ -1,4 +1,4 @@
-"""Suite kiểm định cho từng bảng video (PLAN mục 9.3), khai báo bằng config của ``checks.py``.
+"""Suite kiểm định cho từng bảng video, khai báo bằng config của ``checks.py``.
 
 Mỗi bảng có hai danh sách:
 
@@ -134,7 +134,7 @@ def silver_transcripts_suite(previous: pa.Table | None = None, max_shift: float 
 
 
 def gold_features_suite(silver: pa.Table | None = None, model: ModelConfig | None = None) -> TableSuite:
-    """Luật embedding ở PLAN mục 4.1.
+    """Luật embedding.
 
     ``silver``: các video Silver của lô (cột ``video_id``). Video Silver không có embedding không
     nằm trong bảng này nên không cách ly được ở đây; check ``Covers`` chỉ cảnh báo, còn bước

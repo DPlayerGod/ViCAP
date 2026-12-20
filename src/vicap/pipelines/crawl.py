@@ -1,4 +1,4 @@
-"""Bước ``crawl`` (PLAN mục 5): creator trong ``configs/creators.txt`` → ``raw/`` + topic ``tiktok.videos``.
+"""Bước ``crawl``: creator trong ``configs/creators.txt`` → ``raw/`` + topic ``tiktok.videos``.
 
 Chạy tay (máy host, cần ``make up-crawl``)::
 
@@ -19,7 +19,7 @@ from vicap.utils.dates import format_batch_id, now_utc
 from vicap.utils.log import setup_logging
 
 DEFAULT_CREATORS_FILE = Path(os.getenv("CREATORS_FILE", "configs/creators.txt"))  # Airflow: /opt/airflow/configs/…
-DEFAULT_N = 10  # Đợt B: 10 video gần nhất mỗi creator (PLAN mục 3)
+DEFAULT_N = 10  # Đợt B: 10 video gần nhất mỗi creator
 
 
 class CrawlFailedError(RuntimeError):

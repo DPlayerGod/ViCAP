@@ -15,7 +15,7 @@ def _config() -> IcebergConfig:
 
 def test_iceberg_extensions_and_rest_catalog(tmp_path: Path) -> None:
     conf = spark_conf(_config(), jars_dir=str(tmp_path))
-    # thiếu dòng này thì MERGE INTO báo lỗi cú pháp (PLAN mục 9.4)
+    # thiếu dòng này thì MERGE INTO báo lỗi cú pháp
     assert conf["spark.sql.extensions"] == "org.apache.iceberg.spark.extensions.IcebergSparkSessionExtensions"
     assert conf["spark.sql.catalog.lakehouse"] == "org.apache.iceberg.spark.SparkCatalog"
     assert conf["spark.sql.catalog.lakehouse.type"] == "rest"

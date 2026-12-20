@@ -1,6 +1,6 @@
 """Caption / hashtag cho ``silver.videos``: dựng lại đúng cột ``caption`` / ``hashtag`` của dataset v5.
 
-Model P1 học trên text ``caption + " " + " ".join(hashtag)`` của v5 (PLAN mục 4.1), nên Silver phải làm sạch
+Model P1 học trên text ``caption + " " + " ".join(hashtag)`` của v5, nên Silver phải làm sạch
 ``desc`` theo đúng cách đã tạo v5. Quy tắc dưới đây đã so với 186 video Giai đoạn 0 (``phase0/out/*.info.json``
 so với ``dataset.csv`` v5):
 
@@ -38,5 +38,5 @@ def caption_hashtags(desc: str | None) -> list[str]:
 
 
 def caption_hashtag(caption: str | None, hashtags: Sequence[str] | None) -> str:
-    """Text cho ``text_emb[0]`` (PLAN mục 4.1), như ``df["caption_hashtag"]`` của notebook."""
+    """Text cho ``text_emb[0]``, như ``df["caption_hashtag"]`` của notebook."""
     return f"{caption or ''} {' '.join(hashtags or ())}".strip()

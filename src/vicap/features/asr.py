@@ -6,7 +6,7 @@
 - Đưa 16 file một lần; batch lỗi thì chạy lại từng file để biết file nào hỏng.
 - Trạng thái: ``ok`` (có chữ), ``empty_or_music`` (rỗng, hoặc audio < 1 s nên không chạy), ``missing``
   (không có audio: slideshow), ``error`` (lần sau thử lại).
-- ``transcript_raw`` = ``text.strip()``, không làm sạch (``text_emb[1]`` dùng bản thô, PLAN mục 4.1).
+- ``transcript_raw`` = ``text.strip()``, không làm sạch (``text_emb[1]`` dùng bản thô).
 """
 
 from __future__ import annotations

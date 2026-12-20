@@ -89,7 +89,7 @@ class ValidationResult:
         batch_id: str,
         config=None,
     ) -> None:
-        """Ghi cả lô lỗi vào quarantine rồi raise (mức "dừng lô", PLAN mục 9.3). No-op khi hợp lệ.
+        """Ghi cả lô lỗi vào quarantine rồi raise (mức "dừng lô"). No-op khi hợp lệ.
 
         Dùng ở tầng pipeline/DAG nơi có ``MinioConfig`` để ghi quarantine.
         """

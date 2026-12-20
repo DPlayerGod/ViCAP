@@ -1,7 +1,7 @@
 """Mô hình P1 dạng MLflow pyfunc, log theo kiểu "models from code" (``register_p1.py``).
 
 File này được MLflow chép nguyên vào model; lúc load, ``kltn_model.py`` (``code_paths``) nằm trên ``sys.path`` nên
-``import kltn_model`` chạy được mà không cần package ``vicap`` (PLAN mục 9, lưu ý về ``kltn_model``).
+``import kltn_model`` chạy được mà không cần package ``vicap``.
 
 ``predict`` nhận ``{"text": (n, 1536), "image": (n, 768)}`` (``vicap.model.predict.build_p1_inputs``) và trả
 xác suất ``(n, 20)``. ``self.predictor`` là ``kltn_model.Predictor`` (có ``labels``, ``threshold``, ``decide``).

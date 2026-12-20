@@ -1,4 +1,4 @@
-"""Bước ``embed`` (PLAN mục 4.1, 5): Silver + ``derived/frames/`` → ``gold.features`` (khoá ``video_id``).
+"""Bước ``embed``: Silver + ``derived/frames/`` → ``gold.features`` (khoá ``video_id``).
 
 - ``text_emb[0]``: PhoBERT(``caption + " " + " ".join(hashtags)``) (``vicap.silver.text.caption_hashtag``).
 - ``text_emb[1]``: PhoBERT chunked(``transcript_raw``); không có transcript → vector 0.

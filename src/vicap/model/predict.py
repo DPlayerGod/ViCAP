@@ -1,4 +1,4 @@
-"""Dự đoán P1 (PLAN mục 4.1, 4.3).
+"""Dự đoán P1.
 
 ``gold.features`` lưu ``text_emb`` (n, 2, 768) và ``image_emb`` (n, 8, 768); P1 nhận ``(n, 1536)`` và ``(n, 768)``.
 """
@@ -39,7 +39,7 @@ def build_p1_inputs(text_emb: np.ndarray, image_emb: np.ndarray) -> tuple[np.nda
 
 @dataclass(frozen=True)
 class P1:
-    """Model P1 đã nạp + phiên bản trong MLflow (để ghi kèm mỗi dự đoán, PLAN mục 1 "truy vết được")."""
+    """Model P1 đã nạp + phiên bản trong MLflow (ghi kèm mỗi dự đoán để truy vết được)."""
 
     predictor: Any  # kltn_model.Predictor: predict([xt, xv]) → (n, 20), decide(P) → list[list[str]]
     name: str
@@ -72,7 +72,7 @@ def load_p1(config: MlflowConfig | None = None) -> P1:
 
 def predict_batch(p1: P1, text_emb: np.ndarray, image_emb: np.ndarray) -> tuple[np.ndarray, list[list[str]]]:
     """Xác suất ``(n, 20)`` và nhãn theo ``decide`` của checkpoint: ``P >= threshold``, luôn có ít nhất nhãn có
-    xác suất cao nhất (``at_least_one=True``, PLAN mục 4.3)."""
+    xác suất cao nhất (``at_least_one=True``)."""
     if len(text_emb) == 0:
         return np.zeros((0, len(p1.labels)), dtype=np.float32), []
     xt, xv = build_p1_inputs(text_emb, image_emb)

@@ -1,4 +1,4 @@
-"""Bronze ``bronze.videos_raw`` từ topic ``tiktok.videos`` (PLAN mục 5; TODO Pipeline).
+"""Bronze ``bronze.videos_raw`` từ topic ``tiktok.videos``.
 
 Hàm thuần, không gọi Kafka / MinIO / Iceberg (nhận ``read_info`` để đọc ``info.json``), để test trên máy:
 

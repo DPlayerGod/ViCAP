@@ -1,4 +1,4 @@
-"""``run_daily(batch_id)``: chạy lần lượt mọi bước của DAG ``daily_pipeline`` trong một tiến trình (PLAN mục 5).
+"""``run_daily(batch_id)``: chạy lần lượt mọi bước của DAG ``daily_pipeline`` trong một tiến trình.
 
 Thứ tự ``STEPS`` giống DAG (``dags/daily_pipeline.py``). Mỗi bước nhận ``batch_id`` và ngày xử lý; các bước
 sau ``bronze`` chỉ đụng tới video của lô đó (profile tính lại creator có video trong lô). Dùng để chạy đầu–cuối

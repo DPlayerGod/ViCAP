@@ -1,4 +1,4 @@
-"""8 ảnh + audio cho một video, port 1-1 của script đã dựng dataset lúc train (PLAN mục 4.1).
+"""8 ảnh + audio cho một video, port 1-1 của script đã dựng dataset lúc train.
 
 Bản gốc nằm ở ``scripts/reference/``:
 

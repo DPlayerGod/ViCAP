@@ -1,4 +1,4 @@
-"""Bước ``asr`` (PLAN mục 5): ``silver.media`` + ``derived/audio/`` → ``silver.transcripts`` (khoá ``video_id``).
+"""Bước ``asr``: ``silver.media`` + ``derived/audio/`` → ``silver.transcripts`` (khoá ``video_id``).
 
 Trạng thái như notebook (``vicap.features.asr``): slideshow → ``missing``; audio < 1 s → ``empty_or_music``
 (không chạy model); còn lại chạy PhoWhisper. Video đã có transcript ``ok`` / ``empty_or_music`` / ``missing``

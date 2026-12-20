@@ -1,4 +1,4 @@
-"""Bước ``silver_clean`` (PLAN mục 5): ``bronze.videos_raw`` → ``silver.videos`` + ``silver.creators``.
+"""Bước ``silver_clean``: ``bronze.videos_raw`` → ``silver.videos`` + ``silver.creators``.
 
 1. Spark đọc Bronze (các ``batch_id`` được chọn, mặc định cả bảng), giữ bản crawl mới nhất mỗi video, dựng
    ``caption`` / ``hashtags`` như dataset v5 (``vicap.silver``).

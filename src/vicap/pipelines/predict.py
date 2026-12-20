@@ -1,4 +1,4 @@
-"""Bước ``predict`` (PLAN mục 4.3, 5): ``gold.features`` → ``gold.video_predictions`` (khoá ``video_id``).
+"""Bước ``predict``: ``gold.features`` → ``gold.video_predictions`` (khoá ``video_id``).
 
 Nạp ``models:/kltn-p1@champion`` (``vicap.model.predict.load_p1``), dựng input bằng ``build_p1_inputs``, gán nhãn
 bằng ``decide`` của checkpoint (``P >= 0,75``, luôn có ít nhất một nhãn). Mỗi dòng ghi kèm tên, phiên bản,

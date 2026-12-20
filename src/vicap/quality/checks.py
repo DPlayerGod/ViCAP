@@ -14,7 +14,7 @@ Dữ liệu vào là ``pa.Table`` (PyIceberg đọc / ghi Arrow; Spark 3.5 chuy�
 | ACCURACY      | ``MeanShift`` (so với lô trước, mặc định WARN)                         |
 | TIMELINESS    | ``NonEmpty`` · ``MatchesDate``                                         |
 
-Hai cấp (PLAN mục 9.3):
+Hai cấp:
 
 - **Cấp lô:** ``run_suite(table, checks)`` → ``ValidationResult`` (ERROR thì dừng lô, WARN thì ghi nhận).
 - **Cấp dòng:** các check có trong ``ROW_CHECKS`` còn có ``row_mask(table, config) -> np.ndarray[bool]``

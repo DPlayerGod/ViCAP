@@ -1,4 +1,4 @@
-"""Bước ``load_clickhouse`` (PLAN mục 3, 5): bảng Iceberg → ClickHouse ``vicap.*`` cho dashboard và web app.
+"""Bước ``load_clickhouse``: bảng Iceberg → ClickHouse ``vicap.*`` cho dashboard và web app.
 
 | Iceberg                         | ClickHouse                       | version (ReplacingMergeTree) |
 |---------------------------------|----------------------------------|------------------------------|

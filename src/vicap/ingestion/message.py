@@ -1,4 +1,4 @@
-"""Message của topic ``tiktok.videos`` (PLAN mục 4.2 "Kafka — topic"). Crawler ghi, Bronze writer đọc.
+"""Message của topic ``tiktok.videos``. Crawler ghi, Bronze writer đọc.
 
 - Key = ``video_id`` (crawl lại cùng video vào cùng partition).
 - Value = JSON UTF-8, vài KB: metadata chính + key MinIO trong bucket ``raw``. Không chứa mp4 hay cả

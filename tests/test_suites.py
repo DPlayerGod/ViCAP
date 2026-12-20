@@ -1,4 +1,4 @@
-"""Suite theo bảng (PLAN mục 4.1, 9.3): luật embedding và hai cấp kiểm tra."""
+"""Suite theo bảng: luật embedding và hai cấp kiểm tra."""
 
 from __future__ import annotations
 

@@ -3,7 +3,7 @@
 Khác HOSE:
 - Không có mật khẩu mặc định. Biến bắt buộc được đọc trong ``default_factory``, nên thiếu biến
   thì báo lỗi khi *khởi tạo* config (``MinioConfig()``), không phải lúc import module.
-- Mọi hàm nhận ``config: X | None = None`` rồi tự tạo ``X()`` bên trong (PLAN mục 9.2).
+- Mọi hàm nhận ``config: X | None = None`` rồi tự tạo ``X()`` bên trong.
 """
 
 from __future__ import annotations
@@ -46,11 +46,11 @@ class MinioConfig:
     secret_key: str = _required("AWS_SECRET_ACCESS_KEY")
     region: str = _optional("AWS_REGION", "us-east-1")
     bucket: str = "lakehouse"  # derived/ (frame, audio), quarantine/, warehouse/
-    raw_bucket: str = "raw"  # lớp 0: videos/{video_id}/…, chỉ crawler ghi (PLAN mục 4.2)
+    raw_bucket: str = "raw"  # lớp 0: videos/{video_id}/…, chỉ crawler ghi
 
 
 def crawler_minio_config() -> MinioConfig:
-    """Key của user MinIO ``vicap-crawler``: chỉ user này ghi được bucket ``raw`` (PLAN mục 4.2).
+    """Key của user MinIO ``vicap-crawler``: chỉ user này ghi được bucket ``raw``.
 
     ``MinioConfig()`` mặc định dùng ``AWS_*`` = user ``vicap-pipeline`` (đọc ``raw``, ghi ``lakehouse``).
     """
@@ -85,7 +85,7 @@ class ClickHouseConfig:
 class KafkaConfig:
     bootstrap_servers: str = _optional("KAFKA_BOOTSTRAP_SERVERS", "127.0.0.1:29092")
     topic: str = _optional("KAFKA_TOPIC_VIDEOS", "tiktok.videos")
-    group_id: str = "bronze-writer"  # PLAN mục 5: tắt auto commit, commit sau khi ghi Iceberg
+    group_id: str = "bronze-writer"  # tắt auto commit, commit sau khi ghi Iceberg
 
 
 @dataclass(frozen=True)
@@ -110,7 +110,7 @@ P1_LABELS: tuple[str, ...] = (
 
 @dataclass(frozen=True)
 class ModelConfig:
-    """Luật gán nhãn và encoder (PLAN mục 4.1, 4.3). Đổi encoder thì phải tính lại `gold.features`."""
+    """Luật gán nhãn và encoder. Đổi encoder thì phải tính lại `gold.features`."""
 
     threshold: float = 0.75
     at_least_one: bool = True  # decide(P, th, at_least_one=True); không dùng decide_rule

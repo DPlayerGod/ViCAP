@@ -1,4 +1,4 @@
-# ViCAP — hạ tầng local (PLAN mục 2, 9.4). Bí mật lấy từ .env (xem .env.example); thiếu biến thì
+# ViCAP — hạ tầng local. Bí mật lấy từ .env (xem .env.example); thiếu biến thì
 # compose báo lỗi ngay nhờ cú pháp ${VAR:?}. Không có mật khẩu mặc định, không bucket public.
 #
 # Profile:
@@ -211,7 +211,7 @@ services:
   # ────────────────────────────── pipeline ────────────────────────────
   docker-proxy:
     # Airflow (DockerOperator) gọi Docker qua proxy này thay vì mount socket trực tiếp:
-    # chỉ mở API container / image, socket gắn read-only (PLAN mục 8, 9.4).
+    # chỉ mở API container / image, socket gắn read-only.
     image: tecnativa/docker-socket-proxy:3.4
     profiles: ["pipeline"]
     restart: unless-stopped

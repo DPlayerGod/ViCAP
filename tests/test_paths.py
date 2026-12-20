@@ -6,7 +6,7 @@ import pytest
 
 from vicap.storage import paths as nm
 
-# Ba ví dụ ở PLAN mục 4.2
+# Ba ví dụ quy ước tên file
 EXAMPLES = [
     ("02_data/raw/videos/1vongthread__20260709_094500__7660442169215487252.mp4",
      "1vongthread", datetime(2026, 7, 9, 9, 45, 0, tzinfo=UTC), "7660442169215487252"),

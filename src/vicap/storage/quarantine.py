@@ -1,4 +1,4 @@
-"""Ghi lô bị dừng vào ``s3://lakehouse/quarantine/`` (mức "dừng lô", PLAN mục 9.3), như HOSE.
+"""Ghi lô bị dừng vào ``s3://lakehouse/quarantine/`` (mức "dừng lô"), như HOSE.
 
 ``write_quarantine`` lưu ``data.parquet`` + ``errors.json`` để xem lại lô hỏng. Dòng bị cách ly (mức
 "cách ly dòng") ghi vào bảng ``ops.quarantine`` bằng ``vicap.quality.quarantine``.

@@ -25,7 +25,7 @@ def format_date(value: str | date | datetime) -> str:
 
 
 def format_batch_id(logical_date: datetime) -> str:
-    """`batch_id` = `YYYYMMDD-HHMMSS` (UTC) từ logical date của DAG run (PLAN mục 5)."""
+    """`batch_id` = `YYYYMMDD-HHMMSS` (UTC) từ logical date của DAG run."""
     if logical_date.tzinfo is not None:
         logical_date = logical_date.astimezone(UTC)
     return logical_date.strftime("%Y%m%d-%H%M%S")

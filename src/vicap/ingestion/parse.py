@@ -1,10 +1,10 @@
-"""Đọc ``itemStruct`` của TikTok thành các trường chính (PLAN mục 4, 4.2). Hàm thuần, không gọi mạng.
+"""Đọc ``itemStruct`` của TikTok thành các trường chính. Hàm thuần, không gọi mạng.
 
 ``itemStruct`` là JSON gốc TikTok trả cho một bài (lấy qua yt-dlp, ``vicap.ingestion.tiktok``). Crawler lưu
 nguyên nó thành ``raw/videos/{video_id}/info.json`` và Bronze chép vào cột ``raw_json``; các trường ở đây
 chỉ là phần đi kèm message Kafka.
 
-Quy tắc đã kiểm ở Giai đoạn 0 (186 video, ``scripts/phase0_compare.py``):
+Quy tắc đã kiểm ở Giai đoạn 0 (186 video):
 
 - Hashtag lấy từ các ``#…`` trong ``desc`` (khớp dataset 186/186), bỏ ký tự zero-width space ``\\u200b``.
   ``challenges`` của TikTok đã bị viết thường nên chỉ dùng khi ``desc`` không có hashtag.

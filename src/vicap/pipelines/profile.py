@@ -1,4 +1,4 @@
-"""Bước ``profile`` (PLAN mục 4.3, 5): ``gold.video_predictions`` → ``gold.creator_profiles`` +
+"""Bước ``profile``: ``gold.video_predictions`` → ``gold.creator_profiles`` +
 ``gold.creator_profile_history``.
 
 1. Spark đọc dự đoán. Có ``--batch-id`` thì chỉ tính lại creator có video trong các lô đó, nhưng hồ sơ vẫn

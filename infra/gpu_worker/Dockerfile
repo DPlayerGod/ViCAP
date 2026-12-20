@@ -1,4 +1,4 @@
-# GPU worker: PhoWhisper, PhoBERT, SigLIP2, predict P1 (PLAN mục 9.4).
+# GPU worker: PhoWhisper, PhoBERT, SigLIP2, predict P1.
 # Airflow gọi bằng DockerOperator (dags/common/gpu.py); không chạy thường trực.
 # Driver host 537.70 chạy tới CUDA 12.2 → dùng bản CUDA 11.8. torch >= 2.6 vì transformers chặn torch.load file
 # .bin (PhoWhisper-medium chỉ có pytorch_model.bin) trên torch cũ hơn (CVE-2025-32434).

@@ -1,4 +1,4 @@
-"""Hồ sơ creator bằng Spark (PLAN mục 4.3): ``gold.video_predictions`` → một dòng mỗi ``username``.
+"""Hồ sơ creator bằng Spark: ``gold.video_predictions`` → một dòng mỗi ``username``.
 
 - ``label_ratios`` = trung bình ``probs`` trên mọi video của creator, bỏ Others, giữ thứ tự nhãn của checkpoint
   (``ModelConfig.profile_labels``): giống ``kltn_model.Predictor.profile`` nhưng ở dạng vector 19 phần tử.

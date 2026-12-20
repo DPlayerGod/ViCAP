@@ -1,5 +1,5 @@
 #!/bin/sh
-# Tạo topic Kafka (PLAN mục 5). auto.create.topics tắt nên phải tạo trước.
+# Tạo topic Kafka. auto.create.topics tắt nên phải tạo trước.
 # Kafka chỉ nằm ở chỗ crawler giao dữ liệu cho pipeline; từ Bronze trở đi các bước truyền qua bảng Iceberg.
 # Chạy lại nhiều lần được: topic đã có thì tăng partition (Kafka không giảm được) và đặt lại retention.
 set -eu

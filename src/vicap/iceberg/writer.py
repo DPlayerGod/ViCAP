@@ -24,7 +24,7 @@ def ensure_table(
 ) -> Table:
     """Load bảng, chỉ tạo mới khi catalog báo ``NoSuchTableError``.
 
-    HOSE bắt ``Exception`` chung nên lỗi mạng tới catalog cũng dẫn tới tạo bảng mới (PLAN mục 9.2).
+    HOSE bắt ``Exception`` chung nên lỗi mạng tới catalog cũng dẫn tới tạo bảng mới.
     """
     try:
         return catalog.load_table(identifier)
@@ -63,7 +63,7 @@ def write_table(
 
 
 def replace_by_keys(table: Table, data: pa.Table, key: str = "video_id") -> None:
-    """Xoá các dòng có ``key`` thuộc ``data`` rồi ghi ``data``, trong cùng một commit (PLAN mục 5).
+    """Xoá các dòng có ``key`` thuộc ``data`` rồi ghi ``data``, trong cùng một commit.
 
     Dùng cho bảng có cột mảng (``gold.features``, ``gold.video_predictions``) thay cho
     ``table.upsert``, vì ``upsert`` so từng cột không phải khoá, gặp mảng 8×768 thì lỗi hoặc rất chậm.

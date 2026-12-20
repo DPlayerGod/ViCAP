@@ -1,4 +1,4 @@
-"""DAG ``daily_pipeline`` (PLAN mục 5)::
+"""DAG ``daily_pipeline``::
 
     batch_id → crawl → bronze → silver_clean → media → asr → embed → predict → profile → load_clickhouse
              → quality_check
