@@ -1,7 +1,5 @@
 # ViCAP
 
-[![CI](https://github.com/DPlayerGod/ViCAP/actions/workflows/ci.yml/badge.svg)](https://github.com/DPlayerGod/ViCAP/actions/workflows/ci.yml)
-
 ViCAP phân loại nội dung video TikTok tiếng Việt theo 20 nhãn (đa nhãn) rồi dựng hồ sơ nội dung cho từng creator.
 Repo gồm hai phần, dùng chung một bộ code trích đặc trưng:
 
@@ -85,11 +83,11 @@ lên git).
 uv sync --extra dev --extra api --extra media --extra model
 make lint                                  # ruff
 make test                                  # pytest, bỏ test cần dịch vụ docker
-make ci-local                              # các bước chính của CI
+make ci-local                              # lint, test, pipeline dữ liệu giả, Kaggle dry-run: chạy trước khi push
 uvx pre-commit install                     # ruff, nbstripout, gitleaks… trước mỗi commit
 ```
 
-CI (GitHub Actions) chạy lint, test, pipeline dữ liệu giả, build frontend và image Docker trên mỗi PR; gợi ý CD ở
-[docs/ci-cd.md](docs/ci-cd.md).
+CI hiện chạy trên máy (`make ci-local` + pre-commit); workflow GitHub Actions có sẵn trong `.github/workflows/`
+nhưng đang tắt. Chi tiết và gợi ý CD: [docs/ci-cd.md](docs/ci-cd.md).
 
 Repo public nhưng dữ liệu private: không commit dữ liệu, `.env`, notebook còn output hay ảnh chụp có creator thật.

@@ -243,7 +243,7 @@ kaggle-push:
 docs-diagrams:
 	uv run python scripts/render_diagrams.py
 
-# Chạy trên máy các bước chính của CI (.github/workflows/ci.yml)
+# Chạy trên máy các bước chính của CI (.github/workflows/ci.yml đang tắt): chạy trước khi push
 ci-local:
 	uv run ruff check src tests dags model
 	uv run pytest -m "not integration and not spark"

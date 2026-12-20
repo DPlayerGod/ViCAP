@@ -1,6 +1,20 @@
 # CI và gợi ý CD
 
-## CI hiện có
+## Trạng thái
+
+GitHub Actions đang **tắt** trên repo (tài khoản không chạy được runner), Dependabot cũng đã bỏ. Kiểm tra chạy
+trên máy:
+
+```bash
+uvx pre-commit install   # mỗi commit: ruff, nbstripout, gitleaks, file lớn, khoá bí mật
+make ci-local            # trước khi push: lint, test, pipeline dữ liệu giả, Kaggle dry-run
+cd apps/frontend && npm ci && npm run build   # khi sửa frontend
+```
+
+Workflow bên dưới vẫn giữ trong `.github/workflows/`, bật lại Actions (Settings → Actions → General) là chạy. Chúng
+chưa từng chạy được trên GitHub: mới qua `actionlint` và thử bước compose trên máy.
+
+## Workflow có sẵn
 
 ```mermaid
 flowchart LR
@@ -22,13 +36,10 @@ flowchart LR
 | `ci.yml` / `compose` | `docker compose config` với bí mật giả; build image backend, frontend | chạy container |
 | `ci.yml` / `secrets` | gitleaks trên toàn lịch sử git | |
 | `docker-images.yml` | build image airflow, mlflow khi `infra/`, `src/`, lock đổi; gpu-worker chỉ khi bấm tay (image CUDA lớn) | push image |
-| `dependabot.yml` | cập nhật GitHub Actions, npm, uv hằng tháng, gộp nhóm | torch, transformers, yt-dlp (ghim có chủ ý) |
 
 Job `model` cài torch bản CPU cùng phiên bản trong `uv.lock`, các gói khác theo lock, để không tải thư viện CUDA.
 Kết quả chạy dữ liệu giả được lưu làm artifact `toy-run` 7 ngày.
 
-Trên máy: `make ci-local` chạy lint, test, toy và Kaggle dry-run. `uvx pre-commit install` để kiểm trước mỗi commit
-(ruff, `nbstripout`, gitleaks, file lớn, khoá bí mật).
 
 Cấu hình nên bật trên GitHub (Settings): branch protection cho `main`, bắt buộc qua các job `lint`, `test`,
 `model`, `frontend`, `compose`, `secrets`; bật secret scanning.
