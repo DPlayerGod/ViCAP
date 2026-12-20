@@ -8,3 +8,9 @@ mlruns
 **/__pycache__
 apps/frontend/node_modules
 apps/frontend/dist
+# Không image nào cần: huấn luyện (model/, notebooks/), tài liệu, test
+model
+notebooks
+docs
+tests
+.github

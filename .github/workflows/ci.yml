@@ -1,0 +1,128 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  UV_PYTHON: "3.12"
+  PYTHONIOENCODING: utf-8
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - run: uv sync --locked --extra dev
+      - run: uv run ruff check src tests dags model
+
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - run: uv sync --locked --extra dev --extra api --extra media
+      # integration: cần dịch vụ docker-compose; spark: cần Java + jar Iceberg (make test-spark). tests/model ở job model.
+      - run: uv run pytest -m "not integration and not spark" --ignore=tests/model
+
+  model:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - name: Cài đặt (torch bản CPU, các gói khác theo uv.lock)
+        run: |
+          uv venv
+          # Bản torch trên PyPI cho Linux kéo theo thư viện CUDA (vài GB): cài bản CPU cùng phiên bản trước.
+          TORCH=$(uv export --frozen --extra model --no-hashes --no-emit-project | grep -E '^torch==' | cut -d' ' -f1)
+          uv pip install "$TORCH" --index-url https://download.pytorch.org/whl/cpu
+          uv export --frozen --extra model --extra dev --no-hashes --no-emit-project \
+            | grep -vE '^(torch|nvidia-|triton)' > constraints.txt
+          uv pip install -e ".[model,dev]" -c constraints.txt
+      - name: Test model/
+        run: uv run --no-sync pytest tests/model
+      - name: Toàn bộ pipeline trên dữ liệu giả
+        run: uv run --no-sync python -m model toy -c configs/model/toy.yaml
+      - name: Kernel Kaggle (chỉ sinh + kiểm kernel-metadata.json, không gọi Kaggle)
+        env:
+          KAGGLE_OWNER: ci-dry-run
+        run: |
+          uv run --no-sync python -m model kaggle push --dry-run
+          uv run --no-sync python -m model kaggle ssh-up --dry-run
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: toy-run
+          path: |
+            data/model/toy/run/*.csv
+            data/model/toy/run/run_manifest.json
+            data/model/toy/run/run.log
+          retention-days: 7
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: apps/frontend/package-lock.json
+      - run: npm ci
+      - run: npm run build
+
+  compose:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: docker compose config hợp lệ
+        run: |
+          # compose bắt buộc mọi bí mật (${VAR:?}); CI điền giá trị giả cho các ô để trống trong .env.example
+          sed -E 's/^([A-Z0-9_]+)=$/\1=ci-placeholder/' .env.example > .env
+          docker compose --profile "*" config -q
+      - uses: docker/setup-buildx-action@v3
+      - name: Build image backend
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: apps/backend/Dockerfile
+          push: false
+          cache-from: type=gha,scope=backend
+          cache-to: type=gha,mode=max,scope=backend
+      - name: Build image frontend
+        uses: docker/build-push-action@v6
+        with:
+          context: apps/frontend
+          push: false
+          cache-from: type=gha,scope=frontend
+          cache-to: type=gha,mode=max,scope=frontend
+
+  secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
