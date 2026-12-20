@@ -1,0 +1,71 @@
+% Kiến trúc mô hình P1 (luận văn, Chương 4). Render: make docs-diagrams
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[
+  font=\scriptsize,
+  src/.style={draw=black!50,fill=black!4,rounded corners=1.5pt,align=center,minimum height=8mm,text width=15mm},
+  enc/.style={draw=black!60,fill=blue!6,rounded corners=1.5pt,align=center,minimum height=8mm,text width=20mm},
+  vec/.style={draw=black!60,fill=white,align=center,minimum height=7mm,text width=11mm},
+  lay/.style={draw=black!70,fill=orange!10,rounded corners=1.5pt,align=center,minimum height=10mm,text width=19mm},
+  outp/.style={draw=black!70,fill=green!8,rounded corners=1.5pt,align=center,minimum height=8mm,text width=17mm},
+  loss/.style={draw=red!60!black,fill=red!5,rounded corners=1.5pt,align=center,minimum height=8mm,text width=17mm},
+  arr/.style={-{Stealth[length=1.6mm]},black!70},
+  aln/.style={-{Stealth[length=1.6mm]},dashed,red!60!black},
+  grp/.style={draw=black!35,dashed,rounded corners=3pt,inner sep=4pt}]
+
+  % hàng: caption y=2.6, lời nói y=1.2, hình y=-1.4 ; khối giữa y=0.6
+  \node[src] (cap) at (0,2.6)  {Caption\\+ hashtag};
+  \node[src] (aud) at (0,1.2)  {Âm thanh};
+  \node[src] (frm) at (0,-1.4) {ảnh bìa\\+ 7 frame};
+
+  \node[enc] (pb1) at (2.6,2.6)  {PhoBERT\\TB token};
+  \node[enc] (asr) at (2.6,1.2)  {PhoWhisper $\to$\\PhoBERT theo đoạn};
+  \node[enc] (sig) at (2.6,-1.4) {SigLIP2\\TB 8 ảnh};
+
+  \node[vec] (e1) at (4.75,2.6)  {768};
+  \node[vec] (e2) at (4.75,1.2)  {768};
+  \node[vec] (ev) at (4.75,-1.4) {$x_v$\\768};
+  \node[vec,minimum height=22mm] (xt) at (6.4,1.9) {ghép\\$x_t$\\1536};
+
+  \node[lay] (pt) at (8.45,1.9)  {z-score\\Linear 1536$\to$256};
+  \node[lay] (pv) at (8.45,-1.4) {z-score\\Linear 768$\to$256};
+  \node[vec] (ut) at (10.45,1.9)  {$u_t$\\256};
+  \node[vec] (uv) at (10.45,-1.4) {$u_v$\\256};
+  \node[lay,text width=14.5mm,minimum height=8mm] (lt) at (12.05,1.9)  {LayerNorm};
+  \node[lay,text width=14.5mm,minimum height=8mm] (lv) at (12.05,-1.4) {LayerNorm};
+  \node[vec] (zt) at (13.65,1.9)  {$z_t$\\256};
+  \node[vec] (zv) at (13.65,-1.4) {$z_v$\\256};
+  \node[loss,text width=17mm] (nce) at (10.45,0.25) {$\mathcal{L}_{\text{align}}$: InfoNCE\\trên $u$ chuẩn hoá L2};
+
+  \node[vec,minimum height=9mm] (h) at (15.4,0.25) {$[z_t;z_v]$\\512};
+  \node[lay,text width=16mm] (mlp) at (17.2,0.25) {MLP 256\\ReLU\\dropout 0,2};
+  \node[vec] (s) at (19.0,0.25) {20 logit\\$s$};
+
+  \node[outp] (p)   at (19.0,1.9) {sigmoid\\$\hat p\in[0,1]^{20}$};
+  \node[outp] (lab) at (19.0,3.4) {nhãn: $\hat p_j\ge\theta$\\(ít nhất 1 nhãn)};
+  \node[outp,text width=16mm] (c2) at (21.1,1.9) {Cấp 2:\\hồ sơ creator};
+
+  \node[loss] (bce) at (19.0,-1.4) {$\mathcal{L}_{\text{BCE}}$\\(pos\_weight)};
+  \node[loss,text width=30mm] (tot) at (17.4,-2.9) {$\mathcal{L}=\mathcal{L}_{\text{BCE}}+0{,}1\,\mathcal{L}_{\text{align}}$};
+
+  \draw[arr] (cap) -- (pb1); \draw[arr] (pb1) -- (e1);
+  \draw[arr] (aud) -- (asr); \draw[arr] (asr) -- (e2);
+  \draw[arr] (frm) -- (sig); \draw[arr] (sig) -- (ev);
+  \draw[arr] (e1) -- (e1 -| xt.west);
+  \draw[arr] (e2) -- (e2 -| xt.west);
+  \draw[arr] (xt) -- (pt); \draw[arr] (ev) -- (pv);
+  \draw[arr] (pt) -- (ut); \draw[arr] (pv) -- (uv);
+  \draw[arr] (ut) -- (lt); \draw[arr] (uv) -- (lv);
+  \draw[arr] (lt) -- (zt); \draw[arr] (lv) -- (zv);
+  \draw[arr] (zt.east) -| (h.north);
+  \draw[arr] (zv.east) -| (h.south);
+  \draw[arr] (h) -- (mlp); \draw[arr] (mlp) -- (s);
+  \draw[arr] (s) -- (p); \draw[arr] (p) -- (lab); \draw[arr] (p) -- (c2);
+  \draw[arr] (s) -- (bce); \draw[arr] (bce.south) -- (bce.south |- tot.north);
+  \draw[aln] (ut) -- (nce); \draw[aln] (uv) -- (nce);
+  \draw[aln] (nce.south west) ++(0.12,0) |- (tot.west);
+
+  \begin{scope}[on background layer]
+    \node[grp,fit=(pb1)(asr)(sig),label={[font=\scriptsize,text=black!60]above:Encoder cố định (tính 1 lần, lưu cache)}] {};
+    \node[grp,fit=(pt)(pv)(ut)(uv)(zt)(zv)(h)(mlp)(s),label={[font=\scriptsize,text=black!60]above:Phần huấn luyện (khoảng 0,7 triệu tham số)}] {};
+  \end{scope}
+\end{tikzpicture}}

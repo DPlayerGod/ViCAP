@@ -1,6 +1,9 @@
 .PHONY: up up-all down build ps stats logs test test-integration lint dag-trigger \
         up-crawl up-spark up-gpu up-daily crawl bronze silver media asr embed register predict profile load-clickhouse test-spark e2e \
-        purge up-app clickhouse-schema
+        purge up-app clickhouse-schema \
+        train-data train-check-data train-features train-folds train-run train-all train-retrain train-final \
+        train-export train-verify train-toy kaggle-ssh-up kaggle-sync kaggle-exec kaggle-ssh-down kaggle-status \
+        kaggle-pull kaggle-push docs-diagrams ci-local
 
 PROFILE ?= core
 DAG ?= daily_pipeline
@@ -74,7 +77,7 @@ test-integration:
 	uv run pytest -m integration
 
 lint:
-	uv run ruff check src tests dags
+	uv run ruff check src tests dags model
 
 # Crawl từ máy host (cần make up-crawl): make crawl | make crawl CREATORS=a,b N=2
 crawl:
@@ -153,3 +156,97 @@ e2e:
 	$(E2E) airflow dags test $(DAG) $(E2E_DATE) -c '$(E2E_CONF)'
 	$(E2E) python -m vicap.tools.e2e check --batch-id $(E2E_BATCH)
 	$(E2E) python -m vicap.tools.e2e cleanup --batch-id $(E2E_BATCH)
+
+
+# ══ Huấn luyện + thực nghiệm (thư mục model/, tách từ mainnotebook; xem model/README.md, docs/reproduce.md) ══
+# Cài: uv sync --extra model --extra dev (thêm --extra model-extra cho OCR, zero-shot Qwen, Kaggle CLI)
+# CONFIG đổi môi trường: configs/model/local.yaml (máy local) | kaggle.yaml (trong Kaggle) | toy.yaml (dữ liệu giả)
+CONFIG ?= configs/model/local.yaml
+EXP ?= all
+SET ?=
+MODEL = uv run python -m model
+MODEL_ARGS = -c $(CONFIG) $(foreach s,$(SET),--set $(s))
+
+# Tải dữ liệu private (cần được cấp quyền 3 dataset Kaggle) + output notebook cũ vào data/model/input
+train-data:
+	$(MODEL) kaggle fetch-data $(if $(FULL),--full)
+
+# So dữ liệu đã tải với configs/model/data_manifest.json (tên file + sha256)
+train-check-data:
+	$(MODEL) check-data
+
+train-features:
+	$(MODEL) features $(MODEL_ARGS)
+
+train-folds:
+	$(MODEL) folds $(MODEL_ARGS)
+
+# make train-run EXP="rq1 rq2" | make train-run EXP=all SET="allow_train=false"
+train-run:
+	$(MODEL) run $(EXP) $(MODEL_ARGS)
+
+train-all: train-features
+	$(MODEL) run all $(MODEL_ARGS)
+	$(MODEL) final $(MODEL_ARGS)
+	$(MODEL) export $(MODEL_ARGS)
+
+# Lộ trình B: train lại và so với ablation_out.pkl, vd. make train-retrain NAMES='"A concat thô (F6)" FINAL'
+NAMES ?= FINAL
+train-retrain:
+	$(MODEL) retrain $(NAMES) $(MODEL_ARGS)
+
+train-final:
+	$(MODEL) final $(MODEL_ARGS)
+
+train-export:
+	$(MODEL) export $(MODEL_ARGS)
+
+# make train-verify RUN=data/model/runs/<run> REF=data/model/cache
+RUN ?= data/model/runs/latest
+REF ?= data/model/cache
+train-verify:
+	$(MODEL) verify --run $(RUN) --reference $(REF)
+
+# Toàn bộ pipeline trên dữ liệu giả (không cần dữ liệu thật, CPU vài phút): CI cũng chạy lệnh này
+train-toy:
+	$(MODEL) toy -c configs/model/toy.yaml
+
+# ── Kaggle: phiên SSH (sshd + Cloudflare quick tunnel) hoặc batch; xem docs/kaggle.md ──
+# make kaggle-ssh-up GPU=1 HOURS=2 → ssh -F data/model/kaggle/ssh_config vicap-kaggle
+HOURS ?= 2
+kaggle-ssh-up:
+	$(MODEL) kaggle ssh-up --hours $(HOURS) $(if $(GPU),--gpu)
+
+kaggle-sync:
+	$(MODEL) kaggle sync
+
+# make kaggle-exec CMD="make train-run EXP=rq1 CONFIG=configs/model/kaggle.yaml"
+kaggle-exec:
+	$(MODEL) kaggle exec $(CMD)
+
+kaggle-ssh-down:
+	$(MODEL) kaggle ssh-down
+
+kaggle-status:
+	$(MODEL) kaggle status
+
+kaggle-pull:
+	$(MODEL) kaggle pull
+
+# Batch không SSH, cài code theo commit đã push lên GitHub: make kaggle-push STAGE="run all; final; export" GPU=1
+STAGE ?= run all
+kaggle-push:
+	$(MODEL) kaggle push --stage "$(STAGE)" $(if $(GPU),--gpu)
+
+# ── Tài liệu + CI ──
+# Render sơ đồ TikZ (docs/diagrams/*.tex) thành docs/images/*.png; cần lualatex + pdftocairo
+docs-diagrams:
+	uv run python scripts/render_diagrams.py
+
+# Chạy trên máy các bước chính của CI (.github/workflows/ci.yml)
+ci-local:
+	uv run ruff check src tests dags model
+	uv run pytest -m "not integration and not spark"
+	$(MODEL) toy -c configs/model/toy.yaml
+	$(MODEL) kaggle push --dry-run
+	$(MODEL) kaggle ssh-up --dry-run

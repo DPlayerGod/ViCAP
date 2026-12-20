@@ -1,6 +1,7 @@
 # Web app
 
 Ứng dụng tra cứu hồ sơ creator: tìm creator, xem hồ sơ đa nhãn, video đã phân loại, tổng quan theo domain.
+Khối "Khai thác" trong [kiến trúc hệ thống](../docs/architecture.md); quay lại [README gốc](../README.md).
 
 - `frontend/`: React 18 + TypeScript + Vite + Tailwind. Gốc là repo `ct-platform` của Bùi Ngọc Thiên Thanh, chép từ commit `e68ea5d` mà không kèm lịch sử, dataset và ảnh.
 - `backend/`: chỉ có Dockerfile. Code API nằm ở [`src/vicap/api/app.py`](../src/vicap/api/app.py) để dùng chung package `vicap` và test cùng `tests/`.

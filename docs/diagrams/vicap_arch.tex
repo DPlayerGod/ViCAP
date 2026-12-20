@@ -1,0 +1,95 @@
+% Kiến trúc hệ thống ViCAP (luận văn, Chương 6). Render: make docs-diagrams
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[
+  font=\scriptsize,
+  logo/.style={inner sep=0pt},
+  ttl/.style={font=\footnotesize\bfseries,align=center},
+  sub/.style={font=\scriptsize,text=black!60,align=center},
+  arr/.style={-{Stealth[length=2mm]},black!55,line width=0.8pt},
+  orc/.style={-{Stealth[length=1.6mm]},black!45,dashed},
+  fb/.style={-{Stealth[length=1.6mm]},black!45,dashed},
+  cyl/.style={cylinder,shape border rotate=90,aspect=0.22,minimum width=11mm,minimum height=13mm,draw=black!40,line width=0.4pt},
+  stp/.style={circle,fill=orange!75!black,text=white,font=\scriptsize\bfseries,inner sep=1.2pt,minimum size=4mm}]
+  \providecommand{\lgo}[1]{}\renewcommand{\lgo}[1]{\includegraphics[width=8mm]{logos/#1.pdf}}
+
+  % ---------- data lake (khung) ----------
+  \draw[draw=black!25,fill=black!2,rounded corners=4pt] (6.3,-1.9) rectangle (16.5,2.4);
+  \node[logo] (mi) at (6.75,2.0) {\includegraphics[width=4.5mm]{logos/minio.pdf}};
+  \node[right=1mm of mi,font=\footnotesize\bfseries] {MinIO · Data lake (Iceberg)};
+
+  \node[cyl,fill=brown!55!orange!70] (br) at (7.8,0.15) {};
+  \node[ttl,below=1mm of br] (brT) {Bronze};
+  \node[sub,below=0mm of brT] {raw: metadata, mp4};
+  \node[cyl,fill=black!25] (sv) at (11.4,0.15) {};
+  \node[ttl,below=1mm of sv] (svT) {Silver};
+  \node[sub,below=0mm of svT] {làm sạch, khử trùng,\\transcript};
+  \node[cyl,fill=yellow!70!orange] (gd) at (15.1,0.15) {};
+  \node[ttl,below=1mm of gd] (gdT) {Gold};
+  \node[sub,below=0mm of gdT] {embedding\\text + hình};
+
+  \draw[arr] (br.east) -- (sv.west);
+  \draw[arr] (sv.east) -- (gd.west);
+  \node[logo] (sp) at (9.6,1.5) {\includegraphics[width=15mm]{logos/spark_full.png}};
+  \node[sub,below=0.2mm of sp] {batch: làm sạch,\\hồ sơ creator};
+  \node[logo] (hf) at (13.25,1.55) {\includegraphics[width=5mm]{logos/huggingface.pdf}};
+  \node[sub,below=0.5mm of hf] {GPU: PhoWhisper,\\PhoBERT, SigLIP2};
+
+  % ---------- hàng chính ----------
+  \node[logo] (tt) at (0,0.25) {\lgo{tiktok}};
+  \node[ttl,below=1mm of tt] (ttT) {TikTok};
+  \node[sub,below=0mm of ttT] {video · caption\\metadata};
+
+  \node[logo] (cr) at (2.2,0.25) {\lgo{python}};
+  \node[ttl,below=1mm of cr] (crT) {Crawler};
+  \node[sub,below=0mm of crT] {yt-dlp, theo\\danh sách creator};
+
+  \node[logo] (kf) at (4.5,0.25) {\lgo{apachekafka}};
+  \node[ttl,below=1mm of kf] (kfT) {Kafka};
+  \node[sub,below=0mm of kfT] {hàng đợi\\video mới};
+
+  \node[logo] (md) at (18.4,0.25) {\lgo{pytorch}};
+  \node[ttl,below=1mm of md] (mdT) {Model P1};
+  \node[sub,below=0mm of mdT] {xác suất 20 nhãn\\+ tổng hợp hồ sơ};
+
+  \node[logo] (db) at (21.2,0.25) {\lgo{clickhouse}};
+  \node[ttl,below=1mm of db] (dbT) {ClickHouse};
+  \node[sub,below=0mm of dbT] {dự đoán, hồ sơ creator,\\lịch sử hồ sơ};
+
+  \node[draw=black!70,line width=0.6pt,rounded corners=0.8mm,minimum width=10.5mm,minimum height=8.5mm,inner sep=0pt,font=\scriptsize\bfseries,text=black!70] (ss) at (24.0,0.25) {\raisebox{-0.8mm}{API}};
+  \draw[black!70,line width=0.5pt] ([yshift=-1.6mm]ss.north west) -- ([yshift=-1.6mm]ss.north east);
+  \foreach \i in {1,2,3} \fill[black!70] ([xshift=\i*1.1mm,yshift=-0.8mm]ss.north west) circle (0.25mm);
+  \node[ttl,below=1mm of ss] (ssT) {Ứng dụng web};
+  \node[sub,below=0mm of ssT] {FastAPI + React,\\hồ sơ, so sánh creator};
+
+  \draw[arr] (tt) -- (cr);
+  \draw[arr] (cr) -- (kf);
+  \draw[arr] (kf) -- (6.3,0.25);
+  \draw[arr] (16.5,0.25) -- (md);
+  \draw[arr] (md) -- (db);
+  \draw[arr] (db) -- (ss);
+
+  % ---------- MLflow ----------
+  \node[logo] (ml) at (18.4,-3.1) {\lgo{mlflow}};
+  \node[ttl,below=1mm of ml] (mlT) {MLflow};
+  \node[sub,below=0mm of mlT] {model registry,\\phiên bản + ngưỡng $\theta$};
+  \draw[arr] (ml.north) -- (18.4,-1.35);
+
+  % ---------- Airflow ----------
+  \node[logo] (af) at (12.8,4.15) {\includegraphics[width=26mm]{logos/airflow_full.png}};
+  \node[right=2mm of af,sub,align=left] {DAG theo ngày,\\điều phối mọi bước};
+  \draw[black!45,dashed] (12.8,3.55) -- (12.8,3.15);
+  \draw[black!45,dashed] (2.2,3.15) -- (21.2,3.15);
+  \draw[orc] (2.2,3.15) -- (cr.north);
+  \draw[orc] (11.4,3.15) -- (11.4,2.4);
+  \draw[orc] (18.4,3.15) -- (md.north);
+  \draw[orc] (21.2,3.15) -- (db.north);
+
+  % ---------- vòng cập nhật creator ----------
+  \draw[fb] (21.2,-1.35) -- (21.2,-2.35) -- node[pos=0.6,below,sub] {vòng cập nhật (hướng mở rộng): creator cần crawl lại, creator mới phát hiện} (2.2,-2.35) -- (2.2,-1.4);
+
+  % ---------- các bước ----------
+  \node[stp] (s1) at (0.4,-5.5) {1};  \node[right=1mm of s1,sub,text=black!75] {Thu thập};
+  \node[stp] (s2) at (10.0,-5.5) {2}; \node[right=1mm of s2,sub,text=black!75] {Xử lý \& lưu trữ};
+  \node[stp] (s3) at (17.5,-5.5) {3}; \node[right=1mm of s3,sub,text=black!75] {Suy luận};
+  \node[stp] (s4) at (22.2,-5.5) {4}; \node[right=1mm of s4,sub,text=black!75] {Khai thác};
+\end{tikzpicture}}

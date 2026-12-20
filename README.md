@@ -1,130 +1,95 @@
 # ViCAP
 
-Hệ thống xử lý theo lô cho khoá luận: thu thập video TikTok, phân loại nội dung từng video bằng mô hình P1 và dựng hồ sơ creator. Kế hoạch ở [PLAN.md](PLAN.md), danh sách việc ở [TODO.md](TODO.md).
+[![CI](https://github.com/DPlayerGod/ViCAP/actions/workflows/ci.yml/badge.svg)](https://github.com/DPlayerGod/ViCAP/actions/workflows/ci.yml)
 
-## Cài đặt
+ViCAP phân loại nội dung video TikTok tiếng Việt theo 20 nhãn (đa nhãn) rồi dựng hồ sơ nội dung cho từng creator.
+Repo gồm hai phần, dùng chung một bộ code trích đặc trưng:
 
-```bash
-uv sync --extra dev --extra scripts --extra crawler   # thêm --extra spark / gpu khi cần ([airflow] chỉ cài trong image)
-cp .env.example .env                    # điền mật khẩu; không commit .env
-```
+- **Huấn luyện và thực nghiệm** ([model/](model/)): tách từ notebook Kaggle của khoá luận. Từ dữ liệu đã gán nhãn
+  tạo ra mọi bảng số, hình và mô hình cuối P1.
+- **Hệ thống xử lý theo lô** ([src/vicap/](src/vicap/), [dags/](dags/), [infra/](infra/), [apps/](apps/)): mỗi ngày
+  thu thập video mới, chạy P1, cập nhật hồ sơ creator và đưa lên web.
 
-## Chạy hạ tầng
+![Kiến trúc hệ thống ViCAP](docs/images/vicap_arch.png)
 
-Cần Docker Desktop. Trên Windows:
+Luồng dữ liệu: crawler (yt-dlp) → Kafka → Bronze (Iceberg) → Silver (Spark) → trích đặc trưng trên GPU (PhoWhisper,
+PhoBERT, SigLIP2) → P1 → Gold (hồ sơ creator) → ClickHouse → web app. Airflow điều phối theo lô hằng ngày; MinIO lưu
+file, MLflow quản lý phiên bản mô hình. Chi tiết: [docs/architecture.md](docs/architecture.md).
 
-- Cấp 8 GB RAM cho WSL và cho WSL trả RAM thừa về Windows: thêm vào mục `[wsl2]` của `%UserProfile%\.wslconfig` hai dòng `memory=8GB`, `autoMemoryReclaim=gradual` (mục `[experimental]` trên bản WSL cũ), rồi `wsl --shutdown`. Bật theo từng bước (`make up-spark`, `make up-gpu`, …) thì 8 GB là đủ.
-- WSL `networkingMode=mirrored`: `localhost` vẫn ra `::1` trước, mà cổng Docker chỉ mở trên `127.0.0.1` nên kết nối tới `::1` treo tới hết timeout (PyArrow S3 và kafka-python lỗi luôn, client khác chậm ~3 s). Vì vậy `.env` / `config.py` dùng `127.0.0.1` cho mọi dịch vụ gọi từ host, Kafka quảng bá `127.0.0.1:29092`; trình duyệt vẫn mở `localhost:…` bình thường.
+## Mô hình P1 và kết quả
 
-```bash
-cp .env.example .env                    # điền mọi ô trống (mật khẩu chỉ chữ + số)
-make build                              # image airflow, gpu-worker, mlflow, backend, frontend
-make up PROFILE="core stream"           # MinIO, Iceberg REST, ClickHouse, Postgres, Kafka
-make up PROFILE="core stream pipeline ml"
-make up-all                             # cả web app
-make ps                                 # trạng thái; make stats để xem RAM
-```
+P1 chiếu embedding text (PhoBERT trên caption, hashtag và lời nói) và embedding hình (SigLIP2 trên 8 khung hình) về
+cùng không gian bằng một lớp tuyến tính, căn hai không gian bằng InfoNCE (λ = 0,1), rồi phân loại đa nhãn.
 
-| Dịch vụ | Địa chỉ |
-|---|---|
-| Airflow | http://localhost:8080 (`AIRFLOW_ADMIN_USERNAME` / `AIRFLOW_ADMIN_PASSWORD`) |
-| MinIO console | http://localhost:9001 (user root trong `.env`) |
-| Iceberg REST | http://localhost:8181 |
-| ClickHouse | http://localhost:8123, native 9002 |
-| Kafka | 127.0.0.1:29092 |
-| MLflow | http://localhost:5000 |
+![Kiến trúc mô hình P1](docs/images/p1_arch.png)
 
-Bật theo bước pipeline để tiết kiệm RAM (dừng các dịch vụ bước đó không cần):
+Dữ liệu: 2.107 video có nhãn của 168 creator, 20 nhãn. Đánh giá bằng CV 5 fold theo creator (creator ở tập test
+không xuất hiện khi train), mỗi fold 3 seed. Nguồn: `overall_metrics.csv` (`python -m model run overall`).
 
-| Lệnh | Giữ chạy (ngoài Postgres, MinIO, Iceberg REST, Airflow) | RAM đo được |
-|---|---|---|
-| `make up-crawl` | Kafka | |
-| `make up-spark` | — (Spark chạy trong `airflow-scheduler`) | ~1,4 GB nghỉ, ~2,5 GB lúc Spark chạy |
-| `make up-gpu` | `docker-proxy`, MLflow (+ container gpu-worker ~3 GB khi chạy) | |
+| Mô hình | macro-F1 [CI95] | micro-F1 [CI95] | Hamming loss |
+|---|---|---|---|
+| P1: chiếu tuyến tính + InfoNCE, λ = 0,1 (mô hình cuối) | 0,7716 [0,719; 0,793] | 0,7691 [0,726; 0,810] | 0,0249 |
+| A: ghép thô (baseline) | 0,7722 [0,724; 0,793] | 0,7676 [0,723; 0,810] | 0,0243 |
 
-Windows chưa có `make`: `winget install ezwinports.make` (hoặc chạy lệnh `docker compose` tương ứng trong Makefile).
+Bảng / hình nào của luận văn ra từ file và lệnh nào: [docs/results-map.md](docs/results-map.md).
 
-Kiểm tra: trigger DAG `infra_smoke` (Spark `MERGE INTO` trên Iceberg, PyIceberg + MinIO, GPU) và `make test-integration`.
+## Tái lập
 
-## Crawl
+Dữ liệu (video, caption, nhãn) là **private**: nằm trong 3 dataset Kaggle riêng, cần được chủ dataset cấp quyền
+([docs/data.md](docs/data.md)). Không có dữ liệu vẫn chạy được lộ trình 0.
 
-Điền username vào `configs/creators.txt` (mỗi dòng một creator), bật Kafka (`make up-crawl`), rồi:
+| Lộ trình | Làm gì | Cần | Thời gian đo được |
+|---|---|---|---|
+| **0. Dữ liệu giả** | Chạy toàn bộ pipeline trên dữ liệu sinh ngẫu nhiên, kiểm code chạy được | CPU | 4 phút 23 giây (CPU local) |
+| **A. Tái tạo bảng** | Dựng lại mọi CSV / hình từ kết quả CV đã lưu (`ablation_out.pkl`), không train | quyền dữ liệu, CPU | 4 phút 24 giây (CPU local) |
+| **B. Train lại** | Train lại cấu hình từ embedding đã cache rồi so với kết quả đã lưu | quyền dữ liệu, nên có GPU | [docs/reproduce.md](docs/reproduce.md) |
+| **C. Trên Kaggle** | Chạy toàn bộ (kể cả trích đặc trưng) trên GPU Kaggle, bằng job batch hoặc phiên SSH | tài khoản Kaggle | [docs/kaggle.md](docs/kaggle.md) |
+| **D. Hệ thống** | Dựng toàn bộ hạ tầng bằng Docker, chạy DAG hằng ngày | Docker, GPU NVIDIA | [docs/operations.md](docs/operations.md) |
 
-```bash
-make crawl                              # n=10 bài gần nhất mỗi creator trong configs/creators.txt
-make crawl CREATORS=user_a,user_b N=2   # creator chỉ định
-uv run python -m vicap.pipelines.crawl --help
-```
-
-Mỗi bài: file lên `raw/videos/{video_id}/` (`video.mp4` hoặc `img_NNN.*`, `cover.*`, `info.json`) bằng user MinIO `vicap-crawler`, rồi một message vào topic `tiktok.videos`. Bài lỗi sau 3 lần thử vẫn có message `status="error"`. TikTok chặn thì thêm `--cookies-from-browser firefox`.
-
-## Bronze
+Đã kiểm: lộ trình A cho 69/69 file CSV khớp từng ô với output của notebook; `fit_predict` của `model/` cho logit
+trùng tuyệt đối với code notebook trên cùng CPU (60/60 lần train). Chi tiết và phần chưa kiểm:
+[docs/reproduce.md](docs/reproduce.md).
 
 ```bash
-make bronze      # tiktok.videos → bronze.videos_raw (cần make up PROFILE="core stream")
+uv sync --extra model --extra dev          # Python ≥ 3.11, uv: https://docs.astral.sh/uv/
+make train-toy                             # lộ trình 0
+
+# lộ trình A (cần quyền dữ liệu; Kaggle CLI + token ở ~/.kaggle)
+make train-data                            # tải file nhỏ + output notebook (cache, ablation_out.pkl)
+make train-check-data                      # so sha256 với configs/model/data_manifest.json
+make train-run SET="allow_train=false"     # mọi mục thực nghiệm, không train
+make train-verify                          # so từng ô CSV với output notebook
 ```
 
-Đọc message mới từ offset đã commit của group `bronze-writer` tới cuối topic, đọc `info.json` từ `raw/`, khử trùng theo `(batch_id, video_id)`, ghi đè `bronze.videos_raw` theo `batch_id`, rồi mới commit offset. Chạy lại không sinh dòng trùng. Message hỏng, `info.json` không đọc được (stage `bronze_videos`) và bài crawl lỗi (stage `crawl`) vào `ops.quarantine`.
+## Cấu trúc repo
 
-**Iceberg REST báo lỗi 500 sau khi khởi động lại Docker / `wsl --shutdown`** (`UncheckedSQLException: Failed to execute query`): Docker bật lại `iceberg-rest` trước Postgres, catalog giữ kết nối JDBC hỏng. Chạy `docker compose restart iceberg-rest`.
+```
+model/        huấn luyện + thực nghiệm (python -m model)
+src/vicap/    package của hệ thống: crawl, Bronze/Silver/Gold, đặc trưng, P1, API
+dags/         DAG Airflow (daily_pipeline, infra_smoke)
+infra/        Dockerfile + cấu hình từng dịch vụ
+apps/         web app: backend FastAPI + frontend React
+configs/      danh sách creator, config huấn luyện
+notebooks/    notebook gốc (đã xoá output) + notebook chạy trên Kaggle
+scripts/      render sơ đồ, script gốc dựng dataset (đối chiếu)
+tests/        pytest: unit, integration, spark, model
+docs/         tài liệu + sơ đồ (mục lục: docs/README.md)
+```
 
-## Silver
+Mỗi thư mục có README ngắn. `model/` (code huấn luyện) khác `models/` (checkpoint như `final_model.pt`, không đưa
+lên git).
+
+## Phát triển
 
 ```bash
-make up-spark    # chỉ giữ lõi + Airflow (Spark chạy trong airflow-scheduler, driver 1 GB)
-make silver      # bronze.videos_raw → silver.videos; make silver BATCH=20261125-143314 để chỉ xử lý một lô
+uv sync --extra dev --extra api --extra media --extra model
+make lint                                  # ruff
+make test                                  # pytest, bỏ test cần dịch vụ docker
+make ci-local                              # các bước chính của CI
+uvx pre-commit install                     # ruff, nbstripout, gitleaks… trước mỗi commit
 ```
 
-Spark giữ bản crawl mới nhất mỗi `video_id`, dựng `caption` / `hashtags` đúng như dataset v5 (`vicap.silver.text`, đã so 186 video Giai đoạn 0), kiểm định `silver_videos_suite` rồi `MERGE INTO silver.videos`. Video đã có chỉ được cập nhật khi bản mới crawl sau, nên chạy lại / chạy lô cũ không đè. Dòng lỗi vào `ops.quarantine` (stage `silver_videos`).
+CI (GitHub Actions) chạy lint, test, pipeline dữ liệu giả, build frontend và image Docker trên mỗi PR; gợi ý CD ở
+[docs/ci-cd.md](docs/ci-cd.md).
 
-## Media, ASR, embedding
-
-```bash
-make media       # silver.videos → 8 ảnh + mp3 ở lakehouse/derived/ + silver.media (máy host, uv sync --extra media)
-make up-gpu      # giữ lõi + Airflow + docker-proxy + MLflow, tắt phần còn lại
-make asr         # PhoWhisper trong gpu-worker → silver.transcripts (lần đầu tải model ~3 GB)
-make embed       # PhoBERT + SigLIP2 trong gpu-worker → gold.features
-make register    # một lần: models/final_model.pt → MLflow kltn-p1, alias @champion
-make predict     # models:/kltn-p1@champion → gold.video_predictions
-make profile     # gold.video_predictions → gold.creator_profiles + creator_profile_history (Spark)
-make load-clickhouse  # 3 bảng gold → ClickHouse vicap.* (tăng dần); FULL=1 để nạp lại toàn bộ
-make purge CREATORS="a b" YES=1  # xoá hẳn creator khỏi Iceberg, ClickHouse, MinIO (bỏ YES để xem trước)
-```
-
-Cả chuỗi bằng Airflow (DAG `daily_pipeline`, lịch `@daily`, tạo ra ở trạng thái paused):
-
-```bash
-make up-daily    # mọi dịch vụ trừ web app
-docker compose exec airflow-scheduler airflow dags test daily_pipeline -c '{"creators": "hoanganhquan_blv", "n": 3}'   # chạy thử một lần
-make dag-trigger # hoặc unpause / trigger từ UI localhost:8080
-make e2e         # kiểm tra độ bền: chạy lại cùng lô không trùng, 1 video hỏng bị cách ly (vicap.tools.e2e)
-```
-
-Cắt ảnh / tách audio là port nguyên script dựng dataset lúc train (`scripts/reference/`); ASR, PhoBERT, SigLIP2 giống notebook (đã so với cache `.npz` của Kaggle, xem TODO).
-
-## Web app
-
-Frontend (`apps/frontend/`, gốc từ `ct-platform` của Thanh) + API `vicap.api.app` đọc ClickHouse. Cách chạy, API và cấu trúc: [apps/README.md](apps/README.md).
-
-```bash
-make up-app   # frontend http://localhost:3000, API http://localhost:8000/docs
-```
-
-## Test
-
-```bash
-uv run pytest -m "not integration"      # hoặc: make test
-uv run ruff check src tests dags
-```
-
-Test `integration` cần dịch vụ docker-compose (`make up PROFILE=core`); dịch vụ chưa chạy thì test tự bỏ qua.
-Test `spark` (cần Java + jar Iceberg) chạy trong container Airflow: `make test-spark`.
-
-## Cấu trúc
-
-- `src/vicap/`: `config`, `iceberg/` (catalog, reader, writer, tables), `quality/` (check PyArrow + NumPy, suite theo bảng), `storage/` (key MinIO + quy ước tên file, đọc / ghi object, quarantine), `clickhouse/`. `ingestion/` (crawler yt-dlp: `parse`, `message` Kafka, `tiktok`, `crawler`), `bronze/` (Kafka → Bronze), `silver/` (`text`: caption / hashtag như v5, `videos`: Spark), `pipelines/{crawl,bronze,silver}`. Các package `features/`, `model/`, `gold/` mới có khung.
-- `dags/`: định nghĩa DAG Airflow, mỗi task gọi một `vicap.pipelines.run_<bước>`.
-- `apps/`: `backend/` (Dockerfile chạy `vicap.api.app`, `pip install .[api]`), `frontend/` (Vite + React, gốc từ `ct-platform`).
-- `infra/`: Dockerfile và cấu hình từng service (airflow, gpu_worker, postgres, minio, clickhouse, kafka, mlflow); `docker-compose.yml` ở gốc.
-- `configs/`: `creators.txt` (creator cần crawl); sau này hashtag, lịch crawl lại.
-- `scripts/`: script Giai đoạn 0 (yt-dlp). Input của phép đối chiếu nằm ở `phase0/phase0_inputs/`.
+Repo public nhưng dữ liệu private: không commit dữ liệu, `.env`, notebook còn output hay ảnh chụp có creator thật.
