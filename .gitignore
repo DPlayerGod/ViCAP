@@ -52,6 +52,9 @@ Thumbs.db
 phase0/out/
 phase0/*.log
 
+# Danh sách creator thật (dữ liệu riêng tư, không đưa lên git)
+configs/creators.txt
+
 # Frontend (Node)
 apps/frontend/node_modules/
 apps/frontend/dist/
